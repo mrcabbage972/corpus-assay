@@ -34,6 +34,12 @@ calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
 | Shared-run cut-off | `refit_lcs.py` | `--lexical-min-lcs` chosen on dev from the scanner's `lcs_chars`, reported on test |
 | Evidence check | `evidence_check.py` | Whether text evidence (shared runs, phrases, numbers, order) separates real candidates from same-topic ones |
 
+## Review checks
+
+`review/` holds the checks run after a review of `d4da9ce`: the exact-channel
+regression's reach, the stage at which positives drop out, and the top-5 cap order.
+See `review/README.md`.
+
 ## Known flaws of this run
 
 - **The background halves are not a random split.** `prep_eval.py` cuts the 50k

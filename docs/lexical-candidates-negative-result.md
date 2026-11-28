@@ -98,10 +98,13 @@ found 27.5-28.1% of the missed plants.
 | FLAN CoT 184k | 76 MMLU | 0 |
 
 LMSYS publishes item-level decisions only for CodeAlpaca, so recall can be measured
-exactly only there. For the other three, every real pair the lexical channel listed for
-the documented benchmark was a verbatim copy that the n-gram or exact channel also
-flags. In MATHInstruct most candidates were template variants: problems of the same
-type with other numbers (119 of 200 judged).
+only there. The zeros for the other three are not recall measurements (not 0 of 769,
+75 or 76): among the judged candidate pairs, every real pair of the documented
+benchmark was a verbatim copy that the n-gram or exact channel also flags. The index
+holds MATH500, 500 of the 5,000 MATH test problems, so only that part of MATHInstruct's
+769 rephrased problems could have been found at all. In MATHInstruct most candidates
+were template variants: problems of the same type with other numbers (119 of 200
+judged).
 
 ### Random samples of pretraining corpora
 
@@ -112,7 +115,9 @@ type with other numbers (119 of 200 judged).
 | Of those, in documents no other channel flagged | 0 of 6 | 0 of 46 | 11 of 139 (8%, CI 5-14%) |
 
 The 11 finds in MixtureVitae are 10 paraphrases and 1 copy, mostly of coding problems
-(LiveCodeBench, MBPP, HumanEval), in its synthetic instruction data. In tulu3, with the
+(LiveCodeBench, MBPP, HumanEval), in its synthetic instruction data. 11 of 139 is the
+share of judged candidate pairs that are real, not a recall: how much paraphrased
+contamination the channel misses in these corpora is unknown. In tulu3, with the
 shared-run filter, about half of the candidate documents held a real copy (56% on the test
 half, 73% on dev). Most of the real pairs no other channel flagged there were verbatim
 copies (43 of 48), and the exact channel was not run on that background.
@@ -121,7 +126,7 @@ copies (43 of 48), and the exact channel was not run on that background.
 
 On a 32-vCPU machine with the 45k-item index:
 - **Time:** scanning 200,000 FineWeb documents took 45% longer with the channel on
-  (22.7 s to 32.9 s).
+  (22.7 s to 32.9 s), so the scan keeps 69% of its throughput.
 - **Memory:** each worker's peak memory grew by about 230 MB.
 
 ## Why it fails
@@ -130,9 +135,12 @@ On a 32-vCPU machine with the 45k-item index:
    - *What they look like:* the 18 CodeAlpaca rephrasings of HumanEval that LMSYS labels
      have a median of about 31 normalized tokens. They restate the task and drop the
      signature, docstring and examples.
-   - *Why the score misses them:* the score is the share of the item's feature weight found
-     in one window, so these restatements score a median of about 0.07 against the 0.45
-     threshold.
+   - *Why the score misses them:* 14 of the 15 confirmed ones fail the first gate: their
+     best window matches a median of 5 of the item's retained features, and 15 are
+     required. The score is the share of the item's whole feature weight found in one
+     window, and they score a median of about 0.07 against the 0.45 threshold. Without
+     the df cap they match a median of 17 features but still score only about 0.16, so
+     what rules them out is the normalization by the whole item, not the feature cap.
    - *Why the bars can't simply drop:* lowering the threshold or the minimum feature count
      far enough to reach them made the candidate list useless on every background tested.
 2. **Shared rare words often mean shared topic, not copying.**
@@ -151,14 +159,59 @@ On a 32-vCPU machine with the 45k-item index:
 - **Precision depends on the corpus.** With the filter, the share of real candidates
   ranged from 0% (FineWeb) to about half (tulu3). Without it, it was 0.7% in an
   already-decontaminated file. Recall on planted items did not depend on the corpus.
-- **Threshold-safe anchor pruning does not help here.** This is the prefix filtering of
-  set-similarity joins, which visits only a subset of each item's postings. With features
-  capped at 10 items, a 64-token window makes about 308 feature lookups and reads about
-  293 postings; anchors reduce only the second. It also does not apply usefully to the
-  n-gram channel: with `min_hits` 3, all but two of an item's n-grams would remain anchors.
+- **Threshold-safe anchor pruning has little to prune at these settings.** This is the
+  prefix filtering of set-similarity joins, which visits only a subset of each item's
+  postings. With features capped at 10 items, a 64-token window makes about 308 feature
+  lookups and reads about 293 postings; anchors reduce only the second. This is an
+  estimate of headroom: no anchor implementation was timed against full postings. It
+  cannot fix recall either, since the misses fail on score, not on cost. It also does
+  not apply usefully to the n-gram channel: with `min_hits` 3, all but two of an item's
+  n-grams would remain anchors.
+- **The df cap costs planted recall, not natural recall.** With the same thresholds and
+  no cap (13.4M postings instead of 8.0M; the longest list holds 11,423 items instead of
+  10), the channel finds 49.6% of the plants the other channels miss instead of 27.5%,
+  but none of the 15 CodeAlpaca rephrasings. Its precision on real corpora was not
+  measured. Keeping those features is where anchor pruning could pay off.
 - **A cheaper judge must be checked against the strong one** on natural candidates, not
   only on planted pairs. On planted pairs Haiku looked fine; on natural ones it called
   template variants copies.
+
+## Corrections after review
+
+A review of the branch at `d4da9ce` found two implementation issues. Neither changes a
+reported number.
+
+- **The exact channel skipped sub-documents shorter than 26 bytes.** The lexical
+  refactor moved the n-gram length shortcut (under `2 * n` bytes) ahead of the exact
+  matcher, so a short sub-document holding an eligible item was never exact-matched.
+  This is fixed on the branch (`109500d`), with a regression test. Every scan here used
+  `--no-split` with one text field, so only whole records under 26 bytes were affected:
+  none in FineWeb, MATHInstruct or FLAN CoT, 18 in Comma, 3 in MixtureVitae, 7 in
+  WizardLM and 1,479 in CodeAlpaca. Rescanned with the fix, none of them is
+  exact-matched. The lexical channel never scores such records, and every planted
+  document is longer.
+- **The top-5 cap applies before the shared-run filter.** A sixth-ranked candidate is
+  never checked, even when a higher-ranked one fails the filter. Applying the filter
+  first changes nothing for the 6,656 planted test documents or the 15 CodeAlpaca
+  rephrasings, and keeps the same tulu3 candidate documents. In the corpus samples and
+  controls it adds 50 pairs (14 Comma, 34 MixtureVitae, 2 WizardLM). The judge labeled
+  none of them real (48 unrelated, 2 same-topic). The tulu3 runs listed up to 50
+  candidates; every other run used the default of 5.
+
+Where the plants missed by the n-gram and exact channels, and the confirmed CodeAlpaca
+rephrasings, drop out of the pipeline (first failing stage):
+
+| Stage | Missed plants (4,346) | CodeAlpaca (15) |
+| --- | ---: | ---: |
+| No retained feature shared | 28 | 0 |
+| Fewer than 15 features matched in any window | 1,109 | 14 |
+| Score below 0.45 | 1,838 | 0 |
+| Outside the top 5 | 0 | 0 |
+| Shared run under 19 characters | 174 | 0 |
+| Found | 1,197 | 1 |
+
+The losses are in the representation and the score, not in the candidate budget.
+The scripts behind this section are in `scripts/lexical_eval/review/`.
 
 ## Flaws of this evaluation
 

@@ -35,7 +35,9 @@ to every item that holds it. A window counts for an item only when it matches at
 score is the best such window's total: the share of the item's feature weight found
 in one place. Items scoring at least `--lexical-threshold` (default 0.45) are
 candidates, at most `--lexical-max-candidates` (default 5) per sub-document,
-strongest first.
+strongest first. The cap applies before the shared-run check below, so a candidate
+ranked sixth is never checked even when a higher-ranked one fails it; the evaluation
+found no recall lost this way (see the negative-result report).
 
 **Shared-run check.** Text on the same subject as an item shares its rare words, but
 seldom a long run of it. Each candidate records `lcs_chars`: the longest common
