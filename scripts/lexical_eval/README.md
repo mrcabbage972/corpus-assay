@@ -35,10 +35,11 @@ calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
   background in two by position. The sample is stored in tulu3 file order, which
   groups conversations by source, so dev and test background come from different
   tulu3 subsets. Item splits (planted documents) are random per benchmark.
-- **The MixtureVitae shard came from the already-decontaminated release**
-  (`ontocord/MixtureVitae-v1-decontaminated`). Real contamination there is expected to
-  be rare, so its precision (0.7%) mostly measures topical false positives, not the
-  precision on a raw corpus.
+- **The MixtureVitae run used one file of the already-decontaminated release**
+  (`ontocord/MixtureVitae-v1-decontaminated`, `synthetic_instruct/os-q2-2`). One file of
+  one synthetic generator is a biased subset, and a decontaminated release holds little
+  real contamination. Its precision (0.7%) says nothing general about MixtureVitae or
+  raw corpora. The planted-item recall used hosts from that same file.
 
 LLM cost of the whole run: $70.70 at list prices (Sonnet 5.5 paraphrases $12.82; Opus 5.5
 rewrite checks $36.57; judging, Opus, Sonnet and Haiku, $21.30).

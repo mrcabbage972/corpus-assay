@@ -122,27 +122,26 @@ Looser settings find more, at lower precision. At `--max-df 5`,
 `--lexical-threshold 0.25`, it lists 56% of the missed plants, but only about a
 fifth of the candidate documents are real.
 
-**A second corpus.** The same settings were run on one MixtureVitae shard,
-`synthetic_instruct/os-q2-2` (1,544,681 synthetic instruction documents). It was
-taken from the release that was already decontaminated
-(`ontocord/MixtureVitae-v1-decontaminated`), which was a poor choice for measuring
-precision: most real contamination was removed before this scan. The shard serves
-for recall with planted items, cost, and the rate of false candidates. With
-MixtureVitae documents as hosts, recall on the planted test items was unchanged:
+**One MixtureVitae shard.** The same settings were run on a single file,
+`synthetic_instruct/os-q2-2` (1,544,681 synthetic instruction documents), of the
+already-decontaminated release (`ontocord/MixtureVitae-v1-decontaminated`). Both
+choices limit what it shows. One file of one synthetic generator is not a sample of
+MixtureVitae. A decontaminated release holds little real contamination, so it cannot
+measure precision. The run measured cost, and recall with planted items, using that
+file's documents as hosts. Recall on the planted test items was unchanged:
 
 - 27% of rewordings, 44% of restructurings and 26% of the GPT-4 rephrasings;
 - 31.5% of the plants the n-gram and exact channels missed.
 
-The shard itself gave 9,616 candidate documents (0.62%). Of 294 sampled candidate
-pairs, only 2 held a copy or paraphrase (0.7%, CI 0.2-2.4%); 245 were on the same
-topic, mostly MMLU. That shows the false candidates a topical corpus produces. It is
-not an estimate of precision on a raw corpus. The score does not separate topic from
-copy: 0 of 17 pairs scoring 0.8 or more were real.
+The file gave 9,616 candidate documents (0.62%). Of 294 sampled candidate pairs,
+only 2 held a copy or paraphrase (0.7%, CI 0.2-2.4%); 245 were on the same topic,
+mostly MMLU. This shows that same-topic text yields false candidates. It is not a
+precision estimate for MixtureVitae or for any raw corpus. The score did not separate
+topic from copy there: 0 of 17 pairs scoring 0.8 or more were real.
 
-Recall did not depend on the corpus. The share of real candidates did, and no
-measurement here comes from a raw, undecontaminated pretraining corpus. Use the
-candidates as a review list, and expect many same-topic candidates in a corpus that
-covers a benchmark's subjects.
+No measurement here comes from a random sample of a raw pretraining corpus, so the
+share of real candidates to expect in one is unknown. Use the candidates as a review
+list.
 
 **Cost.** On a 32-vCPU n2-standard-32 VM with the 45k-item index, scanning that shard
 took 30% longer with the channel on (455 s to 590 s with 32 workers; 38% with one
@@ -159,8 +158,8 @@ worker). Each worker's peak memory grew by about 230 MB (429 MB to 663 MB).
   shares rare identifiers. Most false candidates on chat data came from MMLU and these.
 - **Languages:** tokens are those of the n-gram normalization (ASCII words and digits).
   Non-English copies are not found.
-- **Topical corpora:** documents on the same subject as a benchmark share its rare
-  words. On a synthetic instruction corpus about MMLU's subjects, under 1% of the
-  candidates were real.
+- **Same-topic text:** documents on a benchmark's subject share its rare words. In
+  one synthetic instruction file on MMLU's subjects, under 1% of the candidates were
+  real.
 - **Cost:** about 30% more scan time and 230 MB more memory per worker for a 45k-item
   index. Each worker holds its own copy of the index.

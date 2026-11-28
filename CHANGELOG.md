@@ -17,9 +17,10 @@ All notable changes to this project are documented here. The format follows
   `--lexical-max-candidates`), in `lexical_candidates/<shard>.ndjson`. Candidates never
   flag a document. On held-out paraphrased plants it listed 31.5% of those the n-gram
   and exact channels missed. In tulu3 background, a quarter to a half of the listed
-  documents held a real copy, depending on the subset. In an already-decontaminated
-  synthetic corpus on MMLU's subjects, nearly all candidates were same-topic documents.
-  Precision on a raw pretraining corpus is not measured yet. It costs about 30% more
+  documents held a real copy, depending on the subset. In one file of an
+  already-decontaminated synthetic corpus on MMLU's subjects, nearly all candidates
+  were same-topic documents. Precision on a random sample of a raw pretraining corpus
+  is not measured yet. It costs about 30% more
   scan time. See
   `docs/experimental-lexical-candidates.md`. New file format: `.lexical` (`CAFMTv1`
   file type 6). New optional summary fields: `lexical_candidate_docs`,
