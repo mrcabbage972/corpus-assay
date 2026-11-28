@@ -627,16 +627,50 @@ impl Scorer {
         self.per_item_hits.clear();
         self.hits_by_src.clear();
         self.distinct_hits = 0;
-        if sub_text.is_empty() || (sub_text.len() < cfg.n * 2) {
-            return SubDocOutcome::Skipped;
+        // Too short for the n-gram gate. Only the n-gram and lexical scoring are
+        // skipped, as on main where this check sits inside the n-gram scorer: the
+        // exact channel below still runs, since it exists for items too short for
+        // n-grams.
+        let outcome = if sub_text.is_empty() || (sub_text.len() < cfg.n * 2) {
+            SubDocOutcome::Skipped
+        } else {
+            let toks = normalize_text_rust(sub_text, re);
+            let outcome = self.score_ngram(cfg, &toks);
+            self.score_lexical(cfg, sub_text, &toks);
+            outcome
+        };
+        let Some(matcher) = cfg.text.as_ref().and_then(|t| t.matcher.as_ref()) else {
+            return outcome;
+        };
+        if sub_text.is_empty() {
+            return outcome;
         }
-        let toks = normalize_text_rust(sub_text, re);
-        let outcome = self.score_ngram(cfg, &toks);
-        // Lexical candidates (report-only) on the same normalized tokens, each with
-        // its shared-run evidence, filtered by --lexical-min-lcs.
+        let exact = matcher.find(self.light_text(sub_text));
+        if exact.is_empty() {
+            return outcome;
+        }
+        match outcome {
+            SubDocOutcome::Flagged(mut flag) => {
+                flag.exact = exact;
+                SubDocOutcome::Flagged(flag)
+            }
+            _ => SubDocOutcome::Flagged(Flag {
+                match_count: self.distinct_hits,
+                src_hits: self.hits_by_src.drain().filter(|&(_, v)| v > 0).collect(),
+                item_hits: Vec::new(),
+                spaced_item: None,
+                ngram: false,
+                exact,
+            }),
+        }
+    }
+
+    /// Lexical candidates (report-only) on the sub-document's normalized tokens, each
+    /// with its shared-run evidence, filtered by --lexical-min-lcs.
+    fn score_lexical(&mut self, cfg: &PreparedScan, sub_text: &str, toks: &[String]) {
         if let Some(lexical) = cfg.lexical.as_ref() {
             lexical.index.score(
-                &toks,
+                toks,
                 &lexical.params,
                 &mut self.lexical_scratch,
                 &mut self.lexical,
@@ -662,30 +696,6 @@ impl Scorer {
                 self.lexical.truncate(kept);
                 self.lexical_lcs.truncate(kept);
             }
-        }
-        let Some(matcher) = cfg.text.as_ref().and_then(|t| t.matcher.as_ref()) else {
-            return outcome;
-        };
-        if sub_text.is_empty() {
-            return outcome;
-        }
-        let exact = matcher.find(self.light_text(sub_text));
-        if exact.is_empty() {
-            return outcome;
-        }
-        match outcome {
-            SubDocOutcome::Flagged(mut flag) => {
-                flag.exact = exact;
-                SubDocOutcome::Flagged(flag)
-            }
-            _ => SubDocOutcome::Flagged(Flag {
-                match_count: self.distinct_hits,
-                src_hits: self.hits_by_src.drain().filter(|&(_, v)| v > 0).collect(),
-                item_hits: Vec::new(),
-                spaced_item: None,
-                ngram: false,
-                exact,
-            }),
         }
     }
 

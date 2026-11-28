@@ -26,6 +26,7 @@ from corpus_assay.benchmarks import _field_texts, _field_values
 from corpus_assay.config import ScanConfig
 from corpus_assay.indexing import build_index, write_native_index_artifacts
 from corpus_assay.inspect import inspect_index
+from corpus_assay.lexical import build_lexical_index
 from corpus_assay.scanner.fingerprint import build_run_fingerprint
 from corpus_assay.scanner.io import parse_contamination_record
 from corpus_assay.scanner.runner import check_item_text_sidecar
@@ -156,6 +157,65 @@ def test_short_item_is_flagged_only_with_the_exact_channel(index: str) -> None:
             {"item_id": 0, "field": 0, "choices_found": 0, "choices_total": 4}
         ]
         assert counts == {"ngram": 0, "exact": 1}
+
+
+# The reviewer's case: 12 characters, so eligible at the default --exact-min-chars, and
+# no 13-gram. Sub-documents shorter than 2 * n = 26 bytes skip the n-gram gate; the
+# exact channel must still run on them, with or without the lexical channel.
+BOUNDARY = {"question": "What is 2+3?", "choices": []}
+
+
+@pytest.fixture
+def boundary_index(tmp_path: Path) -> tuple[str, str]:
+    spec = BenchmarkSpec(name="Q", dataset="x", fields=["question", "choices"])
+    result = build_index(
+        benchmarks=[spec],
+        ngram=NGRAM,
+        loader_factory=lambda s: _Loader(s, [BOUNDARY, LONG]),  # type: ignore[arg-type,return-value]
+    )
+    path = tmp_path / "q.native"
+    write_native_index_artifacts(result, str(path))
+    lexical, _ = build_lexical_index(str(path))
+    return str(path), str(lexical)
+
+
+def _ending_with_question(length: int) -> str:
+    """A sub-document of exactly `length` bytes that ends with BOUNDARY's question."""
+    question = BOUNDARY["question"]
+    text = (
+        question
+        if length == len(question)
+        else ("q" * (length - len(question) - 1) + " " + question)
+    )
+    assert len(text.encode("utf-8")) == length
+    return text
+
+
+@pytest.mark.parametrize("lexical_on", [False, True])
+@pytest.mark.parametrize("mode", ["short", "all"])
+def test_exact_channel_runs_on_sub_documents_too_short_for_ngrams(
+    boundary_index: tuple[str, str], tmp_path: Path, mode: str, lexical_on: bool
+) -> None:
+    index, lexical = boundary_index
+    lengths = [12, 25, 26, 27]  # both sides of the 26-byte n-gram floor
+    docs = [_ending_with_question(n) for n in lengths]
+    extra = (
+        {"lexical_path": lexical, "out_lexical_path": str(tmp_path / "lex.ndjson")}
+        if lexical_on
+        else {}
+    )
+    contaminated, records, counts = _scan(index, docs, exact_channel=mode, **extra)
+    assert contaminated == len(lengths)
+    assert [r["doc_id"] for r in records] == [
+        f"d{i}-part-0" for i in range(len(lengths))
+    ]
+    for rec in records:
+        assert rec["channels"] == ["exact"]
+        assert [h["item_id"] for h in rec["exact_hits"]] == [0]
+    assert counts == {"ngram": 0, "exact": len(lengths)}
+
+    contaminated, _, _ = _scan(index, docs, **extra)
+    assert contaminated == 0
 
 
 def test_operators_and_word_boundaries_are_respected(index: str) -> None:
