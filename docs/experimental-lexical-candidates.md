@@ -87,8 +87,11 @@ Method:
   llm-decontaminator.
 - **Faithfulness check:** Claude Opus 5.5 checked every rewrite. Kept: 97% of
   rewordings, 99% of restructurings, 97% of LMSYS rephrasings.
-- **Background:** 25,000 tulu3 conversations for dev and 25,000 for test. The two
-  halves come from different tulu3 subsets, so test is also a cross-source check.
+- **Background:** 25,000 tulu3 conversations for dev and 25,000 for test. A flaw: the
+  50,000 were a random sample, but stored in the file's order (grouped by source) and
+  cut in half by position, so dev and test come from different tulu3 subsets. Their
+  precisions are not comparable as dev and test of one corpus. The planted items were
+  split at random.
 - **Settings:** chosen on dev only, by a fixed rule: the most recall on plants the
   n-gram and exact channels miss, with at least 50% of candidate documents judged
   real. That gave `--max-df 10`, `--lexical-min-features 15`,
@@ -111,7 +114,7 @@ Held-out test results:
   lists 31.5%.
 - **Background candidates:** 0.47% of background documents get a candidate.
 - **Precision:** a quarter of those hold a real copy or paraphrase (25%, CI 18-34%).
-  On dev it was 51%: precision depends on how much contamination a corpus holds.
+  On the dev half, from other tulu3 subsets, it was 51%.
 - **Real finds:** 22 of the test background's 25,000 conversations held a reworded
   copy that the n-gram channel did not flag.
 
@@ -119,24 +122,27 @@ Looser settings find more, at lower precision. At `--max-df 5`,
 `--lexical-threshold 0.25`, it lists 56% of the missed plants, but only about a
 fifth of the candidate documents are real.
 
-**A second corpus.** The same settings were run on one MixtureVitae shard
-(`ontocord/MixtureVitae-v1-decontaminated`, `synthetic_instruct/os-q2-2`: 1,544,681
-synthetic instruction documents, already decontaminated). With MixtureVitae
-documents as hosts, recall on the planted test items was unchanged:
+**A second corpus.** The same settings were run on one MixtureVitae shard,
+`synthetic_instruct/os-q2-2` (1,544,681 synthetic instruction documents). It was
+taken from the release that was already decontaminated
+(`ontocord/MixtureVitae-v1-decontaminated`), which was a poor choice for measuring
+precision: most real contamination was removed before this scan. The shard serves
+for recall with planted items, cost, and the rate of false candidates. With
+MixtureVitae documents as hosts, recall on the planted test items was unchanged:
 
 - 27% of rewordings, 44% of restructurings and 26% of the GPT-4 rephrasings;
 - 31.5% of the plants the n-gram and exact channels missed.
 
 The shard itself gave 9,616 candidate documents (0.62%). Of 294 sampled candidate
 pairs, only 2 held a copy or paraphrase (0.7%, CI 0.2-2.4%); 245 were on the same
-topic, mostly MMLU. The score does not separate the two: 0 of 17 pairs scoring 0.8 or
-more were real. In a corpus written about the same subjects as a benchmark, sharing
-its rare words is not copying, and this channel cannot tell them apart.
+topic, mostly MMLU. That shows the false candidates a topical corpus produces. It is
+not an estimate of precision on a raw corpus. The score does not separate topic from
+copy: 0 of 17 pairs scoring 0.8 or more were real.
 
-Precision therefore depends on the corpus, from about half to under 1%, while recall
-does not. Use the candidates as a review list. Expect few real finds in a corpus that
-was already decontaminated or that covers a benchmark's topics. Each pair can be
-checked with `--confirm` evidence or by reading it.
+Recall did not depend on the corpus. The share of real candidates did, and no
+measurement here comes from a raw, undecontaminated pretraining corpus. Use the
+candidates as a review list, and expect many same-topic candidates in a corpus that
+covers a benchmark's subjects.
 
 **Cost.** On a 32-vCPU n2-standard-32 VM with the 45k-item index, scanning that shard
 took 30% longer with the channel on (455 s to 590 s with 32 workers; 38% with one
