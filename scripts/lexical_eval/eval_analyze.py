@@ -81,6 +81,7 @@ def main() -> None:
 
     def evaluate(plant_dir: Path, bg_dir: Path, t: float) -> dict:
         pl, bg = lexical(plant_dir), lexical(bg_dir)
+
         def found(r: int) -> bool:
             return any(i == meta[r]["item_idx"] and s >= t for i, s in pl.get(r, []))
 
