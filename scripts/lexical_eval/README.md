@@ -27,6 +27,7 @@ calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
 | Judge agreement | `agreement.py` | A cheaper judge against the Opus labels |
 | Choose settings | `select_precision.py` | Most recall on missed plants with precision >= 50%, on dev |
 | GCP run | `vm/job.sh`, `vm/vm_plant.py`, `vm/vm_pairs.py` | One MixtureVitae shard |
+| Evidence check | `evidence_check.py` | Whether text evidence (shared runs, phrases, numbers, order) separates real candidates from same-topic ones |
 
 ## Known flaws of this run
 
