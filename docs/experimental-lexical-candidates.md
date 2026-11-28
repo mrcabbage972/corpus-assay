@@ -150,13 +150,52 @@ mostly MMLU. This shows that same-topic text yields false candidates. It is not 
 precision estimate for MixtureVitae or for any raw corpus. The score did not separate
 topic from copy there: 0 of 17 pairs scoring 0.8 or more were real.
 
-No measurement here comes from a random sample of a raw pretraining corpus, so the
-share of real candidates to expect in one is unknown. Use the candidates as a review
-list.
+**Random samples of three pretraining corpora.** 200,000 documents were drawn uniformly
+from each corpus (every file read; MixtureVitae and Comma reservoir-sampled per file and
+allocated by document count), with the default settings:
 
-**Cost.** On a 32-vCPU n2-standard-32 VM with the 45k-item index, scanning that shard
-took 30% longer with the channel on (455 s to 590 s with 32 workers; 38% with one
-worker). Each worker's peak memory grew by about 230 MB (429 MB to 663 MB).
+- FineWeb: `HuggingFaceFW/fineweb` sample-10BT, 14.9M documents;
+- Comma v0.1: `common-pile/comma_v0.1_training_dataset`, 244.8M documents;
+- MixtureVitae v1: `ontocord/MixtureVitae-v1`, before decontamination, 105.0M documents.
+
+Candidate pairs were judged: all of them where few, else 200 per stratum (shared run of
+19 or more, and below).
+
+| | FineWeb | Comma v0.1 | MixtureVitae v1 |
+| --- | ---: | ---: | ---: |
+| Documents with a candidate | 0.01% | 0.04% | 0.41% |
+| Candidate pairs holding a real copy or paraphrase | 0 of 15 | 9 of 84 | 30 of 200 |
+| Of those, in documents no other channel flagged | 0 of 6 | 0 of 46 | 11 of 139 |
+
+The n-gram or exact channel flags every real pair in FineWeb and Comma. In MixtureVitae
+the lexical channel adds real finds: 10 paraphrases and 1 copy, mostly of coding
+problems (LiveCodeBench, MBPP, HumanEval) in `synthetic_instruct`. That is about 48
+pairs per 200,000 documents, at about 12 false candidates per real one. With
+MixtureVitae, Comma or FineWeb documents as hosts, the planted test items gave the
+same recall as with tulu3 hosts (27.5-28.1% of the missed plants).
+
+**Datasets with documented rephrased benchmark samples.** LMSYS (llm-decontaminator)
+reports rephrased test samples in these training sets:
+
+| Training set | Rephrased samples (LMSYS) | Found by the lexical channel and no other |
+| --- | --- | ---: |
+| CodeAlpaca 20k | 18 HumanEval (15 confirmed by the judge used here) | 1 of 15 |
+| MATHInstruct, before 30 Sep 2023 | 769 of the 5,000 MATH test problems | 0 MATH500 (1 MMLU paraphrase) |
+| WizardLM-Evol-Instruct 143k | 75 MMLU | 0 |
+| FLAN CoT 184k | 76 MMLU | 0 |
+
+Natural rephrasings are mostly short restatements of a problem, not full rewrites of
+the item. They share too few of the item's rare words to reach the threshold: in
+CodeAlpaca, the confirmed paraphrases scored a median of about 0.07 against 0.45. The
+planted rewrites therefore overstate recall on real paraphrases. In MATHInstruct most
+candidates were template variants (119 of 200 judged), and the real ones were
+verbatim copies the other channels also flag.
+
+**Cost.** On a 32-vCPU n2-standard-32 VM with the 45k-item index, scanning the 200,000
+FineWeb documents took 45% longer with the channel on, at the defaults (22.7 s to 32.9
+s with 32 workers). Without the shared-run check, on the single MixtureVitae file: 30%
+(455 s to 590 s), 38% with one worker. Each worker's peak memory grew by about 230 MB
+(429 MB to 663 MB).
 
 ## Limits
 

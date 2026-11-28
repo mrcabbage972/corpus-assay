@@ -28,6 +28,7 @@ calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
 | Choose settings | `select_precision.py` | Most recall on missed plants with precision >= 50%, on dev |
 | GCP run | `vm/job.sh`, `vm/vm_plant.py`, `vm/vm_pairs.py` | One MixtureVitae shard |
 | Three-corpus run | `vm_corpora/` (`job.sh`, `sample_corpus.py`, `plant_corpus.py`, `pairs_corpus.py`, `files_*.tsv`) | Uniform random samples of FineWeb (sample-10BT), Comma v0.1 and MixtureVitae v1 (all files), planted items, scans, stratified judge pairs |
+| Corpus and control reports | `vm_corpora/analyze_corpora.py`, `vm_corpora/analyze_controls.py` | Candidate rates, judged precision, planted recall; per control, the documented benchmark's real pairs |
 | Positive controls | `vm_corpora/job_controls.sh`, `controls.py`, `files_controls.tsv` | Datasets with rephrased benchmark samples documented by LMSYS: MATHInstruct (before 30 Sep 2023), WizardLM-Evol-Instruct 143k, FLAN CoT 184k |
 | Shared-run cut-off | `refit_lcs.py` | `--lexical-min-lcs` chosen on dev from the scanner's `lcs_chars`, reported on test |
 | Evidence check | `evidence_check.py` | Whether text evidence (shared runs, phrases, numbers, order) separates real candidates from same-topic ones |

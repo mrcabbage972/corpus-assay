@@ -21,8 +21,11 @@ All notable changes to this project are documented here. The format follows
   of those the n-gram and exact channels missed; in tulu3 background, 56% of the
   listed documents held a real copy (73% on another tulu3 subset). In one file of an
   already-decontaminated synthetic corpus on MMLU's subjects, nearly all candidates
-  were same-topic documents. Precision on a random sample of a raw pretraining corpus
-  is not measured yet. It costs about 30% more scan time. See
+  were same-topic documents. On uniform random samples of FineWeb, Comma v0.1 and
+  MixtureVitae v1 it added real finds only in MixtureVitae (coding paraphrases in its
+  synthetic instruction data, about 12 false candidates per real one). It found
+  almost none of the rephrased samples LMSYS documents in CodeAlpaca, MATHInstruct,
+  WizardLM-Evol-Instruct and FLAN CoT. It costs about 45% more scan time. See
   `docs/experimental-lexical-candidates.md`. New file format: `.lexical` (`CAFMTv1`
   file type 6). New optional summary fields: `lexical_candidate_docs`,
   `lexical_candidates`, `total_lexical_candidate_docs`; the run manifest's `outputs`
