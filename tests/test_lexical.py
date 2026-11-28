@@ -29,6 +29,8 @@ from corpus_assay import formats
 from corpus_assay._native import (
     build_lexical_index_rust,
     lexical_score_texts,
+    light_normalize,
+    longest_common_substring,
     normalize_text,
     scan_stream_rust,
 )
@@ -395,7 +397,12 @@ def test_scan_lists_reworded_copies_without_flagging_them(
     texts = [VERBATIM, REWORDED, UNRELATED]
     plain = _scan(index, texts, tmp_path)
     contaminated, records, lex, counts = _scan(
-        index, texts, tmp_path, lexical_path=lexical, lexical_min_features=5
+        index,
+        texts,
+        tmp_path,
+        lexical_path=lexical,
+        lexical_min_features=5,
+        lexical_min_lcs=0,
     )
     # Report-only: the same flags and records with the channel on or off.
     assert (contaminated, records) == plain[:2]
@@ -414,6 +421,43 @@ def test_scan_lists_reworded_copies_without_flagging_them(
     assert counts == {"docs": 2, "candidates": 2}
     # Off: no counts, no file.
     assert plain[3] == {} and plain[2] == []
+    # Shared-run evidence: the verbatim copy holds the whole question as one run,
+    # the reworded copy only short ones.
+    question = len(light_normalize(ITEM["question"]))
+    verbatim_lcs = by_doc["d0-part-0"]["candidates"][0]["lcs_chars"]
+    reworded_lcs = by_doc["d1-part-0"]["candidates"][0]["lcs_chars"]
+    assert verbatim_lcs >= question
+    assert 0 < reworded_lcs < 60
+    assert reworded_lcs == longest_common_substring(
+        " ".join([ITEM["question"], *ITEM["choices"]]), REWORDED
+    )
+
+
+def test_min_lcs_drops_candidates_without_a_shared_run(
+    index: str, lexical: str, tmp_path: Path
+) -> None:
+    texts = [VERBATIM, REWORDED, UNRELATED]
+    plain = _scan(index, texts, tmp_path)
+    contaminated, records, lex, counts = _scan(
+        index,
+        texts,
+        tmp_path,
+        lexical_path=lexical,
+        lexical_min_features=5,
+        lexical_min_lcs=60,
+    )
+    assert (contaminated, records) == plain[:2]  # still report-only
+    assert [r["doc_id"] for r in lex] == ["d0-part-0"]
+    assert counts == {"docs": 1, "candidates": 1}
+    *_, none, counts = _scan(
+        index,
+        texts,
+        tmp_path,
+        lexical_path=lexical,
+        lexical_min_features=5,
+        lexical_min_lcs=100_000,
+    )
+    assert none == [] and counts == {"docs": 0, "candidates": 0}
 
 
 def test_lexical_thresholds_are_validated(
@@ -442,6 +486,7 @@ def _cfg(
         workers=2,
         lexical_path=lexical,
         lexical_min_features=5,
+        lexical_min_lcs=0,
         **kw,
     )
 

@@ -270,6 +270,7 @@ reproducible, and the `--exact-channel`, `--exact-min-chars` and `--confirm` /
 | `--lexical-threshold` | `0.45` | Lexical channel: minimum share of an item's feature weight matched in one window. |
 | `--lexical-min-features` | `15` | Lexical channel: minimum distinct item features matched in that window. |
 | `--lexical-max-candidates` | `5` | Lexical channel: most candidate items listed per sub-document. |
+| `--lexical-min-lcs` | `19` | Lexical channel: keep a candidate only when its item shares a run of at least this many characters with the sub-document (light-normalized); `0` keeps all. Each candidate records the run as `lcs_chars`. |
 | `--boilerplate-threshold` | `50` | Item fan-out at which a matched n-gram counts as boilerplate in attribution. |
 | `--max-return-records` | `500` | Flagged records written per shard: a sample of the first N flagged. `0` removes the cap. |
 | `--all-records` | off | Write every flagged record (same as `--max-return-records 0`). |

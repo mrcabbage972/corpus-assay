@@ -557,6 +557,17 @@ class ScanOptions(NamedTuple):
         min=1,
         help="Lexical channel: most candidate items listed per sub-document.",
     )
+    lexical_min_lcs: int = typer.Option(
+        19,
+        "--lexical-min-lcs",
+        min=0,
+        help=(
+            "Lexical channel: keep a candidate only when its item shares a run of at "
+            "least this many characters with the sub-document (light-normalized; "
+            "0 keeps all): same-topic text shares rare words but seldom long runs. "
+            "Each candidate records the run length as lcs_chars."
+        ),
+    )
     allow_config_mismatch: bool = typer.Option(
         False,
         "--allow-config-mismatch",
@@ -676,6 +687,7 @@ def _scan_config_from_options(
         lexical_threshold=opts.lexical_threshold,
         lexical_min_features=opts.lexical_min_features,
         lexical_max_candidates=opts.lexical_max_candidates,
+        lexical_min_lcs=opts.lexical_min_lcs,
         **extra,
     )
     try:

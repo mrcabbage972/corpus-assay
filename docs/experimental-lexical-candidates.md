@@ -35,6 +35,12 @@ in one place. Items scoring at least `--lexical-threshold` (default 0.45) are
 candidates, at most `--lexical-max-candidates` (default 5) per sub-document,
 strongest first.
 
+**Shared-run check.** Text on the same subject as an item shares its rare words, but
+seldom a long run of it. Each candidate records `lcs_chars`: the longest common
+substring of the item's text (question and choices) and the sub-document, both
+light-normalized (NFKC, lowercase, whitespace collapsed). Candidates with
+`lcs_chars` below `--lexical-min-lcs` (default 19) are dropped; `0` keeps them all.
+
 The window keeps the evidence local: an item's words scattered over a long document
 do not add up. The minimum feature count keeps short items out. Their few words occur
 everywhere, and the exact channel (`--exact-channel short`) covers them.
@@ -60,7 +66,8 @@ candidates:
 ```json
 {"schema_version": 1, "doc_id": "d17-part-0", "row_index": 17, "field": "text",
  "part": 0, "channels": [],
- "candidates": [{"item_id": 812, "score": 0.63, "features": 41, "window": [128, 192]}]}
+ "candidates": [{"item_id": 812, "score": 0.63, "features": 41, "window": [128, 192],
+                 "lcs_chars": 57}]}
 ```
 
 - `channels` lists the channels that flagged the sub-document (`ngram`, `spaced`,
@@ -68,6 +75,8 @@ candidates:
 - `item_id` indexes `.items.meta.json`.
 - `features` is the number of the item's distinct features matched in the best window.
 - `window` is that window's `[start, end)` in the sub-document's normalized tokens.
+- `lcs_chars` is the longest run, in characters, the item's text shares with the
+  sub-document (see the shared-run check).
 
 The shard summary gains `lexical_candidate_docs` and `lexical_candidates`.
 `_FINAL_SUMMARY.json` gains `total_lexical_candidate_docs`, and `report.md` prints it.
@@ -95,7 +104,9 @@ Method:
 - **Settings:** chosen on dev only, by a fixed rule: the most recall on plants the
   n-gram and exact channels miss, with at least 50% of candidate documents judged
   real. That gave `--max-df 10`, `--lexical-min-features 15`,
-  `--lexical-threshold 0.45`.
+  `--lexical-threshold 0.45`. Then `--lexical-min-lcs` was chosen on dev by a second
+  fixed rule: the highest precision that keeps at least 90% of the planted rewrites the
+  channel finds. That gave 19.
 - **Judge:** whether a candidate document really holds the item (a copy, or the same
   item reworded) was decided by an LLM judge. It was validated on known pairs: 100% of
   planted copies and 98% of planted rewordings recognized; 0 of 150 random pairs
@@ -103,20 +114,20 @@ Method:
 
 Held-out test results:
 
-| Planted form | n-gram + exact | Lexical candidates |
-| --- | ---: | ---: |
-| Verbatim | 99.3% | 95.6% |
-| Reworded (Claude) | 14.0% | 27.1% |
-| Restructured (Claude) | 13.3% | 44.3% |
-| Reworded (GPT-4, LMSYS) | 0.1% | 25.7% |
+| | n-gram + exact | Lexical, `--lexical-min-lcs 0` | Lexical, default (`19`) |
+| --- | ---: | ---: | ---: |
+| Verbatim plants found | 99.3% | 95.6% | 95.6% |
+| Reworded (Claude) | 14.0% | 27.1% | 25.0% |
+| Restructured (Claude) | 13.3% | 44.3% | 39.6% |
+| Reworded (GPT-4, LMSYS) | 0.1% | 25.7% | 21.4% |
+| Plants both other channels miss, found | - | 31.5% | 27.5% |
+| Background documents with a candidate | - | 0.47% | 0.22% |
+| Of those, holding a real copy or paraphrase | - | 25% (CI 18-34%) | 56% (CI 42-68%) |
 
-- **Missed plants:** of the plants both other channels miss, the lexical channel
-  lists 31.5%.
-- **Background candidates:** 0.47% of background documents get a candidate.
-- **Precision:** a quarter of those hold a real copy or paraphrase (25%, CI 18-34%).
-  On the dev half, from other tulu3 subsets, it was 51%.
-- **Real finds:** 22 of the test background's 25,000 conversations held a reworded
-  copy that the n-gram channel did not flag.
+- **Real finds:** 22 of the test background's 25,000 conversations held a copy or
+  paraphrase that the n-gram channel did not flag. The shared-run check kept all 22.
+- **Dev precision:** on the dev half, from other tulu3 subsets, precision was 51%
+  without the check and 73% with it.
 
 Looser settings find more, at lower precision. At `--max-df 5`,
 `--lexical-threshold 0.25`, it lists 56% of the missed plants, but only about a

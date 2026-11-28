@@ -166,6 +166,11 @@ class ScanConfig(BaseModel):
     lexical_threshold: float = Field(default=0.45, gt=0.0, le=1.0)
     lexical_min_features: int = Field(default=15, ge=1)
     lexical_max_candidates: int = Field(default=5, ge=1)
+    # Keep a lexical candidate only when its item shares a run of at least this
+    # many characters with the sub-document (light-normalized). 0 keeps every
+    # candidate; each record carries the run length (`lcs_chars`) either way. The
+    # default (19) was chosen on the evaluation's dev data; see the docs page.
+    lexical_min_lcs: int = Field(default=19, ge=0)
 
     @field_validator("index_backend")
     @classmethod

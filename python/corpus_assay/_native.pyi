@@ -40,6 +40,7 @@ def scan_stream_rust(
     lexical_max_candidates: int = 5,
     out_lexical_path: str | None = None,
     lexical_counts: dict[str, int] | None = None,
+    lexical_min_lcs: int = 19,
 ) -> tuple[int, int, list[str], int]:
     """Scan a Parquet stream; returns ``(scanned, contaminated, records, empty)``.
 
@@ -67,7 +68,8 @@ def scan_stream_rust(
     (report-only): each sub-document is scored against that ``.lexical`` index and
     its candidates are written as JSON lines to ``out_lexical_path``;
     ``lexical_counts`` receives ``docs`` (sub-documents with candidates) and
-    ``candidates``.
+    ``candidates``. Each candidate carries ``lcs_chars``, the longest run its item
+    shares with the sub-document; ``lexical_min_lcs`` drops candidates below it.
     """
 
 def set_ngram_config_path(path: str) -> None: ...

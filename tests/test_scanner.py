@@ -76,6 +76,7 @@ def cfg(workdir: Path) -> Any:
                 "lexical_threshold": self.lexical_threshold,
                 "lexical_min_features": self.lexical_min_features,
                 "lexical_max_candidates": self.lexical_max_candidates,
+                "lexical_min_lcs": self.lexical_min_lcs,
             }
             return {k: v for k, v in dumped.items() if k not in exclude}
 
@@ -115,6 +116,7 @@ def cfg(workdir: Path) -> Any:
         lexical_threshold=0.45,
         lexical_min_features=15,
         lexical_max_candidates=5,
+        lexical_min_lcs=19,
     )
 
 
@@ -210,6 +212,7 @@ def patch_rust_scanner(monkeypatch: pytest.MonkeyPatch) -> None:
         lexical_max_candidates: int = 5,
         out_lexical_path: str | None = None,
         lexical_counts: dict[str, int] | None = None,
+        lexical_min_lcs: int = 19,
     ):
         # distinguish shards by stem (the hits path embeds it; JSONL input arrives
         # as an in-memory Parquet buffer without a file name)

@@ -397,6 +397,23 @@ pub fn confirm(item: &ItemText, text: &str, doc_numbers: &HashSet<&str>) -> Opti
     })
 }
 
+/// Longest common substring, in characters, of an item's whole text (question and
+/// choices, light-normalized, joined by spaces) and a light-normalized document.
+/// Evidence for the lexical candidate channel.
+pub(crate) fn item_text_lcs(item: &ItemText, light_text: &str) -> usize {
+    let mut whole = item.question.clone();
+    for choice in &item.choices {
+        if !whole.is_empty() {
+            whole.push(' ');
+        }
+        whole.push_str(choice);
+    }
+    if whole.is_empty() {
+        return 0;
+    }
+    SuffixAutomaton::new(&whole).longest_common_substring(light_text)
+}
+
 /// Suffix automaton of a string (over characters), for the longest common
 /// substring with another string in time linear in that string's length.
 struct SuffixAutomaton {

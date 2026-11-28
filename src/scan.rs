@@ -1,6 +1,6 @@
 use crate::exact::{
-    choices_near, confirm, find_bounded, get_exact_matcher, get_item_texts, items_text_exists,
-    items_text_path, number_tokens, ExactMatcher, ExactMode, ItemTexts,
+    choices_near, confirm, find_bounded, get_exact_matcher, get_item_texts, item_text_lcs,
+    items_text_exists, items_text_path, number_tokens, ExactMatcher, ExactMode, ItemTexts,
 };
 use crate::formats::{write_header, FileType};
 use crate::index::{get_attr_index, get_hash_index, get_index_ngram};
@@ -177,6 +177,9 @@ struct LexicalCandidateOut {
     features: u32,
     /// `[start, end)` of the best window, in the sub-document's normalized tokens.
     window: (u32, u32),
+    /// Longest common substring, in characters, of the item's text (question and
+    /// choices) and the sub-document, both light-normalized.
+    lcs_chars: u32,
 }
 
 /// A sub-document with lexical candidates. Report-only: candidates never change
@@ -256,11 +259,16 @@ struct PreparedScan {
     out_lexical_path: Option<String>,
 }
 
-/// The lexical index and its scan-time thresholds.
+/// The lexical index, its scan-time thresholds, and the item text for the
+/// shared-run evidence.
 #[derive(Clone)]
 struct LexicalChannel {
     index: Arc<LexicalIndex>,
     params: LexicalParams,
+    texts: Arc<ItemTexts>,
+    /// Drop candidates whose item shares a run shorter than this with the
+    /// sub-document (0 keeps every candidate).
+    min_lcs: usize,
 }
 
 /// The item text and what to do with it.
@@ -605,6 +613,8 @@ struct Scorer {
     lexical_scratch: LexicalScratch,
     /// Lexical candidates of the last sub-document (empty when the channel is off).
     lexical: Vec<Candidate>,
+    /// Their shared-run evidence, aligned with `lexical`.
+    lexical_lcs: Vec<usize>,
 }
 
 impl Scorer {
@@ -622,7 +632,8 @@ impl Scorer {
         }
         let toks = normalize_text_rust(sub_text, re);
         let outcome = self.score_ngram(cfg, &toks);
-        // Lexical candidates (report-only) on the same normalized tokens.
+        // Lexical candidates (report-only) on the same normalized tokens, each with
+        // its shared-run evidence, filtered by --lexical-min-lcs.
         if let Some(lexical) = cfg.lexical.as_ref() {
             lexical.index.score(
                 &toks,
@@ -630,6 +641,27 @@ impl Scorer {
                 &mut self.lexical_scratch,
                 &mut self.lexical,
             );
+            self.lexical_lcs.clear();
+            if !self.lexical.is_empty() {
+                let light = self.light_text(sub_text).to_string();
+                for c in &self.lexical {
+                    let lcs = lexical
+                        .texts
+                        .get(c.item)
+                        .map_or(0, |item| item_text_lcs(item, &light));
+                    self.lexical_lcs.push(lcs);
+                }
+                let mut kept = 0;
+                for i in 0..self.lexical.len() {
+                    if self.lexical_lcs[i] >= lexical.min_lcs {
+                        self.lexical.swap(kept, i);
+                        self.lexical_lcs.swap(kept, i);
+                        kept += 1;
+                    }
+                }
+                self.lexical.truncate(kept);
+                self.lexical_lcs.truncate(kept);
+            }
         }
         let Some(matcher) = cfg.text.as_ref().and_then(|t| t.matcher.as_ref()) else {
             return outcome;
@@ -1057,11 +1089,13 @@ impl ShardScan<'_> {
                 .scorer
                 .lexical
                 .iter()
-                .map(|c| LexicalCandidateOut {
+                .zip(&self.scorer.lexical_lcs)
+                .map(|(c, &lcs)| LexicalCandidateOut {
                     item_id: c.item,
                     score: c.score,
                     features: c.features,
                     window: c.window,
+                    lcs_chars: lcs as u32,
                 })
                 .collect(),
         };
@@ -1674,6 +1708,12 @@ fn prepare_scan(
                     "lexical_min_features and lexical_max_candidates must be >= 1",
                 ));
             }
+            if !items_text_exists(index_path) {
+                return Err(PyValueError::new_err(format!(
+                    "the lexical channel needs the item text sidecar '{}', which this index lacks",
+                    items_text_path(index_path)
+                )));
+            }
             Some(LexicalChannel {
                 index: load_lexical_cached(path)?,
                 params: LexicalParams {
@@ -1681,6 +1721,8 @@ fn prepare_scan(
                     min_features: lexical.min_features,
                     max_candidates: lexical.max_candidates,
                 },
+                texts: get_item_texts(index_path)?,
+                min_lcs: lexical.min_lcs,
             })
         }
         None => None,
@@ -1729,6 +1771,7 @@ struct LexicalOptions<'a> {
     threshold: f64,
     min_features: u32,
     max_candidates: usize,
+    min_lcs: usize,
     out_path: Option<&'a str>,
 }
 
@@ -1758,7 +1801,7 @@ fn pyfile_to_tempfile(obj: &Bound<'_, PyAny>) -> PyResult<File> {
 
 #[allow(clippy::too_many_arguments)]
 #[pyfunction]
-#[pyo3(signature = (input, text_key, id_key, index_path, n, min_hits, min_coverage, index_backend="auto", out_hits_path=None, packed_doc_sep=Some("<|endoftext|>"), packed_doc_sep_typo=Some("<|endoftext}>"), max_return_records=Some(500), stopgrams_path=None, gate_mode="auto", min_longest_run=0, spaced_path=None, spaced_min_loci=3, spaced_ver_min_span=17, spaced_ver_identity=0.85, boilerplate_threshold=50, messages_key=None, min_item_coverage=0.0, out_item_best_path=None, exact_channel="off", exact_min_chars=12, confirm=false, channel_counts=None, row_groups=None, lexical_path=None, lexical_threshold=0.45, lexical_min_features=15, lexical_max_candidates=5, out_lexical_path=None, lexical_counts=None))]
+#[pyo3(signature = (input, text_key, id_key, index_path, n, min_hits, min_coverage, index_backend="auto", out_hits_path=None, packed_doc_sep=Some("<|endoftext|>"), packed_doc_sep_typo=Some("<|endoftext}>"), max_return_records=Some(500), stopgrams_path=None, gate_mode="auto", min_longest_run=0, spaced_path=None, spaced_min_loci=3, spaced_ver_min_span=17, spaced_ver_identity=0.85, boilerplate_threshold=50, messages_key=None, min_item_coverage=0.0, out_item_best_path=None, exact_channel="off", exact_min_chars=12, confirm=false, channel_counts=None, row_groups=None, lexical_path=None, lexical_threshold=0.45, lexical_min_features=15, lexical_max_candidates=5, out_lexical_path=None, lexical_counts=None, lexical_min_lcs=19))]
 pub fn scan_stream_rust(
     py: Python<'_>,
     input: Bound<'_, PyAny>,
@@ -1795,6 +1838,7 @@ pub fn scan_stream_rust(
     lexical_max_candidates: usize,
     out_lexical_path: Option<&str>,
     lexical_counts: Option<Bound<'_, PyDict>>,
+    lexical_min_lcs: usize,
 ) -> PyResult<(usize, usize, Vec<String>, usize)> {
     // `text_key` is one column name or a list of them.
     let text_keys: Vec<String> = if text_key.is_instance_of::<PyString>() {
@@ -1832,6 +1876,7 @@ pub fn scan_stream_rust(
             threshold: lexical_threshold,
             min_features: lexical_min_features,
             max_candidates: lexical_max_candidates,
+            min_lcs: lexical_min_lcs,
             out_path: out_lexical_path,
         },
     )?;

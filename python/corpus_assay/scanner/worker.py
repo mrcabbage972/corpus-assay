@@ -114,6 +114,7 @@ def scan_file(
             lexical_threshold=cfg.lexical_threshold,
             lexical_min_features=cfg.lexical_min_features,
             lexical_max_candidates=cfg.lexical_max_candidates,
+            lexical_min_lcs=cfg.lexical_min_lcs,
             out_lexical_path=str(lexical_path) if cfg.lexical_path else None,
             lexical_counts=lex_counts,
         )

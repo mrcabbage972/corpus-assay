@@ -289,6 +289,7 @@ $ corpus-assay scan [OPTIONS]
 * `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
 * `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
 * `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
+* `--lexical-min-lcs <int range>`: Lexical channel: keep a candidate only when its item shares a run of at least this many characters with the sub-document (light-normalized; 0 keeps all): same-topic text shares rare words but seldom long runs. Each candidate records the run length as lcs_chars.  [default: 19; x&gt;=0]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--dry-run`: Plan scan only; do not execute.
 * `--config <str>`: YAML config with decontamination hyperparameters.  [required]
@@ -337,6 +338,7 @@ $ corpus-assay filter [OPTIONS]
 * `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
 * `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
 * `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
+* `--lexical-min-lcs <int range>`: Lexical channel: keep a candidate only when its item shares a run of at least this many characters with the sub-document (light-normalized; 0 keeps all): same-topic text shares rare words but seldom long runs. Each candidate records the run length as lcs_chars.  [default: 19; x&gt;=0]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--config <str>`: YAML config with decontamination hyperparameters.  [required]
 * `--granularity <str>`: record: drop every row with a flagged sub-document. subdoc: remove only the flagged sub-documents (packed parts are dropped and the rest rejoined, an emptied text field is set to &#x27;&#x27;, an emptied chat turn is removed); a row left with no text is dropped.  [default: record]
@@ -390,6 +392,7 @@ $ corpus-assay selftest [OPTIONS]
 * `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
 * `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
 * `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
+* `--lexical-min-lcs <int range>`: Lexical channel: keep a candidate only when its item shares a run of at least this many characters with the sub-document (light-normalized; 0 keeps all): same-topic text shares rare words but seldom long runs. Each candidate records the run length as lcs_chars.  [default: 19; x&gt;=0]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--config <str>`: YAML config with decontamination hyperparameters.  [required]
 * `--input, --input-glob <str>`: Input shards whose first records host the plants (--host corpus).
@@ -442,6 +445,7 @@ $ corpus-assay run-hf [OPTIONS]
 * `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
 * `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
 * `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
+* `--lexical-min-lcs <int range>`: Lexical channel: keep a candidate only when its item shares a run of at least this many characters with the sub-document (light-normalized; 0 keeps all): same-topic text shares rare words but seldom long runs. Each candidate records the run length as lcs_chars.  [default: 19; x&gt;=0]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--allow-unpinned`: Allow benchmarks without a pinned revision.
 * `--allow-empty-benchmarks`: Build the index even if a benchmark loads no rows or indexes no n-grams (by default the build fails and writes nothing).
@@ -491,6 +495,7 @@ $ corpus-assay run [OPTIONS]
 * `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
 * `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
 * `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
+* `--lexical-min-lcs <int range>`: Lexical channel: keep a candidate only when its item shares a run of at least this many characters with the sub-document (light-normalized; 0 keeps all): same-topic text shares rare words but seldom long runs. Each candidate records the run length as lcs_chars.  [default: 19; x&gt;=0]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--allow-unpinned`: Allow benchmarks without a pinned revision.
 * `--allow-empty-benchmarks`: Build the index even if a benchmark loads no rows or indexes no n-grams (by default the build fails and writes nothing).
