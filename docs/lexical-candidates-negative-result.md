@@ -126,7 +126,9 @@ copies (43 of 48), and the exact channel was not run on that background.
 
 On a 32-vCPU machine with the 45k-item index:
 - **Time:** scanning 200,000 FineWeb documents took 45% longer with the channel on
-  (22.7 s to 32.9 s), so the scan keeps 69% of its throughput.
+  (22.7 s to 32.9 s), so the scan keeps 69% of its throughput. The original semantic
+  proposal set a gate of at least 80%, measured differently (against exact-only scans on
+  an eight-core machine).
 - **Memory:** each worker's peak memory grew by about 230 MB.
 
 ## Why it fails
