@@ -1,8 +1,10 @@
 # Experimental: lexical candidate channel
 
-> **Status: experimental, report-only.** The flags, the `.lexical` format and the
-> record layout may change in a minor release. Candidates never flag a document, and
-> `filter` ignores them. They are leads for review, not findings.
+> **Status: evaluated, not merged.** This channel lives on the `lexical-candidates` branch
+> only. On real data it found almost none of the paraphrased contamination that the n-gram
+> and exact channels miss; see
+> [lexical-candidates-negative-result.md](lexical-candidates-negative-result.md).
+> Candidates never flag a document, and `filter` ignores them.
 
 A reworded copy of a benchmark item keeps most of the item's words but few of its
 13-word runs, so the n-gram channel misses it: of the paraphrased items planted in the

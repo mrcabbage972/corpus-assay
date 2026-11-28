@@ -1,6 +1,7 @@
 # Lexical candidate channel: evaluation harness (as run)
 
-Research scripts behind the numbers in `docs/experimental-lexical-candidates.md`.
+Research scripts behind the numbers in `docs/experimental-lexical-candidates.md` and
+`docs/lexical-candidates-negative-result.md`.
 They are not part of the package. They were run once, on a Mac and a GCP VM. LLM
 calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
 
