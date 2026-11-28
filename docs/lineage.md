@@ -1,6 +1,6 @@
 # Relation to the MixtureVitae decontamination
 
-corpus-assay grew out of the decontamination pipeline built for **MixtureVitae** (Nguyen
+corpus-assay grew out of the decontamination pipeline built for **[MixtureVitae](https://mixturevitae.github.io/)** (Nguyen
 et al., [arXiv:2509.25531](https://arxiv.org/abs/2509.25531)). That pipeline produced
 the paper's 13-gram contamination analysis, described in Section 3.4 and Appendix D:
 it scanned 345,697,271 documents against an index built from 19 benchmark sources.

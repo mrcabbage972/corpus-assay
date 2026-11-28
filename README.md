@@ -395,7 +395,7 @@ if __name__ == "__main__":  # required: scan workers are spawned processes
 ## Background
 
 corpus-assay grew out of the decontamination pipeline used for the 13-gram
-contamination analysis of [MixtureVitae](https://arxiv.org/abs/2509.25531) (Appendix D).
+contamination analysis of [MixtureVitae](https://mixturevitae.github.io/) ([paper](https://arxiv.org/abs/2509.25531), Appendix D).
 It keeps that pipeline's normalization, hashing and flagging thresholds, but some
 changes alter results, so default runs do not reproduce the paper's numbers exactly.
 [docs/lineage.md](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/lineage.md)
