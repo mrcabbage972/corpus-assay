@@ -27,6 +27,7 @@ calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
 | Judge agreement | `agreement.py` | A cheaper judge against the Opus labels |
 | Choose settings | `select_precision.py` | Most recall on missed plants with precision >= 50%, on dev |
 | GCP run | `vm/job.sh`, `vm/vm_plant.py`, `vm/vm_pairs.py` | One MixtureVitae shard |
+| Three-corpus run | `vm_corpora/` (`job.sh`, `sample_corpus.py`, `plant_corpus.py`, `pairs_corpus.py`, `files_*.tsv`) | Uniform random samples of FineWeb (sample-10BT), Comma v0.1 and MixtureVitae v1 (all files), planted items, scans, stratified judge pairs |
 | Shared-run cut-off | `refit_lcs.py` | `--lexical-min-lcs` chosen on dev from the scanner's `lcs_chars`, reported on test |
 | Evidence check | `evidence_check.py` | Whether text evidence (shared runs, phrases, numbers, order) separates real candidates from same-topic ones |
 
