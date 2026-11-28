@@ -163,7 +163,7 @@ class ScanConfig(BaseModel):
     # features, are written to lexical_candidates/. Never changes which documents
     # are flagged. See docs/experimental-lexical-candidates.md.
     lexical_path: str | None = None
-    lexical_threshold: float = Field(default=0.4, gt=0.0, le=1.0)
+    lexical_threshold: float = Field(default=0.45, gt=0.0, le=1.0)
     lexical_min_features: int = Field(default=15, ge=1)
     lexical_max_candidates: int = Field(default=5, ge=1)
 

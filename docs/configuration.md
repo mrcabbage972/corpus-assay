@@ -266,6 +266,10 @@ reproducible, and the `--exact-channel`, `--exact-min-chars` and `--confirm` /
 | `--exact-channel` | config `exact_channel` (`off`) | Exact-match channel: `short` matches the question (first field) of every item with fewer than `min_hits` n-grams, which the n-gram rule cannot flag; `all` matches every item. Verbatim after light normalization (NFKC, lowercase, whitespace), on word boundaries; a match flags the document. Needs `.items.text.jsonl`. |
 | `--exact-min-chars` | config `exact_min_chars` (`12`) | Questions shorter than this many characters (after light normalization) are not matched by the exact channel. |
 | `--confirm` / `--no-confirm` | config `confirm` (off) | For each flagged (document, item) pair, report the item's numbers found in the document and the longest common substring with its question, to tell copies from template variants. Report only: the flags do not change. Needs `.items.text.jsonl`. |
+| `--lexical-index` | none | *Experimental, report-only:* a `.lexical` index (`build-lexical-index`). Sub-documents holding most of an item's rare words and word pairs within one 64-token window are listed in `lexical_candidates/`; nothing is flagged. See [experimental-lexical-candidates.md](experimental-lexical-candidates.md). |
+| `--lexical-threshold` | `0.45` | Lexical channel: minimum share of an item's feature weight matched in one window. |
+| `--lexical-min-features` | `15` | Lexical channel: minimum distinct item features matched in that window. |
+| `--lexical-max-candidates` | `5` | Lexical channel: most candidate items listed per sub-document. |
 | `--boilerplate-threshold` | `50` | Item fan-out at which a matched n-gram counts as boilerplate in attribution. |
 | `--max-return-records` | `500` | Flagged records written per shard: a sample of the first N flagged. `0` removes the cap. |
 | `--all-records` | off | Write every flagged record (same as `--max-return-records 0`). |

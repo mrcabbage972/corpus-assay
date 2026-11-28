@@ -425,7 +425,7 @@ type BuildStats = (u32, usize, usize, usize, usize, usize);
 /// features_kept, postings, longest_posting)`.
 #[allow(clippy::too_many_arguments)]
 #[pyfunction]
-#[pyo3(signature = (items_text_path, out_path, max_df=20, max_share=0.2, window=DEFAULT_WINDOW, stride=DEFAULT_STRIDE, pair_reach=DEFAULT_PAIR_REACH, extra_meta="{}"))]
+#[pyo3(signature = (items_text_path, out_path, max_df=10, max_share=0.2, window=DEFAULT_WINDOW, stride=DEFAULT_STRIDE, pair_reach=DEFAULT_PAIR_REACH, extra_meta="{}"))]
 pub fn build_lexical_index_rust(
     py: Python<'_>,
     items_text_path: &str,
@@ -652,7 +652,7 @@ type CandidateTuple = (u32, f32, u32, u32, u32);
 /// Score texts against a lexical index, as the scanner does for each sub-document
 /// (each text normalized, then scored). For tests, evaluation and debugging.
 #[pyfunction]
-#[pyo3(signature = (lexical_path, texts, threshold=0.4, min_features=15, max_candidates=5))]
+#[pyo3(signature = (lexical_path, texts, threshold=0.45, min_features=15, max_candidates=5))]
 pub fn lexical_score_texts(
     py: Python<'_>,
     lexical_path: &str,

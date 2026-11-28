@@ -34,10 +34,10 @@ LEXICAL_FORMAT_VERSION = 1
 
 # Build defaults: a feature held by more than this many items (or this share of
 # them) carries no evidence. See docs/experimental-lexical-candidates.md.
-DEFAULT_MAX_DF = 20
+DEFAULT_MAX_DF = 10
 DEFAULT_MAX_SHARE = 0.2
 # Scan defaults.
-DEFAULT_THRESHOLD = 0.4
+DEFAULT_THRESHOLD = 0.45
 DEFAULT_MIN_FEATURES = 15
 DEFAULT_MAX_CANDIDATES = 5
 

@@ -533,7 +533,7 @@ class ScanOptions(NamedTuple):
         ),
     )
     lexical_threshold: float = typer.Option(
-        0.4,
+        0.45,
         "--lexical-threshold",
         min=0.01,
         max=1.0,
@@ -876,7 +876,7 @@ def build_lexical_index_cmd(
         None, "--out", help="Output path.", show_default="<index>.lexical"
     ),
     max_df: int = typer.Option(
-        20,
+        10,
         "--max-df",
         min=1,
         help=(

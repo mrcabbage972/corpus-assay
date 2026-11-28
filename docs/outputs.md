@@ -100,6 +100,17 @@ postings sorted by hash, per hash: u64 seed_hash, u32 n, n × (u32 item_id, u32 
 `<index>.spaced.meta.json` records the seed family, the verifier parameters, and the
 normalization hashes.
 
+## Lexical candidate index (`build-lexical-index`, experimental)
+
+`<index>.lexical`: the `CAFMTv1` header (file type 6, `record_count` = K features),
+a `u64` length and the JSON metadata (`format_version` 1, `n_items`, `window`,
+`stride`, `pair_reach`, `max_df`, `max_share`, `weights`, `uncovered_items`,
+`normalization_config_sha`, `items_text_sha256` of the item text it was built from,
+provenance, and `vocab`, the tokens in id order), then K sorted `u64` feature keys
+(`kind << 60 | a << 30 | b`; kind 1 token, 2 number pair, 3 word pair), K+1 `u64`
+posting offsets, and the postings, `(u32 item_idx, f32 weight)`. See
+[experimental-lexical-candidates.md](experimental-lexical-candidates.md).
+
 ## Scan outputs (`scan`, `run`, `run-hf`)
 
 ```
@@ -109,8 +120,17 @@ normalization hashes.
 ├── summaries/<shard>.summary.json
 ├── per_source_hits/<shard>.hits.bin
 ├── per_item_best/<shard>.json
-└── contaminated_docs/<shard>.decontam.sample.ndjson
+├── contaminated_docs/<shard>.decontam.sample.ndjson
+└── lexical_candidates/<shard>.ndjson      (with --lexical-index)
 ```
+
+`lexical_candidates/<shard>.ndjson` holds one record per sub-document with lexical
+candidates (`schema_version` 1: `doc_id`, `row_index`, `field`, `role`, `turn`,
+`part`, `channels` that flagged it, and `candidates`, each `item_id`, `score`,
+`features`, `window`); the layout is in
+[experimental-lexical-candidates.md](experimental-lexical-candidates.md). Shard
+summaries then carry `lexical_candidate_docs` and `lexical_candidates`, and
+`_FINAL_SUMMARY.json` carries `total_lexical_candidate_docs`.
 
 A Parquet shard split across workers (see `--rows-per-task`) is scanned in
 row-group ranges under `_parts/<shard>/`; once every range is done they are merged

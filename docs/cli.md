@@ -22,6 +22,7 @@ $ corpus-assay [OPTIONS] COMMAND [ARGS]...
 
 * `build-index`: Download HF benchmarks and build native...
 * `build-stopgrams-direct`: Build stop-grams directly from a...
+* `build-lexical-index`: [Experimental] Build a .lexical index for...
 * `build-spaced-index`: [Experimental] Build a .spaced index for...
 * `init-config`: Write a starter decontamination config...
 * `list-benchmarks`: List benchmark registry keys.
@@ -80,6 +81,28 @@ $ corpus-assay build-stopgrams-direct [OPTIONS]
 * `--tmp-dir <str>`: Optional directory for temp part files.
 * `--sketch-size <int>`: Max distinct n-gram candidates per worker.  [default: 200000]
 * `--keep-tmp`: Keep temporary part files instead of cleaning them up.
+* `--help`: Show this message and exit.
+
+## `corpus-assay build-lexical-index`
+
+[Experimental] Build a .lexical index for the lexical candidate channel.
+
+The index holds the protected items&#x27; rare words, word pairs and number pairs,
+tokenized with the scan&#x27;s normalization config. Scan with ``--lexical-index
+&lt;out&gt;`` to list likely reworded copies in ``lexical_candidates/`` (report-only).
+
+**Usage**:
+
+```console
+$ corpus-assay build-lexical-index [OPTIONS]
+```
+
+**Options**:
+
+* `--index <str>`: Native index (its .items.text.jsonl sidecar is read).  [required]
+* `--out <str>`: Output path.  [default: (&lt;index&gt;.lexical)]
+* `--max-df <int range>`: Drop features held by more than this many items: common words carry no evidence and make every lookup slow.  [default: 10; x&gt;=1]
+* `--max-share <float range>`: Also drop features held by more than this share of the items.  [default: 0.2; 0.0&lt;=x&lt;=1.0]
 * `--help`: Show this message and exit.
 
 ## `corpus-assay build-spaced-index`
@@ -262,6 +285,10 @@ $ corpus-assay scan [OPTIONS]
 * `--allow-unverified-stopgrams`: Allow stop-grams without a compatible meta file.
 * `--spaced-seeds <str>`: [Experimental] Path to a .spaced index for the spaced-seed recall channel.
 * `--allow-unverified-spaced`: Allow a spaced index without a compatible meta file.
+* `--lexical-index <str>`: [Experimental] Path to a .lexical index (build-lexical-index): list sub-documents that hold most of an item&#x27;s rare words and word pairs (likely reworded copies) in lexical_candidates/. Report-only: never flags a document.
+* `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
+* `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
+* `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--dry-run`: Plan scan only; do not execute.
 * `--config <str>`: YAML config with decontamination hyperparameters.  [required]
@@ -306,6 +333,10 @@ $ corpus-assay filter [OPTIONS]
 * `--allow-unverified-stopgrams`: Allow stop-grams without a compatible meta file.
 * `--spaced-seeds <str>`: [Experimental] Path to a .spaced index for the spaced-seed recall channel.
 * `--allow-unverified-spaced`: Allow a spaced index without a compatible meta file.
+* `--lexical-index <str>`: [Experimental] Path to a .lexical index (build-lexical-index): list sub-documents that hold most of an item&#x27;s rare words and word pairs (likely reworded copies) in lexical_candidates/. Report-only: never flags a document.
+* `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
+* `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
+* `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--config <str>`: YAML config with decontamination hyperparameters.  [required]
 * `--granularity <str>`: record: drop every row with a flagged sub-document. subdoc: remove only the flagged sub-documents (packed parts are dropped and the rest rejoined, an emptied text field is set to &#x27;&#x27;, an emptied chat turn is removed); a row left with no text is dropped.  [default: record]
@@ -355,6 +386,10 @@ $ corpus-assay selftest [OPTIONS]
 * `--allow-unverified-stopgrams`: Allow stop-grams without a compatible meta file.
 * `--spaced-seeds <str>`: [Experimental] Path to a .spaced index for the spaced-seed recall channel.
 * `--allow-unverified-spaced`: Allow a spaced index without a compatible meta file.
+* `--lexical-index <str>`: [Experimental] Path to a .lexical index (build-lexical-index): list sub-documents that hold most of an item&#x27;s rare words and word pairs (likely reworded copies) in lexical_candidates/. Report-only: never flags a document.
+* `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
+* `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
+* `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--config <str>`: YAML config with decontamination hyperparameters.  [required]
 * `--input, --input-glob <str>`: Input shards whose first records host the plants (--host corpus).
@@ -403,6 +438,10 @@ $ corpus-assay run-hf [OPTIONS]
 * `--allow-unverified-stopgrams`: Allow stop-grams without a compatible meta file.
 * `--spaced-seeds <str>`: [Experimental] Path to a .spaced index for the spaced-seed recall channel.
 * `--allow-unverified-spaced`: Allow a spaced index without a compatible meta file.
+* `--lexical-index <str>`: [Experimental] Path to a .lexical index (build-lexical-index): list sub-documents that hold most of an item&#x27;s rare words and word pairs (likely reworded copies) in lexical_candidates/. Report-only: never flags a document.
+* `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
+* `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
+* `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--allow-unpinned`: Allow benchmarks without a pinned revision.
 * `--allow-empty-benchmarks`: Build the index even if a benchmark loads no rows or indexes no n-grams (by default the build fails and writes nothing).
@@ -448,6 +487,10 @@ $ corpus-assay run [OPTIONS]
 * `--allow-unverified-stopgrams`: Allow stop-grams without a compatible meta file.
 * `--spaced-seeds <str>`: [Experimental] Path to a .spaced index for the spaced-seed recall channel.
 * `--allow-unverified-spaced`: Allow a spaced index without a compatible meta file.
+* `--lexical-index <str>`: [Experimental] Path to a .lexical index (build-lexical-index): list sub-documents that hold most of an item&#x27;s rare words and word pairs (likely reworded copies) in lexical_candidates/. Report-only: never flags a document.
+* `--lexical-threshold <float range>`: Lexical channel: minimum share of an item&#x27;s rare-feature weight a sub-document must cover within one window.  [default: 0.45; 0.01&lt;=x&lt;=1.0]
+* `--lexical-min-features <int range>`: Lexical channel: minimum distinct item features (words, word pairs, number pairs) matched in that window.  [default: 15; x&gt;=1]
+* `--lexical-max-candidates <int range>`: Lexical channel: most candidate items listed per sub-document.  [default: 5; x&gt;=1]
 * `--allow-config-mismatch`: Scan even if the index was built with a different ngram config.
 * `--allow-unpinned`: Allow benchmarks without a pinned revision.
 * `--allow-empty-benchmarks`: Build the index even if a benchmark loads no rows or indexes no n-grams (by default the build fails and writes nothing).

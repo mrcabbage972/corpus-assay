@@ -410,7 +410,7 @@ def test_scan_lists_reworded_copies_without_flagging_them(
         assert rec["row_index"] == row and rec["field"] == "text" and rec["part"] == 0
         assert [c["item_id"] for c in rec["candidates"]] == [0]
         cand = rec["candidates"][0]
-        assert 0.4 <= cand["score"] <= 1.0 and cand["features"] >= 5
+        assert 0.45 <= cand["score"] <= 1.0 and cand["features"] >= 5
     assert counts == {"docs": 2, "candidates": 2}
     # Off: no counts, no file.
     assert plain[3] == {} and plain[2] == []
@@ -512,7 +512,7 @@ def test_sidecar_from_other_items_is_refused(
 ) -> None:
     check_lexical_compatibility(index, lexical)
     meta = read_lexical_meta(lexical)
-    assert meta["n_items"] == 2 and meta["max_df"] == 20 and "vocab" not in meta
+    assert meta["n_items"] == 2 and meta["max_df"] == 10 and "vocab" not in meta
     other = _write_items_text(
         tmp_path / "o.native.items.text.jsonl", [[ITEM["question"]]]
     )

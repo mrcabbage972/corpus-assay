@@ -56,7 +56,10 @@ template. Both are off by default and need an index built by this version.
 This is a *verbatim-overlap* detector. Paraphrases, translations, and heavily edited
 copies will not be flagged. An experimental spaced-seed channel
 ([docs](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/experimental-spaced-seeds.md))
-recovers lightly edited copies.
+recovers lightly edited copies. An experimental lexical candidate channel
+([docs](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/experimental-lexical-candidates.md)) lists likely
+reworded copies for review: documents holding most of an item's rare words and word
+pairs in one place. It never flags a document.
 
 ## Performance
 
@@ -225,6 +228,7 @@ benchmarks:
 | `reproduce` | Re-run a scan from its `_RUN_MANIFEST.json` after checking input hashes |
 | `build-stopgrams-direct` | Learn stop-grams (frequent background n-grams) from a corpus |
 | `build-spaced-index` | *Experimental:* build the spaced-seed index |
+| `build-lexical-index` | *Experimental:* build the lexical candidate index (`scan --lexical-index`) |
 
 `corpus-assay <command> --help` shows every option. The full reference is in
 [docs/cli.md](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/cli.md).
@@ -389,6 +393,7 @@ if __name__ == "__main__":  # required: scan workers are spawned processes
 - [Output and file formats](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/outputs.md)
 - [CLI reference](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/cli.md)
 - [Experimental: spaced seeds](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/experimental-spaced-seeds.md)
+- [Experimental: lexical candidates](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/experimental-lexical-candidates.md)
 - [Architecture](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/architecture.md)
 - [Relation to the MixtureVitae decontamination](https://github.com/mrcabbage972/corpus-assay/blob/main/docs/lineage.md)
 

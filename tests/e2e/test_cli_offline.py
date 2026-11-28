@@ -913,7 +913,9 @@ def test_lexical_candidates_find_a_reworded_copy(
     assert summary["total_lexical_candidate_docs"] == 1
     (rec,) = [
         json.loads(line)
-        for line in (out / "lexical_candidates" / "a.ndjson").read_text("utf-8").splitlines()
+        for line in (out / "lexical_candidates" / "a.ndjson")
+        .read_text("utf-8")
+        .splitlines()
     ]
     assert rec["doc_id"] == "re0-part-0" and rec["channels"] == []
     assert [c["item_id"] for c in rec["candidates"]] == [1]

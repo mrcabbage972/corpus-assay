@@ -20,6 +20,7 @@ version from 3.12 up.
 | `selftest.py` | Planting, scanning and recall scoring (`selftest`) |
 | `stopgrams.py` | Stop-gram builder and compatibility checks |
 | `spaced_seeds.py`, `spaced_index.py` | Experimental spaced-seed reference implementation and `.spaced` format |
+| `lexical.py` | Experimental lexical candidate channel: `.lexical` build wrapper, metadata and compatibility checks |
 | `normalization.py`, `constants.py` | Normalization-config staging, defaults |
 | `services/` | `validate-config`, HF-to-Parquet materialization, index cache, dry-run planning |
 | `schemas/` | Pydantic models for every JSON artifact |
@@ -35,11 +36,13 @@ version from 3.12 up.
 | `index.rs`, `mmap_index.rs`, `items_index.rs` | Load the `.native`, `.attr` (in memory or memory-mapped) and `.items` artifacts, with per-process caches |
 | `stopgrams.rs` | Memory-mapped stop-gram set |
 | `spaced.rs` | Experimental spaced-seed matcher and verifier |
+| `lexical.rs` | Experimental lexical candidate channel: `.lexical` build (from `.items.text.jsonl`, with the scan's normalization) and the windowed rare-feature scorer |
 | `formats.rs` | The shared binary header |
 
 The exported functions are `scan_stream_rust`, the `text` utilities
 (`normalize_text`, `hash_ngram`, `ngram_allowed`, `ngram_filter`, config hashes,
-`set_ngram_config_path`), and two spaced-seed parity helpers used by tests. Their
+`set_ngram_config_path`), two spaced-seed parity helpers used by tests, and
+`build_lexical_index_rust` / `lexical_score_texts` for the lexical channel. Their
 signatures are in `python/corpus_assay/_native.pyi`.
 
 ## Normalization config lifecycle

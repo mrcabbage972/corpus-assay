@@ -35,7 +35,7 @@ def scan_stream_rust(
     channel_counts: dict[str, int] | None = None,
     row_groups: tuple[int, int] | None = None,
     lexical_path: str | None = None,
-    lexical_threshold: float = 0.4,
+    lexical_threshold: float = 0.45,
     lexical_min_features: int = 15,
     lexical_max_candidates: int = 5,
     out_lexical_path: str | None = None,
@@ -98,7 +98,7 @@ def spaced_verified_item_rust(
 def build_lexical_index_rust(
     items_text_path: str,
     out_path: str,
-    max_df: int = 20,
+    max_df: int = 10,
     max_share: float = 0.2,
     window: int = 64,
     stride: int = 32,
@@ -113,7 +113,7 @@ def build_lexical_index_rust(
 def lexical_score_texts(
     lexical_path: str,
     texts: list[str],
-    threshold: float = 0.4,
+    threshold: float = 0.45,
     min_features: int = 15,
     max_candidates: int = 5,
 ) -> list[list[tuple[int, float, int, int, int]]]:

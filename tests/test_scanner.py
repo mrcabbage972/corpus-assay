@@ -112,7 +112,7 @@ def cfg(workdir: Path) -> Any:
         exact_min_chars=12,
         confirm=False,
         lexical_path=None,
-        lexical_threshold=0.4,
+        lexical_threshold=0.45,
         lexical_min_features=15,
         lexical_max_candidates=5,
     )
@@ -205,7 +205,7 @@ def patch_rust_scanner(monkeypatch: pytest.MonkeyPatch) -> None:
         channel_counts: dict[str, int] | None = None,
         row_groups: tuple[int, int] | None = None,
         lexical_path: str | None = None,
-        lexical_threshold: float = 0.4,
+        lexical_threshold: float = 0.45,
         lexical_min_features: int = 15,
         lexical_max_candidates: int = 5,
         out_lexical_path: str | None = None,

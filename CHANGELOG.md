@@ -8,6 +8,20 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Experimental, report-only lexical candidate channel for reworded copies, which the
+  n-gram channel misses. `build-lexical-index --index X.native` writes `X.native.lexical`
+  from the item text sidecar: the items' rare words, word pairs and number pairs,
+  tokenized with the scan's normalization. `scan --lexical-index` (also on `run`,
+  `run-hf`, `filter` and `selftest`) lists, per sub-document, the items whose features
+  it holds within one 64-token window (`--lexical-threshold`, `--lexical-min-features`,
+  `--lexical-max-candidates`), in `lexical_candidates/<shard>.ndjson`. Candidates never
+  flag a document. On held-out paraphrased plants it listed 31.5% of those the n-gram
+  and exact channels missed; about a quarter to a half of the listed background
+  documents held a real copy, depending on the corpus. See
+  `docs/experimental-lexical-candidates.md`. New file format: `.lexical` (`CAFMTv1`
+  file type 6). New optional summary fields: `lexical_candidate_docs`,
+  `lexical_candidates`, `total_lexical_candidate_docs`; the run manifest's `outputs`
+  gains `lexical_candidates`.
 - Parquet shards are split across workers by row group, so a run over a few large
   shards uses every worker without splitting the files by hand. By default a scan
   splits when there are fewer than 4 shards per worker, into about 4 tasks per

@@ -116,6 +116,11 @@ Each shard is processed by one worker process, in this order:
      [experimental-spaced-seeds.md](experimental-spaced-seeds.md).
    - **Exact match** (`--exact-channel short|all`, off by default); see below. A
      match flags the sub-document whatever the n-gram gate decided.
+   - Lexical candidates (experimental, report-only, `--lexical-index`): on the same
+     normalized tokens, items whose rare words and word pairs the sub-document holds
+     within one window are listed in `lexical_candidates/` as likely reworded copies.
+     They never flag a document. See
+     [experimental-lexical-candidates.md](experimental-lexical-candidates.md).
 6. For flagged documents, a record is emitted. By default this is a sample: the first
    `--max-return-records` flagged sub-documents per shard (default 500); `--all-records`
    or `--max-return-records 0` emits every one. It carries per-benchmark hit counts
