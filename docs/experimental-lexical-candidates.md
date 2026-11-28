@@ -119,7 +119,28 @@ Looser settings find more, at lower precision. At `--max-df 5`,
 `--lexical-threshold 0.25`, it lists 56% of the missed plants, but only about a
 fifth of the candidate documents are real.
 
-<!-- MV_RESULTS -->
+**A second corpus.** The same settings were run on one MixtureVitae shard
+(`ontocord/MixtureVitae-v1-decontaminated`, `synthetic_instruct/os-q2-2`: 1,544,681
+synthetic instruction documents, already decontaminated). With MixtureVitae
+documents as hosts, recall on the planted test items was unchanged:
+
+- 27% of rewordings, 44% of restructurings and 26% of the GPT-4 rephrasings;
+- 31.5% of the plants the n-gram and exact channels missed.
+
+The shard itself gave 9,616 candidate documents (0.62%). Of 294 sampled candidate
+pairs, only 2 held a copy or paraphrase (0.7%, CI 0.2-2.4%); 245 were on the same
+topic, mostly MMLU. The score does not separate the two: 0 of 17 pairs scoring 0.8 or
+more were real. In a corpus written about the same subjects as a benchmark, sharing
+its rare words is not copying, and this channel cannot tell them apart.
+
+Precision therefore depends on the corpus, from about half to under 1%, while recall
+does not. Use the candidates as a review list. Expect few real finds in a corpus that
+was already decontaminated or that covers a benchmark's topics. Each pair can be
+checked with `--confirm` evidence or by reading it.
+
+**Cost.** On a 32-vCPU n2-standard-32 VM with the 45k-item index, scanning that shard
+took 30% longer with the channel on (455 s to 590 s with 32 workers; 38% with one
+worker). Each worker's peak memory grew by about 230 MB (429 MB to 663 MB).
 
 ## Limits
 
@@ -132,4 +153,8 @@ fifth of the candidate documents are real.
   shares rare identifiers. Most false candidates on chat data came from MMLU and these.
 - **Languages:** tokens are those of the n-gram normalization (ASCII words and digits).
   Non-English copies are not found.
-- **Memory:** each scan worker loads the index into memory, about 300 MB for 45k items.
+- **Topical corpora:** documents on the same subject as a benchmark share its rare
+  words. On a synthetic instruction corpus about MMLU's subjects, under 1% of the
+  candidates were real.
+- **Cost:** about 30% more scan time and 230 MB more memory per worker for a 45k-item
+  index. Each worker holds its own copy of the index.
