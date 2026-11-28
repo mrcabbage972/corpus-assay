@@ -34,6 +34,12 @@ def scan_stream_rust(
     confirm: bool = False,
     channel_counts: dict[str, int] | None = None,
     row_groups: tuple[int, int] | None = None,
+    lexical_path: str | None = None,
+    lexical_threshold: float = 0.4,
+    lexical_min_features: int = 15,
+    lexical_max_candidates: int = 5,
+    out_lexical_path: str | None = None,
+    lexical_counts: dict[str, int] | None = None,
 ) -> tuple[int, int, list[str], int]:
     """Scan a Parquet stream; returns ``(scanned, contaminated, records, empty)``.
 
@@ -56,6 +62,12 @@ def scan_stream_rust(
     (copied to a temporary file first). ``row_groups=(start, end)`` reads only
     that half-open range of the file's row groups; ``row_index`` in the records
     still counts rows from the start of the file.
+
+    ``lexical_path`` turns on the experimental lexical candidate channel
+    (report-only): each sub-document is scored against that ``.lexical`` index and
+    its candidates are written as JSON lines to ``out_lexical_path``;
+    ``lexical_counts`` receives ``docs`` (sub-documents with candidates) and
+    ``candidates``.
     """
 
 def set_ngram_config_path(path: str) -> None: ...
@@ -83,3 +95,27 @@ def spaced_verified_item_rust(
     ver_min_span: int,
     ver_identity: float,
 ) -> int | None: ...
+def build_lexical_index_rust(
+    items_text_path: str,
+    out_path: str,
+    max_df: int = 20,
+    max_share: float = 0.2,
+    window: int = 64,
+    stride: int = 32,
+    pair_reach: int = 6,
+    extra_meta: str = "{}",
+) -> tuple[int, int, int, int, int, int]:
+    """Build a ``.lexical`` index from an ``.items.text.jsonl`` sidecar; returns
+    ``(n_items, uncovered_items, features_seen, features_kept, postings,
+    longest_posting)``. ``extra_meta`` (a JSON object) is merged into the file's
+    metadata."""
+
+def lexical_score_texts(
+    lexical_path: str,
+    texts: list[str],
+    threshold: float = 0.4,
+    min_features: int = 15,
+    max_candidates: int = 5,
+) -> list[list[tuple[int, float, int, int, int]]]:
+    """Lexical candidates of each text, as the scanner scores a sub-document:
+    ``(item, score, features, window_start, window_end)``, strongest first."""

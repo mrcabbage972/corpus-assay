@@ -33,6 +33,10 @@ pub enum FileType {
     /// (bit k = the n-gram occurs in the item's k-th spec field). Same header;
     /// the record layout is told apart by the file type.
     ItemPostingsV2 = 5,
+    /// Lexical candidate postings (`<index>.lexical`): per rare word or word-pair
+    /// feature of the protected items, the items holding it and the feature's share
+    /// of each item's weight. See `lexical.rs`.
+    LexicalPostings = 6,
 }
 
 #[derive(Clone, Copy, Debug)]

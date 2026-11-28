@@ -54,21 +54,29 @@ def scan_file(
     layout: OutputLayout,
     channel_counts: dict[str, int] | None = None,
     row_groups: tuple[int, int] | None = None,
+    lexical_counts: dict[str, int] | None = None,
 ) -> tuple[int, int, int, list[str]]:
     """Scan one shard: ``(scanned, contaminated, empty_after_filter, records)``.
 
     ``channel_counts``, when given, receives the flagged sub-documents per
     enabled channel (``ngram``, ``spaced``, ``exact``). ``row_groups=(start,
     end)`` scans only that range of a Parquet shard's row groups; record row
-    indexes still count from the start of the shard.
+    indexes still count from the start of the shard. With the lexical channel
+    on, candidates go to ``layout.lexical_candidates_path`` and
+    ``lexical_counts`` receives ``docs`` and ``candidates``.
     """
     stem = layout.stem_from_path(file_path)
     hits_path = layout.per_hits_path(stem)
     item_best_path = layout.per_item_best_path(stem)
     # Written only when the index has item postings; drop one from an earlier run.
     item_best_path.unlink(missing_ok=True)
+    lexical_path = layout.lexical_candidates_path(stem)
+    lexical_path.unlink(missing_ok=True)
+    if cfg.lexical_path:
+        lexical_path.parent.mkdir(parents=True, exist_ok=True)
     index_backend = _resolve_index_backend(cfg)
     counts: dict[str, int] = {}
+    lex_counts: dict[str, int] = {}
 
     # Warn about unscanned columns once per shard, not once per row-group range.
     warn = row_groups is None or row_groups[0] == 0
@@ -102,10 +110,18 @@ def scan_file(
             confirm=cfg.confirm,
             channel_counts=counts,
             row_groups=row_groups,
+            lexical_path=cfg.lexical_path,
+            lexical_threshold=cfg.lexical_threshold,
+            lexical_min_features=cfg.lexical_min_features,
+            lexical_max_candidates=cfg.lexical_max_candidates,
+            out_lexical_path=str(lexical_path) if cfg.lexical_path else None,
+            lexical_counts=lex_counts,
         )
 
     if channel_counts is not None:
         channel_counts.update({str(k): int(v) for k, v in counts.items()})
+    if lexical_counts is not None:
+        lexical_counts.update({str(k): int(v) for k, v in lex_counts.items()})
     return int(scanned), int(contaminated), int(empty_after_filter), list(json_results)
 
 
@@ -243,8 +259,10 @@ def build_scan_summary(
     hits_path: Path,
     run_fingerprint: dict[str, Any],
     channel_counts: dict[str, int] | None = None,
+    lexical_counts: dict[str, int] | None = None,
 ) -> ScanSummary:
     per_source = aggregate_per_source_hits(hits_path)
+    lexical = lexical_counts or {}
     return ScanSummary(
         file=filename,
         scanned=scanned,
@@ -253,6 +271,8 @@ def build_scan_summary(
         empty_after_filter=empty_after_filter,
         per_source=per_source.to_legacy_dict(),
         contaminated_by_channel=dict(channel_counts or {}),
+        lexical_candidate_docs=lexical.get("docs"),
+        lexical_candidates=lexical.get("candidates"),
         run_fingerprint=run_fingerprint,
     )
 
@@ -288,8 +308,14 @@ def scan_one_file_worker(
 
     try:
         channels: dict[str, int] = {}
+        lexical: dict[str, int] = {}
         scanned, contaminated, empty_after_filter, json_results = scan_file(
-            file_path, cfg, layout, channel_counts=channels, row_groups=row_groups
+            file_path,
+            cfg,
+            layout,
+            channel_counts=channels,
+            row_groups=row_groups,
+            lexical_counts=lexical,
         )
     except Exception as e:
         return ScanSummary(file=file_path.name, error=str(e))
@@ -306,6 +332,7 @@ def scan_one_file_worker(
         hits_path,
         run_fingerprint,
         channel_counts=channels,
+        lexical_counts=lexical,
     )
     write_summary(summary_path, summary)
     if row_groups is None:

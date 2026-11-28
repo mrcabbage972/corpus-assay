@@ -99,6 +99,7 @@ def test_manifest_records_text_keys_and_messages_key(tmp_path: Path) -> None:
         contamination_rate=0.0,
         total_empty_after_filter=0,
         total_contaminated_by_channel={},
+        total_lexical_candidate_docs=None,
         failed_files=0,
         total_files=0,
         per_file=[],

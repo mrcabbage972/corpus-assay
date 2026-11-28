@@ -38,9 +38,20 @@ static NUMBER_RE: Lazy<Regex> =
 /// strings (a list-valued field such as multiple-choice options).
 #[derive(Deserialize)]
 #[serde(untagged)]
-enum FieldValue {
+pub(crate) enum FieldValue {
     One(String),
     Many(Vec<String>),
+}
+
+impl FieldValue {
+    /// The field as one text (list elements joined by spaces, as the n-gram
+    /// index's `field_text` does).
+    pub(crate) fn text(&self) -> String {
+        match self {
+            FieldValue::One(s) => s.clone(),
+            FieldValue::Many(parts) => parts.join(" "),
+        }
+    }
 }
 
 #[derive(Deserialize)]

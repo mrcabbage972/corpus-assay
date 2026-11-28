@@ -156,6 +156,16 @@ class ScanConfig(BaseModel):
     # the item's numbers found in the doc and the longest common substring.
     # Never changes which documents are flagged. Needs `.items.text.jsonl`.
     confirm: bool = False
+    # Experimental lexical candidate channel (report-only): path to a `.lexical`
+    # sidecar (build-lexical-index). Every sub-document is scored against it and
+    # those covering at least `lexical_threshold` of an item's rare-feature weight
+    # within one window, matching at least `lexical_min_features` of its distinct
+    # features, are written to lexical_candidates/. Never changes which documents
+    # are flagged. See docs/experimental-lexical-candidates.md.
+    lexical_path: str | None = None
+    lexical_threshold: float = Field(default=0.4, gt=0.0, le=1.0)
+    lexical_min_features: int = Field(default=15, ge=1)
+    lexical_max_candidates: int = Field(default=5, ge=1)
 
     @field_validator("index_backend")
     @classmethod

@@ -39,6 +39,14 @@ class OutputLayout:
     def per_item_best_dir(self) -> Path:
         return self.out_dir / "per_item_best"
 
+    @property
+    def lexical_dir(self) -> Path:
+        """Lexical candidate records (only with the lexical channel on)."""
+        return self.out_dir / "lexical_candidates"
+
+    def lexical_candidates_path(self, stem: str) -> Path:
+        return self.lexical_dir / f"{stem}.ndjson"
+
     def per_hits_path(self, stem: str) -> Path:
         return self.hits_dir / f"{stem}.hits.bin"
 

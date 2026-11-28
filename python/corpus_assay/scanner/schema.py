@@ -30,6 +30,10 @@ class ScanSummary(BaseModel):
     # sub-document flagged by several channels counts in each. Empty in
     # summaries written before channels were counted.
     contaminated_by_channel: Dict[str, int] = Field(default_factory=dict)
+    # Lexical candidate channel (report-only): sub-documents with candidates and
+    # candidates in all. None when the channel was off.
+    lexical_candidate_docs: int | None = None
+    lexical_candidates: int | None = None
     error: str | None = None
     run_fingerprint: dict[str, Any] | None = None
 
@@ -50,6 +54,9 @@ class RunSummary(BaseModel):
     total_empty_after_filter: int
     # Flagged sub-documents per channel, summed over the ok shards.
     total_contaminated_by_channel: dict[str, int] = Field(default_factory=dict)
+    # Sub-documents with lexical candidates, summed over the ok shards (None when
+    # the lexical channel was off).
+    total_lexical_candidate_docs: int | None = None
 
     # Useful for downstream reporting (CSV, debugging, etc.)
     per_file: list[ScanSummary] = Field(default_factory=list)

@@ -241,6 +241,11 @@ def write_run_outputs(layout: OutputLayout, run: RunSummary, cfg: ScanConfig) ->
                 results_ndjson=str(layout.contaminated_dir.relative_to(layout.out_dir)),
                 hits_bin=str(layout.hits_dir.relative_to(layout.out_dir)),
                 final_summary_json=layout.final_summary_json.name,
+                lexical_candidates=(
+                    str(layout.lexical_dir.relative_to(layout.out_dir))
+                    if cfg.lexical_path
+                    else None
+                ),
             ),
             config=cfg.model_dump(),
             stopgrams=_build_stopgrams_manifest(cfg),
@@ -258,6 +263,7 @@ def write_run_outputs(layout: OutputLayout, run: RunSummary, cfg: ScanConfig) ->
             contamination_rate=run.contamination_rate,
             total_empty_after_filter=run.total_empty_after_filter,
             total_contaminated_by_channel=dict(run.total_contaminated_by_channel),
+            total_lexical_candidate_docs=run.total_lexical_candidate_docs,
             failed_files=run.failed_files,
             total_files=run.total_files,
         ).model_dump_json(indent=2),

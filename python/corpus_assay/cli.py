@@ -522,6 +522,41 @@ class ScanOptions(NamedTuple):
         "--allow-unverified-spaced",
         help="Allow a spaced index without a compatible meta file.",
     )
+    lexical_index: str | None = typer.Option(
+        None,
+        "--lexical-index",
+        help=(
+            "[Experimental] Path to a .lexical index (build-lexical-index): list "
+            "sub-documents that hold most of an item's rare words and word pairs "
+            "(likely reworded copies) in lexical_candidates/. Report-only: never "
+            "flags a document."
+        ),
+    )
+    lexical_threshold: float = typer.Option(
+        0.4,
+        "--lexical-threshold",
+        min=0.01,
+        max=1.0,
+        help=(
+            "Lexical channel: minimum share of an item's rare-feature weight a "
+            "sub-document must cover within one window."
+        ),
+    )
+    lexical_min_features: int = typer.Option(
+        15,
+        "--lexical-min-features",
+        min=1,
+        help=(
+            "Lexical channel: minimum distinct item features (words, word pairs, "
+            "number pairs) matched in that window."
+        ),
+    )
+    lexical_max_candidates: int = typer.Option(
+        5,
+        "--lexical-max-candidates",
+        min=1,
+        help="Lexical channel: most candidate items listed per sub-document.",
+    )
     allow_config_mismatch: bool = typer.Option(
         False,
         "--allow-config-mismatch",
@@ -637,6 +672,10 @@ def _scan_config_from_options(
             else opts.exact_min_chars
         ),
         confirm=cfg.confirm if opts.confirm is None else opts.confirm,
+        lexical_path=opts.lexical_index,
+        lexical_threshold=opts.lexical_threshold,
+        lexical_min_features=opts.lexical_min_features,
+        lexical_max_candidates=opts.lexical_max_candidates,
         **extra,
     )
     try:
@@ -825,6 +864,64 @@ def build_stopgrams_direct(
         tmp_dir=tmp_dir,
         sketch_size=sketch_size,
         cleanup_parts=not keep_tmp,
+    )
+
+
+@app.command("build-lexical-index")
+def build_lexical_index_cmd(
+    index: str = typer.Option(
+        ..., "--index", help="Native index (its .items.text.jsonl sidecar is read)."
+    ),
+    out: str | None = typer.Option(
+        None, "--out", help="Output path.", show_default="<index>.lexical"
+    ),
+    max_df: int = typer.Option(
+        20,
+        "--max-df",
+        min=1,
+        help=(
+            "Drop features held by more than this many items: common words carry "
+            "no evidence and make every lookup slow."
+        ),
+    ),
+    max_share: float = typer.Option(
+        0.2,
+        "--max-share",
+        min=0.0,
+        max=1.0,
+        help="Also drop features held by more than this share of the items.",
+    ),
+) -> None:
+    """[Experimental] Build a .lexical index for the lexical candidate channel.
+
+    The index holds the protected items' rare words, word pairs and number pairs,
+    tokenized with the scan's normalization config. Scan with ``--lexical-index
+    <out>`` to list likely reworded copies in ``lexical_candidates/`` (report-only).
+    """
+    from corpus_assay.lexical import build_lexical_index
+
+    index_path = Path(index)
+    meta_path = index_path.with_name(f"{index_path.name}.meta.json")
+    if meta_path.exists():
+        index_hash = json.loads(meta_path.read_text(encoding="utf-8")).get(
+            "ngram_config_hash"
+        )
+        if index_hash and index_hash != ngram_config_hash():
+            raise typer.BadParameter(
+                "The index was built with a different ngram normalization config "
+                f"(index {index_hash[:12]}, active {ngram_config_hash()[:12]}). Pass "
+                "the --ngram-config used for build-index."
+            )
+    try:
+        path, stats = build_lexical_index(
+            index_path, out, max_df=max_df, max_share=max_share
+        )
+    except (FileNotFoundError, ValueError) as e:
+        raise typer.BadParameter(str(e)) from e
+    typer.echo(
+        f"Wrote {path}: {stats.n_items:,} items ({stats.uncovered_items:,} with no "
+        f"feature kept), {stats.features_kept:,} features, {stats.postings:,} "
+        f"postings (longest {stats.longest_posting:,})."
     )
 
 

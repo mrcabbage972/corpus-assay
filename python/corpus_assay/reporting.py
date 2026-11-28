@@ -83,6 +83,7 @@ class FinalSummary(BaseModel):
     contamination_rate: float = 0.0
     total_empty_after_filter: int = 0
     total_contaminated_by_channel: dict[str, int] = Field(default_factory=dict)
+    total_lexical_candidate_docs: int | None = None
     failed_files: int = 0
     total_files: int = 0
 
@@ -98,6 +99,8 @@ class ReportScanSummary(BaseModel):
     # Flagged sub-documents per channel (ngram, spaced, exact); empty for scans
     # written before channels were counted.
     total_contaminated_by_channel: dict[str, int] = Field(default_factory=dict)
+    # Sub-documents with lexical candidates (None: the channel was off).
+    total_lexical_candidate_docs: int | None = None
 
 
 # A flagged (document, item) pair is listed as a likely template variant when
@@ -337,6 +340,7 @@ def _load_scan_summary(
             contamination_rate=final_summary.contamination_rate,
             total_empty_after_filter=final_summary.total_empty_after_filter,
             total_contaminated_by_channel=final_summary.total_contaminated_by_channel,
+            total_lexical_candidate_docs=final_summary.total_lexical_candidate_docs,
         )
 
     total_files = len(summary_paths)
@@ -346,6 +350,7 @@ def _load_scan_summary(
     total_contaminated = 0
     total_empty_after_filter = 0
     by_channel: dict[str, int] = defaultdict(int)
+    lexical_docs: int | None = None
 
     for path in summary_paths:
         summary = ScanSummary.model_validate_json(path.read_text(encoding="utf-8"))
@@ -358,6 +363,8 @@ def _load_scan_summary(
         total_empty_after_filter += int(summary.empty_after_filter)
         for channel, count in summary.contaminated_by_channel.items():
             by_channel[channel] += int(count)
+        if summary.lexical_candidate_docs is not None:
+            lexical_docs = (lexical_docs or 0) + summary.lexical_candidate_docs
 
     contamination_rate = (
         (total_contaminated / total_docs_scanned) if total_docs_scanned else 0.0
@@ -371,6 +378,7 @@ def _load_scan_summary(
         contamination_rate=contamination_rate,
         total_empty_after_filter=total_empty_after_filter,
         total_contaminated_by_channel=dict(sorted(by_channel.items())),
+        total_lexical_candidate_docs=lexical_docs,
     )
 
 
@@ -864,6 +872,15 @@ def _render_markdown_report(
                 + " (a doc flagged by several channels counts in each)"
             ]
             if scan_summary.total_contaminated_by_channel
+            else []
+        ),
+        *(
+            [
+                "- Docs with lexical candidates (experimental, report-only, not "
+                f"flagged): `{scan_summary.total_lexical_candidate_docs}`; see "
+                "`lexical_candidates/`"
+            ]
+            if scan_summary.total_lexical_candidate_docs is not None
             else []
         ),
         "",

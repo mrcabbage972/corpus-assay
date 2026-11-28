@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 import math
 import re
+import shutil
 import struct
 from bisect import bisect_right
 from collections.abc import Sequence
@@ -296,6 +297,17 @@ def merge_part_outputs(
     records: list[str] = []
     cap = cfg.max_return_records
     channels: dict[str, int] = {}
+    # Lexical candidates: every record, ranges in row order.
+    lexical_out = layout.lexical_candidates_path(stem)
+    lexical_out.unlink(missing_ok=True)
+    lexical_parts = [p.lexical_candidates_path(stem) for p in part_layouts]
+    if cfg.lexical_path:
+        lexical_out.parent.mkdir(parents=True, exist_ok=True)
+        with lexical_out.open("wb") as out:
+            for part_path in lexical_parts:
+                if part_path.exists():
+                    with part_path.open("rb") as f:
+                        shutil.copyfileobj(f, out)
     for part in part_layouts:
         hits_path = part.per_hits_path(stem)
         if hits_path.exists():
@@ -324,6 +336,12 @@ def merge_part_outputs(
     scanned = sum(s.scanned for s in part_summaries)
     contaminated = sum(s.contaminated for s in part_summaries)
     empty_after_filter = sum(s.empty_after_filter for s in part_summaries)
+    lexical_counts: dict[str, int] = {}
+    if cfg.lexical_path:
+        lexical_counts = {
+            "docs": sum(s.lexical_candidate_docs or 0 for s in part_summaries),
+            "candidates": sum(s.lexical_candidates or 0 for s in part_summaries),
+        }
 
     hits_path = layout.per_hits_path(stem)
     _write_hits(hits_path, pairs, cfg.ngram)
@@ -348,6 +366,7 @@ def merge_part_outputs(
         hits_path,
         run_fingerprint,
         channel_counts=channels,
+        lexical_counts=lexical_counts,
     )
     write_summary(layout.summary_path(stem), summary)
 

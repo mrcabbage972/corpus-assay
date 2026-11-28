@@ -5,6 +5,7 @@ use crate::exact::{
 use crate::formats::{write_header, FileType};
 use crate::index::{get_attr_index, get_hash_index, get_index_ngram};
 use crate::items_index::{get_items_index, items_sidecar_exists, ItemPostings};
+use crate::lexical::{load_lexical_cached, Candidate, LexicalIndex, LexicalParams, LexicalScratch};
 use crate::mmap_index::MmapAttrIndex;
 use crate::spaced::{load_spaced_cached, SpacedIndex};
 use crate::stopgrams::StopGramsSet;
@@ -158,8 +159,44 @@ enum GateMode {
     Item,
 }
 
-/// `(scanned, contaminated, records, empty_after_filter, flagged per channel)`.
-type ScanOutput = (usize, usize, Vec<String>, usize, [usize; 3]);
+/// `(scanned, contaminated, records, empty_after_filter, flagged per channel,
+/// (sub-documents with lexical candidates, lexical candidates))`.
+type ScanOutput = (usize, usize, Vec<String>, usize, [usize; 3], (usize, usize));
+
+/// Version of the lexical candidate records (`lexical_candidates/<shard>.ndjson`);
+/// mirrored by `LEXICAL_RECORD_SCHEMA_VERSION` in `python/corpus_assay/lexical.py`.
+const LEXICAL_RECORD_SCHEMA_VERSION: u32 = 1;
+
+/// One candidate item in a lexical candidate record.
+#[derive(Serialize)]
+struct LexicalCandidateOut {
+    item_id: u32,
+    /// Share of the item's feature weight matched in the best window.
+    score: f32,
+    /// Distinct item features matched in the best window.
+    features: u32,
+    /// `[start, end)` of the best window, in the sub-document's normalized tokens.
+    window: (u32, u32),
+}
+
+/// A sub-document with lexical candidates. Report-only: candidates never change
+/// the flag, and `channels` says which channels (if any) flagged the sub-document.
+#[derive(Serialize)]
+struct LexicalRecord<'a> {
+    schema_version: u32,
+    doc_id: String,
+    row_index: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    field: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    role: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    turn: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    part: Option<usize>,
+    channels: Vec<&'static str>,
+    candidates: Vec<LexicalCandidateOut>,
+}
 
 static STOPGRAM_CACHE: Lazy<Mutex<HashMap<String, Arc<StopGramsSet>>>> =
     Lazy::new(|| Mutex::new(HashMap::new()));
@@ -213,6 +250,17 @@ struct PreparedScan {
     /// Item text channels (exact match, choices, confirmation); `None` unless
     /// the exact channel or `--confirm` is on.
     text: Option<TextChannels>,
+    /// Experimental lexical candidate channel (report-only); `None` when off.
+    lexical: Option<LexicalChannel>,
+    /// Where to write the shard's lexical candidate records.
+    out_lexical_path: Option<String>,
+}
+
+/// The lexical index and its scan-time thresholds.
+#[derive(Clone)]
+struct LexicalChannel {
+    index: Arc<LexicalIndex>,
+    params: LexicalParams,
 }
 
 /// The item text and what to do with it.
@@ -554,6 +602,9 @@ struct Scorer {
     /// Light-normalized text of the last sub-document, when `light_ready`.
     light: String,
     light_ready: bool,
+    lexical_scratch: LexicalScratch,
+    /// Lexical candidates of the last sub-document (empty when the channel is off).
+    lexical: Vec<Candidate>,
 }
 
 impl Scorer {
@@ -562,7 +613,24 @@ impl Scorer {
     /// whatever the n-gram gate decided.
     fn score(&mut self, cfg: &PreparedScan, re: &'static Regex, sub_text: &str) -> SubDocOutcome {
         self.light_ready = false;
-        let outcome = self.score_ngram(cfg, re, sub_text);
+        self.lexical.clear();
+        self.per_item_hits.clear();
+        self.hits_by_src.clear();
+        self.distinct_hits = 0;
+        if sub_text.is_empty() || (sub_text.len() < cfg.n * 2) {
+            return SubDocOutcome::Skipped;
+        }
+        let toks = normalize_text_rust(sub_text, re);
+        let outcome = self.score_ngram(cfg, &toks);
+        // Lexical candidates (report-only) on the same normalized tokens.
+        if let Some(lexical) = cfg.lexical.as_ref() {
+            lexical.index.score(
+                &toks,
+                &lexical.params,
+                &mut self.lexical_scratch,
+                &mut self.lexical,
+            );
+        }
         let Some(matcher) = cfg.text.as_ref().and_then(|t| t.matcher.as_ref()) else {
             return outcome;
         };
@@ -599,20 +667,9 @@ impl Scorer {
         &self.light
     }
 
-    fn score_ngram(
-        &mut self,
-        cfg: &PreparedScan,
-        re: &'static Regex,
-        sub_text: &str,
-    ) -> SubDocOutcome {
-        self.per_item_hits.clear();
-        self.hits_by_src.clear();
-        self.distinct_hits = 0;
-        if sub_text.is_empty() || (sub_text.len() < cfg.n * 2) {
-            return SubDocOutcome::Skipped;
-        }
-
-        let toks = normalize_text_rust(sub_text, re);
+    /// The n-gram gate (and the spaced channel) on the sub-document's normalized
+    /// tokens. The caller has cleared the per-sub-document buffers.
+    fn score_ngram(&mut self, cfg: &PreparedScan, toks: &[String]) -> SubDocOutcome {
         if toks.len() < cfg.n {
             return SubDocOutcome::Clean;
         }
@@ -721,7 +778,7 @@ impl Scorer {
         let mut spaced_item: Option<u32> = None;
         if !flagged {
             if let Some(spaced) = cfg.spaced.as_ref() {
-                spaced_item = spaced.verified_item(&toks);
+                spaced_item = spaced.verified_item(toks);
                 flagged = spaced_item.is_some();
             }
         }
@@ -871,6 +928,11 @@ struct ShardScan<'c> {
     /// Per item: the most hits one sub-document had, and that sub-document's id
     /// (only when `cfg.track_item_best`).
     item_best: HashMap<u32, (usize, String)>,
+    /// Lexical candidate records, when the channel is on.
+    lexical_out: Option<BufWriter<File>>,
+    /// Sub-documents with lexical candidates, and candidates in all.
+    lexical_docs: usize,
+    lexical_candidates: usize,
 }
 
 impl ShardScan<'_> {
@@ -894,6 +956,13 @@ impl ShardScan<'_> {
             let outcome = self.scorer.score(cfg, self.re, sub_text);
             if cfg.track_item_best {
                 self.update_item_best(id, seg, part, sub_text);
+            }
+            if !self.scorer.lexical.is_empty() {
+                let channels = match &outcome {
+                    SubDocOutcome::Flagged(flag) => flag.channels(),
+                    _ => Vec::new(),
+                };
+                self.write_lexical(row_index, id, seg, part, sub_text, channels)?;
             }
             let flag = match outcome {
                 SubDocOutcome::Skipped => continue,
@@ -957,6 +1026,47 @@ impl ShardScan<'_> {
                 .push(serde_json::to_string(&rec).map_err(|e| e.to_string())?);
         }
         Ok(())
+    }
+
+    /// Append the lexical candidates of the sub-document just scored.
+    fn write_lexical(
+        &mut self,
+        row_index: u64,
+        id: Option<&str>,
+        seg: &Segment<'_>,
+        part: usize,
+        sub_text: &str,
+        channels: Vec<&'static str>,
+    ) -> Result<(), String> {
+        self.lexical_docs += 1;
+        self.lexical_candidates += self.scorer.lexical.len();
+        let Some(out) = self.lexical_out.as_mut() else {
+            return Ok(());
+        };
+        let split = self.cfg.packed_doc_sep.is_some();
+        let rec = LexicalRecord {
+            schema_version: LEXICAL_RECORD_SCHEMA_VERSION,
+            doc_id: sub_doc_id(id, self.name_fields, seg, part, split, sub_text),
+            row_index,
+            field: Some(seg.field),
+            role: seg.role,
+            turn: seg.turn,
+            part: split.then_some(part),
+            channels,
+            candidates: self
+                .scorer
+                .lexical
+                .iter()
+                .map(|c| LexicalCandidateOut {
+                    item_id: c.item,
+                    score: c.score,
+                    features: c.features,
+                    window: c.window,
+                })
+                .collect(),
+        };
+        serde_json::to_writer(&mut *out, &rec).map_err(|e| e.to_string())?;
+        out.write_all(b"\n").map_err(|e| e.to_string())
     }
 
     /// Record the sub-document just scored as the best hold on each item it has
@@ -1235,6 +1345,14 @@ where
         by_channel: [0; 3],
         results: Vec::new(),
         item_best: HashMap::new(),
+        lexical_out: match cfg.out_lexical_path.as_deref() {
+            Some(path) => Some(BufWriter::new(File::create(path).map_err(|e| {
+                format!("Failed to create lexical candidates file '{}': {}", path, e)
+            })?)),
+            None => None,
+        },
+        lexical_docs: 0,
+        lexical_candidates: 0,
     };
 
     for batch_result in arrow_reader.by_ref() {
@@ -1318,6 +1436,11 @@ where
         shard.write_item_best(path, postings)?;
     }
 
+    if let Some(mut out) = shard.lexical_out.take() {
+        out.flush()
+            .map_err(|e| format!("Failed to write lexical candidates: {}", e))?;
+    }
+
     if log_empty_filtered && shard.empty_after_filter > 0 {
         eprintln!(
             "[scan] {} docs had all shingles filtered (stop-grams)",
@@ -1331,6 +1454,7 @@ where
         shard.results,
         shard.empty_after_filter,
         shard.by_channel,
+        (shard.lexical_docs, shard.lexical_candidates),
     ))
 }
 
@@ -1360,6 +1484,7 @@ fn prepare_scan(
     exact_channel: &str,
     exact_min_chars: usize,
     confirm: bool,
+    lexical: LexicalOptions<'_>,
 ) -> PyResult<PreparedScan> {
     if min_hits == 0 {
         return Err(PyValueError::new_err("min_hits must be >= 1"));
@@ -1539,6 +1664,28 @@ fn prepare_scan(
         None
     };
 
+    let lexical_channel = match lexical.path {
+        Some(path) => {
+            if !(lexical.threshold > 0.0 && lexical.threshold <= 1.0) {
+                return Err(PyValueError::new_err("lexical_threshold must be in (0, 1]"));
+            }
+            if lexical.min_features == 0 || lexical.max_candidates == 0 {
+                return Err(PyValueError::new_err(
+                    "lexical_min_features and lexical_max_candidates must be >= 1",
+                ));
+            }
+            Some(LexicalChannel {
+                index: load_lexical_cached(path)?,
+                params: LexicalParams {
+                    threshold: lexical.threshold as f32,
+                    min_features: lexical.min_features,
+                    max_candidates: lexical.max_candidates,
+                },
+            })
+        }
+        None => None,
+    };
+
     Ok(PreparedScan {
         text_keys,
         messages_key: messages_key.map(str::to_string),
@@ -1568,7 +1715,21 @@ fn prepare_scan(
         item_postings,
         spaced,
         text,
+        out_lexical_path: lexical_channel
+            .as_ref()
+            .and(lexical.out_path)
+            .map(str::to_string),
+        lexical: lexical_channel,
     })
+}
+
+/// Lexical channel settings passed to [`prepare_scan`].
+struct LexicalOptions<'a> {
+    path: Option<&'a str>,
+    threshold: f64,
+    min_features: u32,
+    max_candidates: usize,
+    out_path: Option<&'a str>,
 }
 
 /// Stream a Python file-like object into a seekable temporary file under the GIL.
@@ -1597,7 +1758,7 @@ fn pyfile_to_tempfile(obj: &Bound<'_, PyAny>) -> PyResult<File> {
 
 #[allow(clippy::too_many_arguments)]
 #[pyfunction]
-#[pyo3(signature = (input, text_key, id_key, index_path, n, min_hits, min_coverage, index_backend="auto", out_hits_path=None, packed_doc_sep=Some("<|endoftext|>"), packed_doc_sep_typo=Some("<|endoftext}>"), max_return_records=Some(500), stopgrams_path=None, gate_mode="auto", min_longest_run=0, spaced_path=None, spaced_min_loci=3, spaced_ver_min_span=17, spaced_ver_identity=0.85, boilerplate_threshold=50, messages_key=None, min_item_coverage=0.0, out_item_best_path=None, exact_channel="off", exact_min_chars=12, confirm=false, channel_counts=None, row_groups=None))]
+#[pyo3(signature = (input, text_key, id_key, index_path, n, min_hits, min_coverage, index_backend="auto", out_hits_path=None, packed_doc_sep=Some("<|endoftext|>"), packed_doc_sep_typo=Some("<|endoftext}>"), max_return_records=Some(500), stopgrams_path=None, gate_mode="auto", min_longest_run=0, spaced_path=None, spaced_min_loci=3, spaced_ver_min_span=17, spaced_ver_identity=0.85, boilerplate_threshold=50, messages_key=None, min_item_coverage=0.0, out_item_best_path=None, exact_channel="off", exact_min_chars=12, confirm=false, channel_counts=None, row_groups=None, lexical_path=None, lexical_threshold=0.4, lexical_min_features=15, lexical_max_candidates=5, out_lexical_path=None, lexical_counts=None))]
 pub fn scan_stream_rust(
     py: Python<'_>,
     input: Bound<'_, PyAny>,
@@ -1628,6 +1789,12 @@ pub fn scan_stream_rust(
     confirm: bool,
     channel_counts: Option<Bound<'_, PyDict>>,
     row_groups: Option<(usize, usize)>,
+    lexical_path: Option<&str>,
+    lexical_threshold: f64,
+    lexical_min_features: u32,
+    lexical_max_candidates: usize,
+    out_lexical_path: Option<&str>,
+    lexical_counts: Option<Bound<'_, PyDict>>,
 ) -> PyResult<(usize, usize, Vec<String>, usize)> {
     // `text_key` is one column name or a list of them.
     let text_keys: Vec<String> = if text_key.is_instance_of::<PyString>() {
@@ -1660,7 +1827,15 @@ pub fn scan_stream_rust(
         exact_channel,
         exact_min_chars,
         confirm,
+        LexicalOptions {
+            path: lexical_path,
+            threshold: lexical_threshold,
+            min_features: lexical_min_features,
+            max_candidates: lexical_max_candidates,
+            out_path: out_lexical_path,
+        },
     )?;
+    let lexical_on = cfg.lexical.is_some();
     let channels_on = [
         true,
         cfg.spaced.is_some(),
@@ -1685,7 +1860,11 @@ pub fn scan_stream_rust(
     let file_processing_result = py.detach(move || scan_reader(file, cfg, limits, row_groups));
 
     match file_processing_result {
-        Ok((scanned, contaminated, records, empty, by_channel)) => {
+        Ok((scanned, contaminated, records, empty, by_channel, (lex_docs, lex_cands))) => {
+            if let (Some(out), true) = (lexical_counts, lexical_on) {
+                out.set_item("docs", lex_docs)?;
+                out.set_item("candidates", lex_cands)?;
+            }
             if let Some(out) = channel_counts {
                 let names = [CHANNEL_NGRAM, CHANNEL_SPACED, CHANNEL_EXACT];
                 for ((name, count), on) in names.iter().zip(by_channel).zip(channels_on) {

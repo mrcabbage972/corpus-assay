@@ -154,6 +154,10 @@ def check_item_text_sidecar(cfg: ScanConfig) -> None:
         features.append(f"--exact-channel {cfg.exact_channel}")
     if cfg.confirm:
         features.append("--confirm")
+    if cfg.lexical_path:
+        from corpus_assay.lexical import check_lexical_compatibility
+
+        check_lexical_compatibility(cfg.index_path, cfg.lexical_path)
     if not features:
         return
     index_path = Path(cfg.index_path)
@@ -191,6 +195,7 @@ def do_scan(cfg: ScanConfig, *, print_progress: bool = True) -> RunSummary:
     total_contaminated = 0
     total_empty_after_filter = 0
     total_by_channel: dict[str, int] = {}
+    total_lexical_docs: int | None = 0 if cfg.lexical_path else None
     per_file: list[ScanSummary] = []
 
     ok = 0
@@ -198,7 +203,7 @@ def do_scan(cfg: ScanConfig, *, print_progress: bool = True) -> RunSummary:
 
     def record(summary: ScanSummary) -> None:
         nonlocal ok, failed, total_scanned, total_contaminated
-        nonlocal total_empty_after_filter
+        nonlocal total_empty_after_filter, total_lexical_docs
         per_file.append(summary)
         if summary.error is None:
             ok += 1
@@ -207,6 +212,8 @@ def do_scan(cfg: ScanConfig, *, print_progress: bool = True) -> RunSummary:
             total_empty_after_filter += summary.empty_after_filter
             for channel, count in summary.contaminated_by_channel.items():
                 total_by_channel[channel] = total_by_channel.get(channel, 0) + count
+            if total_lexical_docs is not None:
+                total_lexical_docs += summary.lexical_candidate_docs or 0
         else:
             failed += 1
 
@@ -263,5 +270,6 @@ def do_scan(cfg: ScanConfig, *, print_progress: bool = True) -> RunSummary:
         contamination_rate=rate,
         total_empty_after_filter=total_empty_after_filter,
         total_contaminated_by_channel=dict(sorted(total_by_channel.items())),
+        total_lexical_candidate_docs=total_lexical_docs,
         per_file=per_file,
     )

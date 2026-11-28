@@ -72,6 +72,10 @@ def cfg(workdir: Path) -> Any:
                 "exact_channel": self.exact_channel,
                 "exact_min_chars": self.exact_min_chars,
                 "confirm": self.confirm,
+                "lexical_path": self.lexical_path,
+                "lexical_threshold": self.lexical_threshold,
+                "lexical_min_features": self.lexical_min_features,
+                "lexical_max_candidates": self.lexical_max_candidates,
             }
             return {k: v for k, v in dumped.items() if k not in exclude}
 
@@ -107,6 +111,10 @@ def cfg(workdir: Path) -> Any:
         exact_channel="off",
         exact_min_chars=12,
         confirm=False,
+        lexical_path=None,
+        lexical_threshold=0.4,
+        lexical_min_features=15,
+        lexical_max_candidates=5,
     )
 
 
@@ -196,6 +204,12 @@ def patch_rust_scanner(monkeypatch: pytest.MonkeyPatch) -> None:
         confirm: bool = False,
         channel_counts: dict[str, int] | None = None,
         row_groups: tuple[int, int] | None = None,
+        lexical_path: str | None = None,
+        lexical_threshold: float = 0.4,
+        lexical_min_features: int = 15,
+        lexical_max_candidates: int = 5,
+        out_lexical_path: str | None = None,
+        lexical_counts: dict[str, int] | None = None,
     ):
         # distinguish shards by stem (the hits path embeds it; JSONL input arrives
         # as an in-memory Parquet buffer without a file name)

@@ -878,3 +878,60 @@ def test_selftest_separates_items_no_channel_can_match(
     assert proc.returncode == 1
     assert "FAIL: union recall 0.000" in proc.stdout
     assert "Missed by union: MC#1 (verbatim)" in proc.stdout
+
+
+def test_lexical_candidates_find_a_reworded_copy(
+    tmp_path: Path, config: Path, index: Path, env: dict[str, str]
+) -> None:
+    proc = _cli("build-lexical-index", "--index", str(index), env=env)
+    lexical = index.with_name(index.name + ".lexical")
+    assert lexical.exists() and "3 items" in proc.stdout
+
+    # Item 1 reworded: the same rare words, reordered, sharing no 13-gram.
+    reworded = (
+        "Assume drag forces are negligible. Starting from rest, a cyclist "
+        "accelerates uniformly, and after twelve seconds is reaching eighteen "
+        "metres per second; during that interval, compute the displacement covered."
+    )
+    shards = tmp_path / "shards"
+    shards.mkdir()
+    pq.write_table(
+        pa.table({"id": ["re0", "fil0"], "text": [reworded, FILLER]}),
+        shards / "a.parquet",
+    )
+    out = tmp_path / "out"
+    base = (
+        "scan", "--input", str(shards), "--index", str(index), "--config", str(config),
+        "--id-key", "id", "--workers", "1",
+    )  # fmt: skip
+    _cli(
+        *base, "--out-dir", str(out), "--lexical-index", str(lexical),
+        "--lexical-min-features", "5", env=env,
+    )  # fmt: skip
+    summary = _summary(out)
+    assert summary["total_contaminated"] == 0  # the n-gram channel misses it
+    assert summary["total_lexical_candidate_docs"] == 1
+    (rec,) = [
+        json.loads(line)
+        for line in (out / "lexical_candidates" / "a.ndjson").read_text("utf-8").splitlines()
+    ]
+    assert rec["doc_id"] == "re0-part-0" and rec["channels"] == []
+    assert [c["item_id"] for c in rec["candidates"]] == [1]
+    _cli("report", "--scan-dir", str(out), env=env)
+    assert "lexical candidates" in (out / "report" / "report.md").read_text("utf-8")
+
+    # A sidecar built from other items is refused before scanning.
+    other = tmp_path / "other.native.items.text.jsonl"
+    other.write_text(
+        json.dumps({"item_idx": 0, "benchmark": "X", "item_id": "X#0", "fields": ["q"]})
+        + "\n",
+        encoding="utf-8",
+    )
+    from corpus_assay._native import build_lexical_index_rust
+
+    build_lexical_index_rust(str(other), str(tmp_path / "other.lexical"))
+    proc = _cli(
+        *base, "--out-dir", str(tmp_path / "bad"),
+        "--lexical-index", str(tmp_path / "other.lexical"), env=env, ok=False,
+    )  # fmt: skip
+    assert proc.returncode != 0 and "different item text" in proc.stderr

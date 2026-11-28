@@ -93,4 +93,10 @@ def build_run_fingerprint(cfg: ScanConfig) -> dict[str, Any]:
         payload["spaced_meta_sha256"] = _file_sha256(
             spaced_path.with_name(f"{spaced_path.name}.meta.json")
         )
+    if cfg.lexical_path:
+        # The lexical sidecar decides the candidate records; hash its bytes so a
+        # rebuild in place is not served from the resume cache.
+        lexical_path = Path(cfg.lexical_path).resolve()
+        payload["lexical_path"] = str(lexical_path)
+        payload["lexical_sha256"] = _file_sha256(lexical_path)
     return payload

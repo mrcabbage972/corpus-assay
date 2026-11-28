@@ -27,6 +27,10 @@ class FileType(IntEnum):
     # the record layout is told apart by this file type, so a reader that only
     # knows v1 rejects a v2 file instead of misreading it.
     ITEM_POSTINGS_V2 = 5
+    # Lexical candidate postings (`<index>.lexical`): JSON metadata, sorted u64
+    # feature keys, u64 posting offsets, then `(u32 item, f32 weight)` postings.
+    # Written and read by the Rust extension (`src/lexical.rs`).
+    LEXICAL_POSTINGS = 6
 
 
 @dataclass(frozen=True)

@@ -117,6 +117,8 @@ class RunOutputs(BaseModel):
     results_ndjson: str
     hits_bin: str
     final_summary_json: str
+    # Lexical candidate records (only with the lexical channel on).
+    lexical_candidates: str | None = None
 
 
 class RunStopGramsInfo(BaseModel):
