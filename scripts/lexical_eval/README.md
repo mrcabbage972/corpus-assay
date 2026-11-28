@@ -1,0 +1,43 @@
+# Lexical candidate channel: evaluation harness (as run)
+
+Research scripts behind the numbers in `docs/experimental-lexical-candidates.md`.
+They are not part of the package. They were run once, on a Mac and a GCP VM. LLM
+calls go through the Claude Code CLI (`claude -p`, see `llm.py`).
+
+## Inputs
+
+- A corpus-assay index with its `.items.text.jsonl` sidecar (`E.native`, 45,187 items;
+  GPQA-Diamond text blanked). An index of question fields only (`EQ.native`) is used
+  for the exact channel.
+- tulu3 DPO conversations (`messages` column), as background text and as hosts for
+  planted items.
+- The LMSYS llm-decontaminator GPT-4 GSM8K rephrasings (`rephrase_gsm8k.jsonl`).
+
+## Steps
+
+| Step | Script | Notes |
+| --- | --- | --- |
+| Pick items | `select_items.py` | Per benchmark, up to 100 test and 50 dev items |
+| Rewrite them | `paraphrase.py` | Sonnet 5.5, `reword` and `restructure`; IFEval retried one item at a time (prompt v2) |
+| Check rewrites | `verify.py` | Opus 5.5: same item, not near-verbatim. The LMSYS set rerun with `external-allow-answer` (its rewrites append the answer) |
+| Build corpora | `prep_eval.py` | Planted dev and test docs (tulu3 hosts) and two 25k background halves |
+| Scan | `run_eval.sh` | `baselines` (n-gram, exact) and `sweep` (lexical) per split |
+| Recall and background rate | `eval_analyze.py` | |
+| Judge pairs | `judge.py` | `pairs` builds excerpts, `run` labels them; `JUDGE_MODEL` selects the model |
+| Judge agreement | `agreement.py` | A cheaper judge against the Opus labels |
+| Choose settings | `select_precision.py` | Most recall on missed plants with precision >= 50%, on dev |
+| GCP run | `vm/job.sh`, `vm/vm_plant.py`, `vm/vm_pairs.py` | One MixtureVitae shard |
+
+## Known flaws of this run
+
+- **The background halves are not a random split.** `prep_eval.py` cuts the 50k
+  background in two by position. The sample is stored in tulu3 file order, which
+  groups conversations by source, so dev and test background come from different
+  tulu3 subsets. Item splits (planted documents) are random per benchmark.
+- **The MixtureVitae shard came from the already-decontaminated release**
+  (`ontocord/MixtureVitae-v1-decontaminated`). Real contamination there is expected to
+  be rare, so its precision (0.7%) mostly measures topical false positives, not the
+  precision on a raw corpus.
+
+LLM cost of the whole run: $70.70 at list prices (Sonnet 5.5 paraphrases $12.82; Opus 5.5
+rewrite checks $36.57; judging, Opus, Sonnet and Haiku, $21.30).

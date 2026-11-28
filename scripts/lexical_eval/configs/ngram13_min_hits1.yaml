@@ -1,0 +1,14 @@
+benchmarks:
+  - name: unused
+    dataset: json
+    data_files:
+      eval: /dev/null
+    splits: [eval]
+    fields: [text]
+ngram: 13
+min_hits: 1
+min_coverage: 0.0
+min_item_coverage: 0
+exact_channel: "off"
+exact_min_chars: 12
+confirm: false
