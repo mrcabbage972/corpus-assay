@@ -1,0 +1,4104 @@
+{
+  "config": {
+    "seed": 9301,
+    "model_seeds": [
+      17,
+      29
+    ],
+    "epochs": 6,
+    "batch": 96,
+    "dim": 32,
+    "train_per_family": 100,
+    "dev_per_family": 50,
+    "models": [
+      "word",
+      "context",
+      "residual",
+      "joint",
+      "cross"
+    ],
+    "out": "results.json"
+  },
+  "dataset_sha256": "f128ca657d0660c78fb9a0f7b938d3b2629ac72c3f6dac4e358e1ec641747a2f",
+  "family_split": {
+    "cash": "train",
+    "stock": "train",
+    "bikes": "train",
+    "library": "calibration",
+    "grain": "development",
+    "garden": "development",
+    "hike": "train",
+    "rail": "train",
+    "flight": "train",
+    "space": "calibration",
+    "water": "development",
+    "cargo": "development",
+    "teach": "train",
+    "gift": "train",
+    "send": "train",
+    "loan": "calibration",
+    "rent": "development",
+    "trade": "development",
+    "lab": "train",
+    "travel": "train",
+    "media": "train",
+    "store": "calibration",
+    "park": "development",
+    "club": "development",
+    "distance": "train",
+    "temperature": "train",
+    "inventory": "train",
+    "rating": "calibration",
+    "duration": "development",
+    "balance": "development",
+    "speed": "train",
+    "pressure": "train",
+    "score": "train",
+    "volume": "calibration",
+    "height": "development",
+    "weight": "development"
+  },
+  "counts": {
+    "train": {
+      "items": 1800,
+      "positive": 3600,
+      "negative": 15808,
+      "max_tokens": 68
+    },
+    "calibration": {
+      "items": 300,
+      "positive": 900,
+      "negative": 3927,
+      "max_tokens": 66
+    },
+    "development": {
+      "items": 600,
+      "positive": 1800,
+      "negative": 7878,
+      "max_tokens": 68
+    }
+  },
+  "results": {
+    "tfidf": {
+      "methods": {
+        "fine": {
+          "calibration": {
+            "auc": 0.574329145799734,
+            "positive_mean": 0.23016534745693207,
+            "negative_mean": 0.2125306874513626,
+            "matched": {
+              "binding": {
+                "win": 0.559748427672956,
+                "tie": 0.033962264150943396,
+                "margin": 0.011833102442324162
+              },
+              "entity": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.0450364351272583
+              },
+              "intent": {
+                "win": 0.756152125279642,
+                "tie": 0.0,
+                "margin": 0.012629574164748192
+              },
+              "number": {
+                "win": 0.788,
+                "tie": 0.0,
+                "margin": 0.03119855560362339
+              },
+              "operator": {
+                "win": 0.48761261261261263,
+                "tie": 0.0,
+                "margin": 0.005674344953149557
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.494266539812088,
+                "recall": 0.022222222222222223,
+                "fpr": 0.004838298955946015,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.008333333333333333,
+                  "intent": 0.0044742729306487695,
+                  "number": 0.0,
+                  "operator": 0.01126126126126126
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rating": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.13333333333333333,
+                    "fpr": 0.025333333333333333
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.3809897303581238,
+                "recall": 0.07333333333333333,
+                "fpr": 0.049910873440285206,
+                "fpr_by_kind": {
+                  "binding": 0.006289308176100629,
+                  "entity": 0.08333333333333333,
+                  "intent": 0.07494407158836688,
+                  "number": 0.012,
+                  "operator": 0.0731981981981982
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.10666666666666667,
+                    "fpr": 0.06
+                  },
+                  "rating": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.3333333333333333,
+                    "fpr": 0.21333333333333335
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.0966709703207016,
+                "recall": 0.98,
+                "fpr": 0.9696969696969697,
+                "fpr_by_kind": {
+                  "binding": 0.9735849056603774,
+                  "entity": 0.9133333333333333,
+                  "intent": 0.9932885906040269,
+                  "number": 0.9746666666666667,
+                  "operator": 0.9763513513513513
+                },
+                "family": {
+                  "library": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "loan": {
+                    "recall": 1.0,
+                    "fpr": 0.9716666666666667
+                  },
+                  "rating": {
+                    "recall": 1.0,
+                    "fpr": 0.9939024390243902
+                  },
+                  "space": {
+                    "recall": 0.88,
+                    "fpr": 0.868
+                  },
+                  "store": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "volume": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.6847967479674796,
+                "n_pos": 150,
+                "n_neg": 492,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9939024390243902
+                  }
+                },
+                "matched": {
+                  "binding": 1.0,
+                  "intent": 0.9375,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.6794888888888888,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5166666666666667,
+                  "intent": 0.92,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "policy": {
+                "auc": 0.5427288888888888,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.13333333333333333,
+                    "fpr": 0.025333333333333333
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.3333333333333333,
+                    "fpr": 0.21333333333333335
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.68,
+                  "entity": 1.0,
+                  "intent": 1.0,
+                  "number": 0.54,
+                  "operator": 0.5
+                }
+              },
+              "relation": {
+                "auc": 0.5971666666666666,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.10666666666666667,
+                    "fpr": 0.06
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9716666666666667
+                  }
+                },
+                "matched": {
+                  "binding": 0.6266666666666667,
+                  "entity": 1.0,
+                  "intent": 0.5533333333333333,
+                  "operator": 0.4866666666666667
+                }
+              },
+              "route": {
+                "auc": 0.5478622222222224,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.88,
+                    "fpr": 0.868
+                  }
+                },
+                "matched": {
+                  "binding": 0.47,
+                  "entity": 1.0,
+                  "intent": 0.6666666666666666,
+                  "number": 0.6866666666666666,
+                  "operator": 0.8466666666666667
+                }
+              },
+              "transfer": {
+                "auc": 0.5962539682539681,
+                "n_pos": 150,
+                "n_neg": 735,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.4523809523809524,
+                  "entity": 1.0,
+                  "intent": 0.4666666666666667,
+                  "number": 0.7133333333333334,
+                  "operator": 0.42028985507246375
+                }
+              },
+              "style_1": {
+                "auc": 0.6466055513114337,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.06666666666666667,
+                    "fpr": 0.014514896867838044
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.12223071046600459
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.987012987012987
+                  }
+                },
+                "matched": {
+                  "binding": 0.6698113207547169,
+                  "entity": 1.0,
+                  "intent": 0.8523489932885906,
+                  "number": 1.0,
+                  "operator": 0.5506756756756757
+                }
+              },
+              "style_2": {
+                "auc": 0.6104570919276802,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.94,
+                    "fpr": 0.922077922077922
+                  }
+                },
+                "matched": {
+                  "binding": 0.5792452830188679,
+                  "entity": 1.0,
+                  "intent": 0.7080536912751678,
+                  "number": 0.672,
+                  "operator": 0.5405405405405406
+                }
+              },
+              "style_3": {
+                "auc": 0.5511624649859944,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.05333333333333334,
+                    "fpr": 0.02750190985485103
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.4811320754716981,
+                  "entity": 1.0,
+                  "intent": 0.7080536912751678,
+                  "number": 0.692,
+                  "operator": 0.3716216216216216
+                }
+              },
+              "code": {
+                "auc": 0.6747405372405373,
+                "n_pos": 300,
+                "n_neg": 1092,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9972527472527473
+                  }
+                },
+                "matched": {
+                  "binding": 0.6338383838383839,
+                  "intent": 0.9285714285714286,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "prose": {
+                "auc": 0.5594288653733099,
+                "n_pos": 600,
+                "n_neg": 2835,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.03333333333333333,
+                    "fpr": 0.006701940035273368
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.11,
+                    "fpr": 0.0691358024691358
+                  },
+                  "recall_98pct": {
+                    "recall": 0.97,
+                    "fpr": 0.9590828924162258
+                  }
+                },
+                "matched": {
+                  "binding": 0.5577889447236181,
+                  "entity": 1.0,
+                  "intent": 0.6716666666666666,
+                  "number": 0.6466666666666666,
+                  "operator": 0.5663265306122449
+                }
+              }
+            }
+          },
+          "development": {
+            "auc": 0.5683911596287834,
+            "positive_mean": 0.236198291182518,
+            "negative_mean": 0.21878032386302948,
+            "matched": {
+              "binding": {
+                "win": 0.6229205175600739,
+                "tie": 0.0166358595194085,
+                "margin": 0.014435550197958946
+              },
+              "entity": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.04468265548348427
+              },
+              "intent": {
+                "win": 0.7464629315223543,
+                "tie": 0.0,
+                "margin": 0.010921899229288101
+              },
+              "number": {
+                "win": 0.81,
+                "tie": 0.0,
+                "margin": 0.031148742884397507
+              },
+              "operator": {
+                "win": 0.48713646532438476,
+                "tie": 0.0,
+                "margin": 0.006077700760215521
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.494266539812088,
+                "recall": 0.027777777777777776,
+                "fpr": 0.01904036557501904,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.041666666666666664,
+                  "intent": 0.028296547821165818,
+                  "number": 0.0,
+                  "operator": 0.02796420581655481
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "duration": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.3333333333333333,
+                    "fpr": 0.2
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.3809897303581238,
+                "recall": 0.07944444444444444,
+                "fpr": 0.06042142675806042,
+                "fpr_by_kind": {
+                  "binding": 0.02341343191620456,
+                  "entity": 0.08333333333333333,
+                  "intent": 0.08205998868138087,
+                  "number": 0.03333333333333333,
+                  "operator": 0.07997762863534676
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.3333333333333333,
+                    "fpr": 0.2
+                  },
+                  "duration": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.34,
+                    "fpr": 0.30266666666666664
+                  },
+                  "rent": {
+                    "recall": 0.14666666666666667,
+                    "fpr": 0.08666666666666667
+                  },
+                  "trade": {
+                    "recall": 0.13333333333333333,
+                    "fpr": 0.07833333333333334
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.0966709703207016,
+                "recall": 0.9888888888888889,
+                "fpr": 0.9767707539984768,
+                "fpr_by_kind": {
+                  "binding": 0.982131854590265,
+                  "entity": 0.9233333333333333,
+                  "intent": 0.9960384833050367,
+                  "number": 0.984,
+                  "operator": 0.982662192393736
+                },
+                "family": {
+                  "balance": {
+                    "recall": 1.0,
+                    "fpr": 0.9900199600798403
+                  },
+                  "cargo": {
+                    "recall": 0.9333333333333333,
+                    "fpr": 0.9013333333333333
+                  },
+                  "club": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "duration": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "garden": {
+                    "recall": 1.0,
+                    "fpr": 0.9986504723346828
+                  },
+                  "grain": {
+                    "recall": 1.0,
+                    "fpr": 0.9972677595628415
+                  },
+                  "height": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "park": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "rent": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "trade": {
+                    "recall": 1.0,
+                    "fpr": 0.9583333333333334
+                  },
+                  "water": {
+                    "recall": 0.9333333333333333,
+                    "fpr": 0.8986666666666666
+                  },
+                  "weight": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.6851940298507462,
+                "n_pos": 300,
+                "n_neg": 1005,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9950248756218906
+                  }
+                },
+                "matched": {
+                  "binding": 1.0,
+                  "intent": 0.9213483146067416,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.6893361111111111,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5183333333333333,
+                  "intent": 0.9066666666666666,
+                  "number": 1.0,
+                  "operator": 0.34
+                }
+              },
+              "policy": {
+                "auc": 0.5446644444444445,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.1
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.33666666666666667,
+                    "fpr": 0.25133333333333335
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.6766666666666666,
+                  "entity": 1.0,
+                  "intent": 0.99,
+                  "number": 0.6733333333333333,
+                  "operator": 0.51
+                }
+              },
+              "relation": {
+                "auc": 0.6097027777777777,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.14,
+                    "fpr": 0.0825
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9791666666666666
+                  }
+                },
+                "matched": {
+                  "binding": 0.7266666666666667,
+                  "entity": 1.0,
+                  "intent": 0.5166666666666667,
+                  "operator": 0.49666666666666665
+                }
+              },
+              "route": {
+                "auc": 0.5493444444444444,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9333333333333333,
+                    "fpr": 0.9
+                  }
+                },
+                "matched": {
+                  "binding": 0.5466666666666666,
+                  "entity": 1.0,
+                  "intent": 0.65,
+                  "number": 0.7066666666666667,
+                  "operator": 0.83
+                }
+              },
+              "transfer": {
+                "auc": 0.5960579316587462,
+                "n_pos": 300,
+                "n_neg": 1473,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9979633401221996
+                  }
+                },
+                "matched": {
+                  "binding": 0.512280701754386,
+                  "entity": 1.0,
+                  "intent": 0.5133333333333333,
+                  "number": 0.67,
+                  "operator": 0.4097222222222222
+                }
+              },
+              "style_1": {
+                "auc": 0.6352424473216552,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.08333333333333333,
+                    "fpr": 0.05712109672505712
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.1431835491241432
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9893373952779894
+                  }
+                },
+                "matched": {
+                  "binding": 0.7402957486136784,
+                  "entity": 1.0,
+                  "intent": 0.830220713073005,
+                  "number": 1.0,
+                  "operator": 0.5553691275167785
+                }
+              },
+              "style_2": {
+                "auc": 0.5933200050774308,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9666666666666667,
+                    "fpr": 0.940974866717441
+                  }
+                },
+                "matched": {
+                  "binding": 0.6044362292051756,
+                  "entity": 1.0,
+                  "intent": 0.7385398981324278,
+                  "number": 0.712,
+                  "operator": 0.5369127516778524
+                }
+              },
+              "style_3": {
+                "auc": 0.5500552170601676,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.07166666666666667,
+                    "fpr": 0.03808073115003808
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5489833641404805,
+                  "entity": 1.0,
+                  "intent": 0.6706281833616299,
+                  "number": 0.718,
+                  "operator": 0.3691275167785235
+                }
+              },
+              "code": {
+                "auc": 0.6786591080876795,
+                "n_pos": 600,
+                "n_neg": 2205,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9977324263038548
+                  }
+                },
+                "matched": {
+                  "binding": 0.6700913242009132,
+                  "intent": 0.9135802469135802,
+                  "number": 1.0,
+                  "operator": 0.33666666666666667
+                }
+              },
+              "prose": {
+                "auc": 0.5536977055056114,
+                "n_pos": 1200,
+                "n_neg": 5673,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.041666666666666664,
+                    "fpr": 0.026441036488630356
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.11916666666666667,
+                    "fpr": 0.08390622245725365
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9833333333333333,
+                    "fpr": 0.9686233033668253
+                  }
+                },
+                "matched": {
+                  "binding": 0.6168776371308017,
+                  "entity": 1.0,
+                  "intent": 0.6675,
+                  "number": 0.6833333333333333,
+                  "operator": 0.5631313131313131
+                }
+              }
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "top1": 0.8761111111111111,
+        "top10": 0.9994444444444445,
+        "top50": 1.0,
+        "threshold": 0.0966709703207016,
+        "threshold_recall": 0.9888888888888889,
+        "mean_candidates_positive": 44.87388888888889,
+        "mean_candidates_negative": 45.93196242701193,
+        "p95_candidates_positive": 108.0,
+        "negative_any": 0.9927646610814927,
+        "subsets": {
+          "code_filter": {
+            "top1": 1.0,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 26.536666666666665
+          },
+          "code_map": {
+            "top1": 0.6733333333333333,
+            "top10": 0.9966666666666667,
+            "threshold_recall": 1.0,
+            "mean_candidates": 40.86666666666667
+          },
+          "policy": {
+            "top1": 0.9866666666666667,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 97.57333333333334
+          },
+          "relation": {
+            "top1": 0.8266666666666667,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 56.64333333333333
+          },
+          "route": {
+            "top1": 0.84,
+            "top10": 1.0,
+            "threshold_recall": 0.9333333333333333,
+            "mean_candidates": 31.926666666666666
+          },
+          "transfer": {
+            "top1": 0.93,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 15.696666666666667
+          },
+          "style_1": {
+            "top1": 0.9333333333333333,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 35.96666666666667
+          },
+          "style_2": {
+            "top1": 0.9216666666666666,
+            "top10": 1.0,
+            "threshold_recall": 0.9666666666666667,
+            "mean_candidates": 30.313333333333333
+          },
+          "style_3": {
+            "top1": 0.7733333333333333,
+            "top10": 0.9983333333333333,
+            "threshold_recall": 1.0,
+            "mean_candidates": 68.34166666666667
+          }
+        }
+      }
+    },
+    "numeric_tfidf": {
+      "methods": {
+        "fine": {
+          "calibration": {
+            "auc": 0.5603662677192088,
+            "positive_mean": 0.2669943869113922,
+            "negative_mean": 0.24824774265289307,
+            "matched": {
+              "binding": {
+                "win": 0.6578616352201258,
+                "tie": 0.0025157232704402514,
+                "margin": 0.029811693355441093
+              },
+              "entity": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.0457693412899971
+              },
+              "intent": {
+                "win": 0.7527964205816555,
+                "tie": 0.0,
+                "margin": 0.012788691557943821
+              },
+              "number": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.046558208763599396
+              },
+              "operator": {
+                "win": 0.5123873873873874,
+                "tie": 0.0,
+                "margin": 0.006101005710661411
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.5623174905776978,
+                "recall": 0.017777777777777778,
+                "fpr": 0.004838298955946015,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.005,
+                  "intent": 0.006711409395973154,
+                  "number": 0.0,
+                  "operator": 0.01126126126126126
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rating": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.10666666666666667,
+                    "fpr": 0.025333333333333333
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.4746062159538269,
+                "recall": 0.0811111111111111,
+                "fpr": 0.049910873440285206,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.10833333333333334,
+                  "intent": 0.06711409395973154,
+                  "number": 0.004,
+                  "operator": 0.07657657657657657
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rating": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.4866666666666667,
+                    "fpr": 0.2613333333333333
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.1323390007019043,
+                "recall": 0.98,
+                "fpr": 0.9309905780494016,
+                "fpr_by_kind": {
+                  "binding": 0.9710691823899371,
+                  "entity": 0.83,
+                  "intent": 0.941834451901566,
+                  "number": 0.884,
+                  "operator": 0.9921171171171171
+                },
+                "family": {
+                  "library": {
+                    "recall": 1.0,
+                    "fpr": 0.9469387755102041
+                  },
+                  "loan": {
+                    "recall": 0.9333333333333333,
+                    "fpr": 0.9283333333333333
+                  },
+                  "rating": {
+                    "recall": 0.96,
+                    "fpr": 0.774390243902439
+                  },
+                  "space": {
+                    "recall": 0.9866666666666667,
+                    "fpr": 0.9026666666666666
+                  },
+                  "store": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "volume": {
+                    "recall": 1.0,
+                    "fpr": 0.9916666666666667
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.6821138211382114,
+                "n_pos": 150,
+                "n_neg": 492,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.96,
+                    "fpr": 0.774390243902439
+                  }
+                },
+                "matched": {
+                  "binding": 1.0,
+                  "intent": 0.9375,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.678611111111111,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9916666666666667
+                  }
+                },
+                "matched": {
+                  "binding": 0.5166666666666667,
+                  "intent": 0.92,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "policy": {
+                "auc": 0.6935644444444443,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.10666666666666667,
+                    "fpr": 0.025333333333333333
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.4866666666666667,
+                    "fpr": 0.2613333333333333
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 1.0,
+                  "entity": 1.0,
+                  "intent": 0.9933333333333333,
+                  "number": 1.0,
+                  "operator": 0.5
+                }
+              },
+              "relation": {
+                "auc": 0.5974666666666668,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9333333333333333,
+                    "fpr": 0.9283333333333333
+                  }
+                },
+                "matched": {
+                  "binding": 0.62,
+                  "entity": 1.0,
+                  "intent": 0.5533333333333333,
+                  "operator": 0.47333333333333333
+                }
+              },
+              "route": {
+                "auc": 0.5707733333333334,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9866666666666667,
+                    "fpr": 0.9026666666666666
+                  }
+                },
+                "matched": {
+                  "binding": 0.5266666666666666,
+                  "entity": 1.0,
+                  "intent": 0.66,
+                  "number": 1.0,
+                  "operator": 0.8466666666666667
+                }
+              },
+              "transfer": {
+                "auc": 0.6107981859410431,
+                "n_pos": 150,
+                "n_neg": 735,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9469387755102041
+                  }
+                },
+                "matched": {
+                  "binding": 0.5204081632653061,
+                  "entity": 1.0,
+                  "intent": 0.46,
+                  "number": 1.0,
+                  "operator": 0.5942028985507246
+                }
+              },
+              "style_1": {
+                "auc": 0.646106442577031,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.07666666666666666,
+                    "fpr": 0.03284950343773873
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9666666666666667,
+                    "fpr": 0.9472880061115355
+                  }
+                },
+                "matched": {
+                  "binding": 0.6773584905660377,
+                  "entity": 1.0,
+                  "intent": 0.8489932885906041,
+                  "number": 1.0,
+                  "operator": 0.5506756756756757
+                }
+              },
+              "style_2": {
+                "auc": 0.5660529666412019,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9733333333333334,
+                    "fpr": 0.8464476699770818
+                  }
+                },
+                "matched": {
+                  "binding": 0.660377358490566,
+                  "entity": 1.0,
+                  "intent": 0.7080536912751678,
+                  "number": 1.0,
+                  "operator": 0.5405405405405406
+                }
+              },
+              "style_3": {
+                "auc": 0.5213483575248281,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.05333333333333334,
+                    "fpr": 0.014514896867838044
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.11688311688311688
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9992360580595875
+                  }
+                },
+                "matched": {
+                  "binding": 0.6396226415094339,
+                  "entity": 1.0,
+                  "intent": 0.7013422818791947,
+                  "number": 1.0,
+                  "operator": 0.44594594594594594
+                }
+              },
+              "code": {
+                "auc": 0.6713675213675214,
+                "n_pos": 300,
+                "n_neg": 1092,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.98,
+                    "fpr": 0.8937728937728938
+                  }
+                },
+                "matched": {
+                  "binding": 0.6338383838383839,
+                  "intent": 0.9285714285714286,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "prose": {
+                "auc": 0.5643771310993533,
+                "n_pos": 600,
+                "n_neg": 2835,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.02666666666666667,
+                    "fpr": 0.006701940035273368
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.12166666666666667,
+                    "fpr": 0.0691358024691358
+                  },
+                  "recall_98pct": {
+                    "recall": 0.98,
+                    "fpr": 0.9453262786596119
+                  }
+                },
+                "matched": {
+                  "binding": 0.6675041876046901,
+                  "entity": 1.0,
+                  "intent": 0.6666666666666666,
+                  "number": 1.0,
+                  "operator": 0.6037414965986394
+                }
+              }
+            }
+          },
+          "development": {
+            "auc": 0.5580596809680968,
+            "positive_mean": 0.2707923650741577,
+            "negative_mean": 0.25239720940589905,
+            "matched": {
+              "binding": {
+                "win": 0.6937769562538509,
+                "tie": 0.0018484288354898336,
+                "margin": 0.031205279752612114
+              },
+              "entity": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.04499436542391777
+              },
+              "intent": {
+                "win": 0.7413695529145444,
+                "tie": 0.0,
+                "margin": 0.010974102653563023
+              },
+              "number": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.04591412469744682
+              },
+              "operator": {
+                "win": 0.5089485458612976,
+                "tie": 0.0,
+                "margin": 0.006529889535158873
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.5623174905776978,
+                "recall": 0.027777777777777776,
+                "fpr": 0.01904036557501904,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.041666666666666664,
+                  "intent": 0.028296547821165818,
+                  "number": 0.0,
+                  "operator": 0.02796420581655481
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "duration": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.3333333333333333,
+                    "fpr": 0.2
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.4746062159538269,
+                "recall": 0.08444444444444445,
+                "fpr": 0.06384869256156385,
+                "fpr_by_kind": {
+                  "binding": 0.0018484288354898336,
+                  "entity": 0.125,
+                  "intent": 0.08488964346349745,
+                  "number": 0.03333333333333333,
+                  "operator": 0.08389261744966443
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.3333333333333333,
+                    "fpr": 0.2
+                  },
+                  "duration": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.68,
+                    "fpr": 0.4706666666666667
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.1323390007019043,
+                "recall": 0.9772222222222222,
+                "fpr": 0.9322162985529322,
+                "fpr_by_kind": {
+                  "binding": 0.9611829944547134,
+                  "entity": 0.8441666666666666,
+                  "intent": 0.9388794567062818,
+                  "number": 0.886,
+                  "operator": 0.9972035794183445
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.9266666666666666,
+                    "fpr": 0.7684630738522954
+                  },
+                  "cargo": {
+                    "recall": 1.0,
+                    "fpr": 0.9253333333333333
+                  },
+                  "club": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "duration": {
+                    "recall": 0.9666666666666667,
+                    "fpr": 0.7698412698412699
+                  },
+                  "garden": {
+                    "recall": 1.0,
+                    "fpr": 0.951417004048583
+                  },
+                  "grain": {
+                    "recall": 1.0,
+                    "fpr": 0.9439890710382514
+                  },
+                  "height": {
+                    "recall": 1.0,
+                    "fpr": 0.9966666666666667
+                  },
+                  "park": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "rent": {
+                    "recall": 1.0,
+                    "fpr": 0.96
+                  },
+                  "trade": {
+                    "recall": 0.8466666666666667,
+                    "fpr": 0.885
+                  },
+                  "water": {
+                    "recall": 0.9866666666666667,
+                    "fpr": 0.9026666666666666
+                  },
+                  "weight": {
+                    "recall": 1.0,
+                    "fpr": 0.9983333333333333
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.6804344941956881,
+                "n_pos": 300,
+                "n_neg": 1005,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9466666666666667,
+                    "fpr": 0.7691542288557214
+                  }
+                },
+                "matched": {
+                  "binding": 1.0,
+                  "intent": 0.9213483146067416,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.6878416666666667,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9975
+                  }
+                },
+                "matched": {
+                  "binding": 0.5183333333333333,
+                  "intent": 0.9066666666666666,
+                  "number": 1.0,
+                  "operator": 0.34
+                }
+              },
+              "policy": {
+                "auc": 0.6747244444444443,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.1
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.5066666666666667,
+                    "fpr": 0.3353333333333333
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 1.0,
+                  "entity": 1.0,
+                  "intent": 0.98,
+                  "number": 1.0,
+                  "operator": 0.51
+                }
+              },
+              "relation": {
+                "auc": 0.6064055555555555,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9233333333333333,
+                    "fpr": 0.9225
+                  }
+                },
+                "matched": {
+                  "binding": 0.72,
+                  "entity": 1.0,
+                  "intent": 0.5166666666666667,
+                  "operator": 0.49333333333333335
+                }
+              },
+              "route": {
+                "auc": 0.5620788888888889,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9933333333333333,
+                    "fpr": 0.914
+                  }
+                },
+                "matched": {
+                  "binding": 0.5683333333333334,
+                  "entity": 1.0,
+                  "intent": 0.6433333333333333,
+                  "number": 1.0,
+                  "operator": 0.83
+                }
+              },
+              "transfer": {
+                "auc": 0.6145587236931431,
+                "n_pos": 300,
+                "n_neg": 1473,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9477257298031229
+                  }
+                },
+                "matched": {
+                  "binding": 0.5175438596491229,
+                  "entity": 1.0,
+                  "intent": 0.5,
+                  "number": 1.0,
+                  "operator": 0.5486111111111112
+                }
+              },
+              "style_1": {
+                "auc": 0.6375609291698401,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.08333333333333333,
+                    "fpr": 0.05712109672505712
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9616666666666667,
+                    "fpr": 0.940974866717441
+                  }
+                },
+                "matched": {
+                  "binding": 0.7476894639556377,
+                  "entity": 1.0,
+                  "intent": 0.8268251273344652,
+                  "number": 1.0,
+                  "operator": 0.5553691275167785
+                }
+              },
+              "style_2": {
+                "auc": 0.5704506219852754,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0033333333333333335,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.97,
+                    "fpr": 0.8568164508758568
+                  }
+                },
+                "matched": {
+                  "binding": 0.678373382624769,
+                  "entity": 1.0,
+                  "intent": 0.7385398981324278,
+                  "number": 1.0,
+                  "operator": 0.5369127516778524
+                }
+              },
+              "style_3": {
+                "auc": 0.5169490987560295,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.08333333333333333,
+                    "fpr": 0.05712109672505712
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.13442498095963443
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9988575780654989
+                  }
+                },
+                "matched": {
+                  "binding": 0.6580406654343808,
+                  "entity": 1.0,
+                  "intent": 0.6587436332767402,
+                  "number": 1.0,
+                  "operator": 0.43456375838926176
+                }
+              },
+              "code": {
+                "auc": 0.672984126984127,
+                "n_pos": 600,
+                "n_neg": 2205,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9733333333333334,
+                    "fpr": 0.8934240362811792
+                  }
+                },
+                "matched": {
+                  "binding": 0.6700913242009132,
+                  "intent": 0.9135802469135802,
+                  "number": 1.0,
+                  "operator": 0.33666666666666667
+                }
+              },
+              "prose": {
+                "auc": 0.5605972736353488,
+                "n_pos": 1200,
+                "n_neg": 5673,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.041666666666666664,
+                    "fpr": 0.026441036488630356
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.12666666666666668,
+                    "fpr": 0.08866560902520712
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9791666666666666,
+                    "fpr": 0.9472942005993301
+                  }
+                },
+                "matched": {
+                  "binding": 0.7037974683544304,
+                  "entity": 1.0,
+                  "intent": 0.66,
+                  "number": 1.0,
+                  "operator": 0.5959595959595959
+                }
+              }
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "top1": 0.9066666666666666,
+        "top10": 0.9988888888888889,
+        "top50": 1.0,
+        "threshold": 0.1323390007019043,
+        "threshold_recall": 0.9772222222222222,
+        "mean_candidates_positive": 23.288888888888888,
+        "mean_candidates_negative": 25.017263264788017,
+        "p95_candidates_positive": 101.0,
+        "negative_any": 0.9526529576034527,
+        "subsets": {
+          "code_filter": {
+            "top1": 1.0,
+            "top10": 1.0,
+            "threshold_recall": 0.9466666666666667,
+            "mean_candidates": 3.4033333333333333
+          },
+          "code_map": {
+            "top1": 0.6733333333333333,
+            "top10": 0.9933333333333333,
+            "threshold_recall": 1.0,
+            "mean_candidates": 5.6066666666666665
+          },
+          "policy": {
+            "top1": 1.0,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 78.62
+          },
+          "relation": {
+            "top1": 0.8233333333333334,
+            "top10": 1.0,
+            "threshold_recall": 0.9233333333333333,
+            "mean_candidates": 27.733333333333334
+          },
+          "route": {
+            "top1": 0.9966666666666667,
+            "top10": 1.0,
+            "threshold_recall": 0.9933333333333333,
+            "mean_candidates": 19.033333333333335
+          },
+          "transfer": {
+            "top1": 0.9466666666666667,
+            "top10": 1.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 5.336666666666667
+          },
+          "style_1": {
+            "top1": 0.92,
+            "top10": 1.0,
+            "threshold_recall": 0.9616666666666667,
+            "mean_candidates": 17.983333333333334
+          },
+          "style_2": {
+            "top1": 0.9983333333333333,
+            "top10": 1.0,
+            "threshold_recall": 0.97,
+            "mean_candidates": 12.315
+          },
+          "style_3": {
+            "top1": 0.8016666666666666,
+            "top10": 0.9966666666666667,
+            "threshold_recall": 1.0,
+            "mean_candidates": 39.568333333333335
+          }
+        }
+      }
+    },
+    "word_17": {
+      "params": 262146,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 2.5465900897979736,
+          "hard_margin": 0.013170031904193916,
+          "elapsed_s": 0.8237309450000794
+        },
+        {
+          "epoch": 2,
+          "loss": 2.1336858649002877,
+          "hard_margin": 0.01562963683452261,
+          "elapsed_s": 1.6108114660000865
+        },
+        {
+          "epoch": 3,
+          "loss": 1.931865422349227,
+          "hard_margin": 0.017255640711243216,
+          "elapsed_s": 2.420422537000377
+        },
+        {
+          "epoch": 4,
+          "loss": 1.8278041293746548,
+          "hard_margin": 0.018632459650306327,
+          "elapsed_s": 3.2009630510001443
+        },
+        {
+          "epoch": 5,
+          "loss": 1.7522543260925694,
+          "hard_margin": 0.019712862093001604,
+          "elapsed_s": 3.9882934700003716
+        },
+        {
+          "epoch": 6,
+          "loss": 1.7228862862837941,
+          "hard_margin": 0.02032816380654511,
+          "elapsed_s": 4.77125065600012
+        }
+      ],
+      "methods": {
+        "base": {
+          "calibration": {
+            "auc": 0.5602324364089071,
+            "positive_mean": 0.5208634734153748,
+            "negative_mean": 0.4850454330444336,
+            "matched": {
+              "binding": {
+                "win": 0.16981132075471697,
+                "tie": 0.7471698113207547,
+                "margin": 0.00289438059553504
+              },
+              "entity": {
+                "win": 0.8316666666666667,
+                "tie": 0.0,
+                "margin": 0.06728240102529526
+              },
+              "intent": {
+                "win": 0.6599552572706935,
+                "tie": 0.0,
+                "margin": 0.013668488711118698
+              },
+              "number": {
+                "win": 0.6693333333333333,
+                "tie": 0.0,
+                "margin": 0.008767233230173588
+              },
+              "operator": {
+                "win": 0.39414414414414417,
+                "tie": 0.22072072072072071,
+                "margin": -0.00043755743536166847
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.78600013256073,
+                "recall": 0.013333333333333334,
+                "fpr": 0.004838298955946015,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.0,
+                  "intent": 0.005592841163310962,
+                  "number": 0.012,
+                  "operator": 0.00563063063063063
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rating": {
+                    "recall": 0.08,
+                    "fpr": 0.03861788617886179
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.7423363327980042,
+                "recall": 0.07666666666666666,
+                "fpr": 0.049910873440285206,
+                "fpr_by_kind": {
+                  "binding": 0.006289308176100629,
+                  "entity": 0.0,
+                  "intent": 0.06152125279642058,
+                  "number": 0.07733333333333334,
+                  "operator": 0.08783783783783784
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.02666666666666667,
+                    "fpr": 0.015
+                  },
+                  "rating": {
+                    "recall": 0.43333333333333335,
+                    "fpr": 0.3800813008130081
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.18316100537776947,
+                "recall": 0.98,
+                "fpr": 0.9671504965622613,
+                "fpr_by_kind": {
+                  "binding": 0.9773584905660377,
+                  "entity": 0.95,
+                  "intent": 0.9686800894854586,
+                  "number": 0.9733333333333334,
+                  "operator": 0.9628378378378378
+                },
+                "family": {
+                  "library": {
+                    "recall": 1.0,
+                    "fpr": 0.9959183673469387
+                  },
+                  "loan": {
+                    "recall": 1.0,
+                    "fpr": 0.9983333333333333
+                  },
+                  "rating": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "space": {
+                    "recall": 0.9,
+                    "fpr": 0.856
+                  },
+                  "store": {
+                    "recall": 0.98,
+                    "fpr": 0.9773333333333334
+                  },
+                  "volume": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.5566056910569106,
+                "n_pos": 150,
+                "n_neg": 492,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.08,
+                    "fpr": 0.03861788617886179
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.43333333333333335,
+                    "fpr": 0.3800813008130081
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.7847222222222222,
+                  "number": 0.8266666666666667,
+                  "operator": 0.5533333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.5239277777777778,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.6066666666666667,
+                  "number": 0.78,
+                  "operator": 0.5333333333333333
+                }
+              },
+              "policy": {
+                "auc": 0.5123466666666667,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.98,
+                    "fpr": 0.9773333333333334
+                  }
+                },
+                "matched": {
+                  "binding": 0.5933333333333334,
+                  "entity": 0.5866666666666667,
+                  "intent": 0.5866666666666667,
+                  "number": 0.5666666666666667,
+                  "operator": 0.4866666666666667
+                }
+              },
+              "relation": {
+                "auc": 0.5781833333333333,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.02666666666666667,
+                    "fpr": 0.015
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9983333333333333
+                  }
+                },
+                "matched": {
+                  "binding": 0.6366666666666667,
+                  "entity": 0.9733333333333334,
+                  "intent": 0.6733333333333333,
+                  "operator": 0.5
+                }
+              },
+              "route": {
+                "auc": 0.5437688888888889,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9,
+                    "fpr": 0.856
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 0.7666666666666667,
+                  "intent": 0.76,
+                  "number": 0.5733333333333334,
+                  "operator": 0.5
+                }
+              },
+              "transfer": {
+                "auc": 0.5918548752834466,
+                "n_pos": 150,
+                "n_neg": 735,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9959183673469387
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.5533333333333333,
+                  "number": 0.6,
+                  "operator": 0.4492753623188406
+                }
+              },
+              "style_1": {
+                "auc": 0.5839266615737204,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.006666666666666667,
+                    "fpr": 0.002291825821237586
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.12666666666666668,
+                    "fpr": 0.07868601986249045
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.987012987012987
+                  }
+                },
+                "matched": {
+                  "binding": 0.569811320754717,
+                  "entity": 0.865,
+                  "intent": 0.7919463087248322,
+                  "number": 0.772,
+                  "operator": 0.5506756756756757
+                }
+              },
+              "style_2": {
+                "auc": 0.5590514387573211,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.04,
+                    "fpr": 0.020626432391138275
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9866666666666667,
+                    "fpr": 0.9763177998472116
+                  }
+                },
+                "matched": {
+                  "binding": 0.5245283018867924,
+                  "entity": 0.825,
+                  "intent": 0.5906040268456376,
+                  "number": 0.632,
+                  "operator": 0.4560810810810811
+                }
+              },
+              "style_3": {
+                "auc": 0.5519582378405907,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.03333333333333333,
+                    "fpr": 0.012223071046600458
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.06333333333333334,
+                    "fpr": 0.05042016806722689
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9533333333333334,
+                    "fpr": 0.9381207028265852
+                  }
+                },
+                "matched": {
+                  "binding": 0.5358490566037736,
+                  "entity": 0.805,
+                  "intent": 0.5973154362416108,
+                  "number": 0.604,
+                  "operator": 0.5067567567567568
+                }
+              },
+              "code": {
+                "auc": 0.5445634920634921,
+                "n_pos": 300,
+                "n_neg": 1092,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.04,
+                    "fpr": 0.0173992673992674
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.21666666666666667,
+                    "fpr": 0.17124542124542125
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.6938775510204082,
+                  "number": 0.8033333333333333,
+                  "operator": 0.5433333333333333
+                }
+              },
+              "prose": {
+                "auc": 0.5504564961787184,
+                "n_pos": 600,
+                "n_neg": 2835,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.006666666666666667,
+                    "fpr": 0.0031746031746031746
+                  },
+                  "recall_98pct": {
+                    "recall": 0.97,
+                    "fpr": 0.9544973544973545
+                  }
+                },
+                "matched": {
+                  "binding": 0.5577889447236181,
+                  "entity": 0.8316666666666667,
+                  "intent": 0.6433333333333333,
+                  "number": 0.58,
+                  "operator": 0.4846938775510204
+                }
+              }
+            }
+          },
+          "development": {
+            "auc": 0.5517934966573581,
+            "positive_mean": 0.4918643832206726,
+            "negative_mean": 0.45784324407577515,
+            "matched": {
+              "binding": {
+                "win": 0.17744916820702403,
+                "tie": 0.7319778188539742,
+                "margin": 0.002437453716993332
+              },
+              "entity": {
+                "win": 0.87,
+                "tie": 0.0,
+                "margin": 0.0609782412648201
+              },
+              "intent": {
+                "win": 0.6683644595359366,
+                "tie": 0.0,
+                "margin": 0.014374933205544949
+              },
+              "number": {
+                "win": 0.6826666666666666,
+                "tie": 0.0,
+                "margin": 0.00922270119190216
+              },
+              "operator": {
+                "win": 0.395413870246085,
+                "tie": 0.2214765100671141,
+                "margin": -0.0003690736193675548
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.78600013256073,
+                "recall": 0.021666666666666667,
+                "fpr": 0.009774054328509774,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.0,
+                  "intent": 0.013582342954159592,
+                  "number": 0.018,
+                  "operator": 0.0145413870246085
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "duration": {
+                    "recall": 0.26,
+                    "fpr": 0.15079365079365079
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.001366120218579235
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.7423363327980042,
+                "recall": 0.07888888888888888,
+                "fpr": 0.05140898705255141,
+                "fpr_by_kind": {
+                  "binding": 0.029574861367837338,
+                  "entity": 0.0,
+                  "intent": 0.06338426711941143,
+                  "number": 0.07133333333333333,
+                  "operator": 0.07718120805369127
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.23333333333333334,
+                    "fpr": 0.1377245508982036
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "duration": {
+                    "recall": 0.6866666666666666,
+                    "fpr": 0.628968253968254
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.02666666666666667,
+                    "fpr": 0.025956284153005466
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.18316100537776947,
+                "recall": 0.9283333333333333,
+                "fpr": 0.9063214013709063,
+                "fpr_by_kind": {
+                  "binding": 0.9229821318545902,
+                  "entity": 0.8733333333333333,
+                  "intent": 0.9094510469722694,
+                  "number": 0.9126666666666666,
+                  "operator": 0.9049217002237137
+                },
+                "family": {
+                  "balance": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "cargo": {
+                    "recall": 0.82,
+                    "fpr": 0.7506666666666667
+                  },
+                  "club": {
+                    "recall": 0.9866666666666667,
+                    "fpr": 0.976
+                  },
+                  "duration": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "garden": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "grain": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "height": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "park": {
+                    "recall": 0.4666666666666667,
+                    "fpr": 0.4613333333333333
+                  },
+                  "rent": {
+                    "recall": 0.9933333333333333,
+                    "fpr": 0.9866666666666667
+                  },
+                  "trade": {
+                    "recall": 1.0,
+                    "fpr": 0.995
+                  },
+                  "water": {
+                    "recall": 0.8733333333333333,
+                    "fpr": 0.8426666666666667
+                  },
+                  "weight": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.5392537313432836,
+                "n_pos": 300,
+                "n_neg": 1005,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.13,
+                    "fpr": 0.07562189054726368
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.46,
+                    "fpr": 0.38407960199004976
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.6891385767790262,
+                  "number": 0.8366666666666667,
+                  "operator": 0.6366666666666667
+                }
+              },
+              "code_map": {
+                "auc": 0.5150847222222221,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.7566666666666667,
+                  "number": 0.82,
+                  "operator": 0.47333333333333333
+                }
+              },
+              "policy": {
+                "auc": 0.5110355555555556,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.7266666666666667,
+                    "fpr": 0.7186666666666667
+                  }
+                },
+                "matched": {
+                  "binding": 0.6033333333333334,
+                  "entity": 0.73,
+                  "intent": 0.6033333333333334,
+                  "number": 0.6033333333333334,
+                  "operator": 0.49333333333333335
+                }
+              },
+              "relation": {
+                "auc": 0.5818513888888889,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9966666666666667,
+                    "fpr": 0.9908333333333333
+                  }
+                },
+                "matched": {
+                  "binding": 0.6316666666666667,
+                  "entity": 0.9633333333333334,
+                  "intent": 0.6166666666666667,
+                  "operator": 0.5
+                }
+              },
+              "route": {
+                "auc": 0.5496022222222222,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.8466666666666667,
+                    "fpr": 0.7966666666666666
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 0.7866666666666666,
+                  "intent": 0.7166666666666667,
+                  "number": 0.5733333333333334,
+                  "operator": 0.5566666666666666
+                }
+              },
+              "transfer": {
+                "auc": 0.5846334012219959,
+                "n_pos": 300,
+                "n_neg": 1473,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0006788866259334691
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.013333333333333334,
+                    "fpr": 0.012898845892735914
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.63,
+                  "number": 0.58,
+                  "operator": 0.3715277777777778
+                }
+              },
+              "style_1": {
+                "auc": 0.5683139756283321,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.03666666666666667,
+                    "fpr": 0.0178979436405179
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.12,
+                    "fpr": 0.0715917745620716
+                  },
+                  "recall_98pct": {
+                    "recall": 0.98,
+                    "fpr": 0.9615384615384616
+                  }
+                },
+                "matched": {
+                  "binding": 0.5637707948243993,
+                  "entity": 0.8875,
+                  "intent": 0.797962648556876,
+                  "number": 0.786,
+                  "operator": 0.5738255033557047
+                }
+              },
+              "style_2": {
+                "auc": 0.5472765930439197,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.013333333333333334,
+                    "fpr": 0.0030464584920030465
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.051666666666666666,
+                    "fpr": 0.04036557501904037
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9,
+                    "fpr": 0.88004569687738
+                  }
+                },
+                "matched": {
+                  "binding": 0.5304990757855823,
+                  "entity": 0.8575,
+                  "intent": 0.634974533106961,
+                  "number": 0.614,
+                  "operator": 0.4748322147651007
+                }
+              },
+              "style_3": {
+                "auc": 0.5482654226961158,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.015,
+                    "fpr": 0.008377760853008377
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.065,
+                    "fpr": 0.04226961157654227
+                  },
+                  "recall_98pct": {
+                    "recall": 0.905,
+                    "fpr": 0.8773800456968773
+                  }
+                },
+                "matched": {
+                  "binding": 0.5360443622920518,
+                  "entity": 0.865,
+                  "intent": 0.5721561969439728,
+                  "number": 0.648,
+                  "operator": 0.4697986577181208
+                }
+              },
+              "code": {
+                "auc": 0.5350498866213151,
+                "n_pos": 600,
+                "n_neg": 2205,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.065,
+                    "fpr": 0.034467120181405894
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.23,
+                    "fpr": 0.17505668934240362
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.7248677248677249,
+                  "number": 0.8283333333333334,
+                  "operator": 0.555
+                }
+              },
+              "prose": {
+                "auc": 0.5412420676890535,
+                "n_pos": 1200,
+                "n_neg": 5673,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.00017627357659086903
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0033333333333333335,
+                    "fpr": 0.0033491979552265115
+                  },
+                  "recall_98pct": {
+                    "recall": 0.8925,
+                    "fpr": 0.8699101004759386
+                  }
+                },
+                "matched": {
+                  "binding": 0.5594936708860759,
+                  "entity": 0.87,
+                  "intent": 0.6416666666666667,
+                  "number": 0.5855555555555556,
+                  "operator": 0.48148148148148145
+                }
+              }
+            }
+          }
+        },
+        "fine": {
+          "calibration": {
+            "auc": 0.5922268907563025,
+            "positive_mean": 0.7487041354179382,
+            "negative_mean": 0.7302510142326355,
+            "matched": {
+              "binding": {
+                "win": 0.07044025157232704,
+                "tie": 0.9132075471698113,
+                "margin": 0.0008610062068328261
+              },
+              "entity": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.052763231098651886
+              },
+              "intent": {
+                "win": 0.44854586129753915,
+                "tie": 0.412751677852349,
+                "margin": 0.01573527418076992
+              },
+              "number": {
+                "win": 0.7253333333333334,
+                "tie": 0.15333333333333332,
+                "margin": 0.018091276288032532
+              },
+              "operator": {
+                "win": 0.34684684684684686,
+                "tie": 0.22072072072072071,
+                "margin": 0.0018150599207729101
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.8801308274269104,
+                "recall": 0.01,
+                "fpr": 0.004838298955946015,
+                "fpr_by_kind": {
+                  "binding": 0.0012578616352201257,
+                  "entity": 0.0,
+                  "intent": 0.010067114093959731,
+                  "number": 0.0013333333333333333,
+                  "operator": 0.009009009009009009
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rating": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.06,
+                    "fpr": 0.025333333333333333
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.8153231143951416,
+                "recall": 0.056666666666666664,
+                "fpr": 0.04583651642475172,
+                "fpr_by_kind": {
+                  "binding": 0.05911949685534591,
+                  "entity": 0.041666666666666664,
+                  "intent": 0.03803131991051454,
+                  "number": 0.03333333333333333,
+                  "operator": 0.05518018018018018
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "loan": {
+                    "recall": 0.14666666666666667,
+                    "fpr": 0.08166666666666667
+                  },
+                  "rating": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "space": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "store": {
+                    "recall": 0.19333333333333333,
+                    "fpr": 0.17466666666666666
+                  },
+                  "volume": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.6122303009033203,
+                "recall": 0.98,
+                "fpr": 0.9567099567099567,
+                "fpr_by_kind": {
+                  "binding": 0.9773584905660377,
+                  "entity": 0.8633333333333333,
+                  "intent": 0.9686800894854586,
+                  "number": 0.968,
+                  "operator": 0.9797297297297297
+                },
+                "family": {
+                  "library": {
+                    "recall": 0.9,
+                    "fpr": 0.8394557823129252
+                  },
+                  "loan": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "rating": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "space": {
+                    "recall": 0.98,
+                    "fpr": 0.9306666666666666
+                  },
+                  "store": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "volume": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.5822764227642276,
+                "n_pos": 150,
+                "n_neg": 492,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.5972222222222222,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.6078944444444445,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.64,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "policy": {
+                "auc": 0.5380355555555556,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.06,
+                    "fpr": 0.025333333333333333
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.19333333333333333,
+                    "fpr": 0.17466666666666666
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.6433333333333333,
+                  "entity": 1.0,
+                  "intent": 0.5,
+                  "number": 0.6366666666666667,
+                  "operator": 0.5
+                }
+              },
+              "relation": {
+                "auc": 0.6061777777777778,
+                "n_pos": 150,
+                "n_neg": 600,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.14666666666666667,
+                    "fpr": 0.08166666666666667
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.56,
+                  "operator": 0.5
+                }
+              },
+              "route": {
+                "auc": 0.5947733333333334,
+                "n_pos": 150,
+                "n_neg": 750,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.98,
+                    "fpr": 0.9306666666666666
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.8066666666666666,
+                  "number": 0.68,
+                  "operator": 0.6466666666666666
+                }
+              },
+              "transfer": {
+                "auc": 0.6388843537414965,
+                "n_pos": 150,
+                "n_neg": 735,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9,
+                    "fpr": 0.8394557823129252
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.8233333333333334,
+                  "number": 0.6933333333333334,
+                  "operator": 0.427536231884058
+                }
+              },
+              "style_1": {
+                "auc": 0.656498599439776,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.03,
+                    "fpr": 0.014514896867838044
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.09666666666666666,
+                    "fpr": 0.10007639419404125
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5849056603773585,
+                  "entity": 1.0,
+                  "intent": 0.8070469798657718,
+                  "number": 0.99,
+                  "operator": 0.7331081081081081
+                }
+              },
+              "style_2": {
+                "auc": 0.5973834988540871,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.016666666666666666,
+                    "fpr": 0.007639419404125287
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.987012987012987
+                  }
+                },
+                "matched": {
+                  "binding": 0.4981132075471698,
+                  "entity": 1.0,
+                  "intent": 0.6828859060402684,
+                  "number": 0.706,
+                  "operator": 0.3310810810810811
+                }
+              },
+              "style_3": {
+                "auc": 0.555248281130634,
+                "n_pos": 300,
+                "n_neg": 1309,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.056666666666666664,
+                    "fpr": 0.029793735676088617
+                  },
+                  "recall_98pct": {
+                    "recall": 0.94,
+                    "fpr": 0.8831168831168831
+                  }
+                },
+                "matched": {
+                  "binding": 0.4981132075471698,
+                  "entity": 1.0,
+                  "intent": 0.4748322147651007,
+                  "number": 0.71,
+                  "operator": 0.30743243243243246
+                }
+              },
+              "code": {
+                "auc": 0.6138598901098902,
+                "n_pos": 300,
+                "n_neg": 1092,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.6190476190476191,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "prose": {
+                "auc": 0.5844703115814227,
+                "n_pos": 600,
+                "n_neg": 2835,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.015,
+                    "fpr": 0.006701940035273368
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.085,
+                    "fpr": 0.06349206349206349
+                  },
+                  "recall_98pct": {
+                    "recall": 0.97,
+                    "fpr": 0.9400352733686067
+                  }
+                },
+                "matched": {
+                  "binding": 0.5360134003350083,
+                  "entity": 1.0,
+                  "intent": 0.6725,
+                  "number": 0.67,
+                  "operator": 0.5204081632653061
+                }
+              }
+            }
+          },
+          "development": {
+            "auc": 0.598203682547742,
+            "positive_mean": 0.7446848154067993,
+            "negative_mean": 0.7258917689323425,
+            "matched": {
+              "binding": {
+                "win": 0.07701786814540973,
+                "tie": 0.906962415280345,
+                "margin": 0.0009365489240735769
+              },
+              "entity": {
+                "win": 1.0,
+                "tie": 0.0,
+                "margin": 0.05321936309337616
+              },
+              "intent": {
+                "win": 0.48047538200339557,
+                "tie": 0.35823429541595925,
+                "margin": 0.017260992899537086
+              },
+              "number": {
+                "win": 0.7193333333333334,
+                "tie": 0.17266666666666666,
+                "margin": 0.017955174669623375
+              },
+              "operator": {
+                "win": 0.35011185682326623,
+                "tie": 0.2214765100671141,
+                "margin": 0.0024618497118353844
+              }
+            },
+            "thresholds": {
+              "fpr_0.5pct": {
+                "threshold": 0.8801308274269104,
+                "recall": 0.0,
+                "fpr": 0.0,
+                "fpr_by_kind": {
+                  "binding": 0.0,
+                  "entity": 0.0,
+                  "intent": 0.0,
+                  "number": 0.0,
+                  "operator": 0.0
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "duration": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "fpr_5pct": {
+                "threshold": 0.8153231143951416,
+                "recall": 0.043333333333333335,
+                "fpr": 0.039477024625539474,
+                "fpr_by_kind": {
+                  "binding": 0.04805914972273567,
+                  "entity": 0.04416666666666667,
+                  "intent": 0.0311262026032824,
+                  "number": 0.035333333333333335,
+                  "operator": 0.040268456375838924
+                },
+                "family": {
+                  "balance": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "cargo": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "club": {
+                    "recall": 0.18,
+                    "fpr": 0.17466666666666666
+                  },
+                  "duration": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "garden": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "grain": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "height": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "park": {
+                    "recall": 0.17333333333333334,
+                    "fpr": 0.17066666666666666
+                  },
+                  "rent": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "trade": {
+                    "recall": 0.16666666666666666,
+                    "fpr": 0.08666666666666667
+                  },
+                  "water": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "weight": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  }
+                }
+              },
+              "recall_98pct": {
+                "threshold": 0.6122303009033203,
+                "recall": 0.98,
+                "fpr": 0.9573495811119573,
+                "fpr_by_kind": {
+                  "binding": 0.977818853974122,
+                  "entity": 0.8566666666666667,
+                  "intent": 0.966044142614601,
+                  "number": 0.9773333333333334,
+                  "operator": 0.9809843400447428
+                },
+                "family": {
+                  "balance": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "cargo": {
+                    "recall": 0.9533333333333334,
+                    "fpr": 0.8986666666666666
+                  },
+                  "club": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "duration": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "garden": {
+                    "recall": 0.88,
+                    "fpr": 0.8272604588394062
+                  },
+                  "grain": {
+                    "recall": 0.9266666666666666,
+                    "fpr": 0.8633879781420765
+                  },
+                  "height": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "park": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "rent": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "trade": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  },
+                  "water": {
+                    "recall": 1.0,
+                    "fpr": 0.9573333333333334
+                  },
+                  "weight": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                }
+              }
+            },
+            "subsets": {
+              "code_filter": {
+                "auc": 0.6101177446102819,
+                "n_pos": 300,
+                "n_neg": 1005,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.651685393258427,
+                  "number": 0.985,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "code_map": {
+                "auc": 0.621275,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.59,
+                  "number": 1.0,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "policy": {
+                "auc": 0.5419299999999999,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.17666666666666667,
+                    "fpr": 0.17266666666666666
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.665,
+                  "entity": 1.0,
+                  "intent": 0.5,
+                  "number": 0.6566666666666666,
+                  "operator": 0.53
+                }
+              },
+              "relation": {
+                "auc": 0.6101277777777778,
+                "n_pos": 300,
+                "n_neg": 1200,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.08333333333333333,
+                    "fpr": 0.043333333333333335
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.55,
+                  "operator": 0.5
+                }
+              },
+              "route": {
+                "auc": 0.5977911111111112,
+                "n_pos": 300,
+                "n_neg": 1500,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9766666666666667,
+                    "fpr": 0.928
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.8266666666666667,
+                  "number": 0.675,
+                  "operator": 0.67
+                }
+              },
+              "transfer": {
+                "auc": 0.6431771894093687,
+                "n_pos": 300,
+                "n_neg": 1473,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.9033333333333333,
+                    "fpr": 0.845213849287169
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.8383333333333334,
+                  "number": 0.7116666666666667,
+                  "operator": 0.3958333333333333
+                }
+              },
+              "style_1": {
+                "auc": 0.651644452906829,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.08833333333333333,
+                    "fpr": 0.09862909367859862
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5914972273567468,
+                  "entity": 1.0,
+                  "intent": 0.7682512733446519,
+                  "number": 0.993,
+                  "operator": 0.709731543624161
+                }
+              },
+              "style_2": {
+                "auc": 0.6099977786240163,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.041666666666666664,
+                    "fpr": 0.019801980198019802
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 0.9843869002284844
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.7181663837011885,
+                  "number": 0.71,
+                  "operator": 0.34395973154362414
+                }
+              },
+              "style_3": {
+                "auc": 0.5600714013709063,
+                "n_pos": 600,
+                "n_neg": 2626,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 0.94,
+                    "fpr": 0.8876618431073877
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "entity": 1.0,
+                  "intent": 0.4923599320882852,
+                  "number": 0.714,
+                  "operator": 0.3288590604026846
+                }
+              },
+              "code": {
+                "auc": 0.6223170823885109,
+                "n_pos": 600,
+                "n_neg": 2205,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "recall_98pct": {
+                    "recall": 1.0,
+                    "fpr": 1.0
+                  }
+                },
+                "matched": {
+                  "binding": 0.5,
+                  "intent": 0.6190476190476191,
+                  "number": 0.9925,
+                  "operator": 0.3333333333333333
+                }
+              },
+              "prose": {
+                "auc": 0.5884974881015336,
+                "n_pos": 1200,
+                "n_neg": 5673,
+                "thresholds": {
+                  "fpr_0.5pct": {
+                    "recall": 0.0,
+                    "fpr": 0.0
+                  },
+                  "fpr_5pct": {
+                    "recall": 0.065,
+                    "fpr": 0.05482108231976027
+                  },
+                  "recall_98pct": {
+                    "recall": 0.97,
+                    "fpr": 0.940772078265468
+                  }
+                },
+                "matched": {
+                  "binding": 0.5417721518987342,
+                  "entity": 1.0,
+                  "intent": 0.67875,
+                  "number": 0.6811111111111111,
+                  "operator": 0.5252525252525253
+                }
+              }
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "top1": 0.08166666666666667,
+        "top10": 0.22666666666666666,
+        "top50": 0.4177777777777778,
+        "threshold": 0.18316100537776947,
+        "threshold_recall": 0.9283333333333333,
+        "mean_candidates_positive": 344.3822222222222,
+        "mean_candidates_negative": 351.5016501650165,
+        "p95_candidates_positive": 474.0,
+        "negative_any": 1.0,
+        "subsets": {
+          "code_filter": {
+            "top1": 0.09333333333333334,
+            "top10": 0.28,
+            "threshold_recall": 1.0,
+            "mean_candidates": 252.61333333333334
+          },
+          "code_map": {
+            "top1": 0.0,
+            "top10": 0.0,
+            "threshold_recall": 1.0,
+            "mean_candidates": 257.8233333333333
+          },
+          "policy": {
+            "top1": 0.11333333333333333,
+            "top10": 0.2633333333333333,
+            "threshold_recall": 0.7266666666666667,
+            "mean_candidates": 390.24
+          },
+          "relation": {
+            "top1": 0.0033333333333333335,
+            "top10": 0.16,
+            "threshold_recall": 0.9966666666666667,
+            "mean_candidates": 385.74666666666667
+          },
+          "route": {
+            "top1": 0.0,
+            "top10": 0.0,
+            "threshold_recall": 0.8466666666666667,
+            "mean_candidates": 436.6766666666667
+          },
+          "transfer": {
+            "top1": 0.28,
+            "top10": 0.6566666666666666,
+            "threshold_recall": 1.0,
+            "mean_candidates": 343.1933333333333
+          },
+          "style_1": {
+            "top1": 0.18166666666666667,
+            "top10": 0.4083333333333333,
+            "threshold_recall": 0.98,
+            "mean_candidates": 317.38166666666666
+          },
+          "style_2": {
+            "top1": 0.05,
+            "top10": 0.14666666666666667,
+            "threshold_recall": 0.9,
+            "mean_candidates": 363.725
+          },
+          "style_3": {
+            "top1": 0.013333333333333334,
+            "top10": 0.125,
+            "threshold_recall": 0.905,
+            "mean_candidates": 352.04
+          }
+        }
+      },
+      "timing": {
+        "base_pool_us": 3.063314452989019,
+        "full_encode_us": 4.1016098633051,
+        "pair_us": 17.007924444543377,
+        "batch": 128,
+        "threads": 1
+      },
+      "cascade": {
+        "candidates": 3389018,
+        "scoring_seconds": 23.51284521100024,
+        "mean_candidates": 350.17751601570575,
+        "positive_origin_recall": 0.0,
+        "positive_any_flag": 0.0,
+        "negative_any_flag": 0.0,
+        "negative_origin_fpr": 0.0,
+        "negative_wrong_item_only": 0.0
+      }
+    }
+  }
+}

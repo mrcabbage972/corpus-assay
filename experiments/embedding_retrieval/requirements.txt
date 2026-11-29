@@ -1,0 +1,4 @@
+# Install platform-appropriate CPU PyTorch 2.10.0 separately; see README.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0

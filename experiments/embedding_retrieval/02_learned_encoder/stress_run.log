@@ -1,0 +1,57 @@
+dataset {'train': {'items': 4500, 'positive_pairs': 4500, 'negative_pairs': 18358, 'texts': 27358}, 'calibration': {'items': 720, 'positive_pairs': 2160, 'negative_pairs': 8814, 'texts': 11694}, 'development': {'items': 720, 'positive_pairs': 2160, 'negative_pairs': 8835, 'texts': 11715}}
+tfidf done
+dense_random 17 {'epoch': 1, 'loss': 0.6435184565683206, 'hard_margin': None}
+dense_random 17 {'epoch': 2, 'loss': 0.03205243032425642, 'hard_margin': None}
+dense_random 17 {'epoch': 3, 'loss': 0.016782750375568867, 'hard_margin': None}
+dense_random 17 {'epoch': 4, 'loss': 0.012330046117616197, 'hard_margin': None}
+dense_random 17 {'epoch': 5, 'loss': 0.009156261182700595, 'hard_margin': None}
+dense_random 17 {'epoch': 6, 'loss': 0.00849404166607807, 'hard_margin': None}
+dense_random 17 {'epoch': 7, 'loss': 0.006467817603455235, 'hard_margin': None}
+dense_random 17 {'epoch': 8, 'loss': 0.005838584329467267, 'hard_margin': None}
+completed dense_random 17 1.9216132010001274
+dense_random 29 {'epoch': 1, 'loss': 0.7068981789052486, 'hard_margin': None}
+dense_random 29 {'epoch': 2, 'loss': 0.04880902667840322, 'hard_margin': None}
+dense_random 29 {'epoch': 3, 'loss': 0.020274526245581608, 'hard_margin': None}
+dense_random 29 {'epoch': 4, 'loss': 0.013741573823305467, 'hard_margin': None}
+dense_random 29 {'epoch': 5, 'loss': 0.011806096804017821, 'hard_margin': None}
+dense_random 29 {'epoch': 6, 'loss': 0.009270020333739618, 'hard_margin': None}
+dense_random 29 {'epoch': 7, 'loss': 0.007535095772861193, 'hard_margin': None}
+dense_random 29 {'epoch': 8, 'loss': 0.006691678562977661, 'hard_margin': None}
+completed dense_random 29 2.5602987990000656
+dense_hard 17 {'epoch': 1, 'loss': 1.7110345661640167, 'hard_margin': 0.1262637400844445}
+dense_hard 17 {'epoch': 2, 'loss': 0.7819761435190836, 'hard_margin': 0.20744973172744116}
+dense_hard 17 {'epoch': 3, 'loss': 0.5995526984333992, 'hard_margin': 0.22757733116547266}
+dense_hard 17 {'epoch': 4, 'loss': 0.48291781917214394, 'hard_margin': 0.2364344447851181}
+dense_hard 17 {'epoch': 5, 'loss': 0.4321955367922783, 'hard_margin': 0.24564660092194876}
+dense_hard 17 {'epoch': 6, 'loss': 0.37757541487614316, 'hard_margin': 0.25545060572524864}
+dense_hard 17 {'epoch': 7, 'loss': 0.3384956878920396, 'hard_margin': 0.2680402013162772}
+dense_hard 17 {'epoch': 8, 'loss': 0.29075207312901813, 'hard_margin': 0.28007212405403453}
+completed dense_hard 17 2.521504258999812
+dense_hard 29 {'epoch': 1, 'loss': 1.8782488505045574, 'hard_margin': 0.11612102668732405}
+dense_hard 29 {'epoch': 2, 'loss': 0.8385671650369962, 'hard_margin': 0.2015546796222528}
+dense_hard 29 {'epoch': 3, 'loss': 0.6432440280914307, 'hard_margin': 0.22135649745663008}
+dense_hard 29 {'epoch': 4, 'loss': 0.5105775346358618, 'hard_margin': 0.2324305468549331}
+dense_hard 29 {'epoch': 5, 'loss': 0.45023157075047493, 'hard_margin': 0.2398224820693334}
+dense_hard 29 {'epoch': 6, 'loss': 0.3898119367659092, 'hard_margin': 0.2533491862316926}
+dense_hard 29 {'epoch': 7, 'loss': 0.33426133915781975, 'hard_margin': 0.2657984805603822}
+dense_hard 29 {'epoch': 8, 'loss': 0.30531599062184495, 'hard_margin': 0.2765669971704483}
+completed dense_hard 29 2.2629512540001997
+sparse_hard 17 {'epoch': 1, 'loss': 3.5589413245519004, 'hard_margin': 0.03662814269773662}
+sparse_hard 17 {'epoch': 2, 'loss': 2.37932580212752, 'hard_margin': 0.08474315547694762}
+sparse_hard 17 {'epoch': 3, 'loss': 1.5691103090842564, 'hard_margin': 0.12122793806095918}
+sparse_hard 17 {'epoch': 4, 'loss': 1.1563435345888138, 'hard_margin': 0.15109859593212605}
+sparse_hard 17 {'epoch': 5, 'loss': 0.9979439824819565, 'hard_margin': 0.16936637523273626}
+sparse_hard 17 {'epoch': 6, 'loss': 0.8912843589981397, 'hard_margin': 0.1817794411132733}
+sparse_hard 17 {'epoch': 7, 'loss': 0.8184303790330887, 'hard_margin': 0.193890447417895}
+sparse_hard 17 {'epoch': 8, 'loss': 0.7136920665701231, 'hard_margin': 0.20903800055384636}
+completed sparse_hard 17 2.5122538819996407
+sparse_hard 29 {'epoch': 1, 'loss': 3.612898677587509, 'hard_margin': 0.03714996878503977}
+sparse_hard 29 {'epoch': 2, 'loss': 2.4363779524962106, 'hard_margin': 0.08046267305811246}
+sparse_hard 29 {'epoch': 3, 'loss': 1.598739743232727, 'hard_margin': 0.11738287378102541}
+sparse_hard 29 {'epoch': 4, 'loss': 1.183019717534383, 'hard_margin': 0.14638605589667955}
+sparse_hard 29 {'epoch': 5, 'loss': 1.0110360036293666, 'hard_margin': 0.16755079043408236}
+sparse_hard 29 {'epoch': 6, 'loss': 0.8880730544527372, 'hard_margin': 0.18517752985159555}
+sparse_hard 29 {'epoch': 7, 'loss': 0.7992623696724573, 'hard_margin': 0.1962806029866139}
+sparse_hard 29 {'epoch': 8, 'loss': 0.7255368779102961, 'hard_margin': 0.20816912998755774}
+completed sparse_hard 29 2.990690316999917
+done stress_results.json

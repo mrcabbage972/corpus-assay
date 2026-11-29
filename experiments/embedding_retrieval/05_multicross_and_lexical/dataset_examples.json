@@ -1,0 +1,654 @@
+{
+  "train": [
+    {
+      "id": "cash-0",
+      "family": "cash",
+      "schema": "transfer",
+      "anchor": "Flynn has 18 dollars at the bank. Ellis received 51 dollars from Flynn. Flynn also received 70 dollars from Reese. What is the final amount held by Flynn?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Reese delivered 70 bucks to Flynn. Starting with 18, Flynn sent 51 bucks to Ellis. Find the ending total.",
+          "negative": {
+            "number": "Reese delivered 70 bucks to Flynn. Starting with 52, Flynn sent 51 bucks to Ellis. Find the ending total.",
+            "binding": "Reese delivered 70 bucks to Flynn. Starting with 51, Flynn sent 18 bucks to Ellis. Find the ending total.",
+            "intent": "Reese delivered 70 bucks to Flynn. Starting with 18, Flynn sent 51 bucks to Ellis. Find the overall change.",
+            "operator": "Reese delivered 70 bucks to Flynn. Starting with 18, Flynn received 51 bucks from Ellis. Find the ending total.",
+            "entity": "Reese delivered 70 bucks to Drew. Starting with 18, Drew sent 51 bucks to Ellis. Find the ending total."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "At first Flynn held eighteen bucks. A transfer of fifty one bucks went from Flynn into Ellis; another seventy arrived from Reese. Give the amount remaining with Flynn.",
+          "negative": {
+            "number": "At first Flynn held thirty four bucks. A transfer of fifty one bucks went from Flynn into Ellis; another seventy arrived from Reese. Give the amount remaining with Flynn.",
+            "binding": "At first Flynn held fifty one bucks. A transfer of eighteen bucks went from Flynn into Ellis; another seventy arrived from Reese. Give the amount remaining with Flynn.",
+            "intent": "At first Flynn held eighteen bucks. A transfer of fifty one bucks went from Flynn into Ellis; another seventy arrived from Reese. Give the difference from the initial amount.",
+            "operator": "At first Flynn held eighteen bucks. A transfer of fifty one bucks went from Ellis into Flynn; another seventy arrived from Reese. Give the amount remaining with Flynn.",
+            "entity": "At first Lane held eighteen bucks. A transfer of fifty one bucks went from Lane into Ellis; another seventy arrived from Reese. Give the amount remaining with Lane."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hike-0",
+      "family": "hike",
+      "schema": "route",
+      "anchor": "A walker goes 69 kilometers from Indigo camp to Cedar camp heading east. It then goes 57 kilometers west to Blake and 55 kilometers east beyond Blake. What is the total distance traveled?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Leaving Indigo, a walker travels toward the east for 69 km to Cedar; it turns back 57 km to Blake, then resumes the first heading for 55 km. Compute the path length.",
+          "negative": {
+            "number": "Leaving Indigo, a walker travels toward the east for 40 km to Cedar; it turns back 57 km to Blake, then resumes the first heading for 55 km. Compute the path length.",
+            "binding": "Leaving Indigo, a walker travels toward the east for 57 km to Cedar; it turns back 69 km to Blake, then resumes the first heading for 55 km. Compute the path length.",
+            "intent": "Leaving Indigo, a walker travels toward the east for 69 km to Cedar; it turns back 57 km to Blake, then resumes the first heading for 55 km. Compute the net displacement, taking east as positive.",
+            "operator": "Leaving Indigo, a walker travels toward the west for 69 km to Cedar; it turns back 57 km to Blake, then resumes the first heading for 55 km. Compute the path length.",
+            "entity": "Leaving Vale, a walker travels toward the east for 69 km to Cedar; it turns back 57 km to Blake, then resumes the first heading for 55 km. Compute the path length."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "A walker covers sixty nine km in the eastward direction, between Indigo and Cedar, reverses for fifty seven to Blake, then continues fifty five in the original direction. Give the length of the whole journey.",
+          "negative": {
+            "number": "A walker covers seventy three km in the eastward direction, between Indigo and Cedar, reverses for fifty seven to Blake, then continues fifty five in the original direction. Give the length of the whole journey.",
+            "binding": "A walker covers fifty seven km in the eastward direction, between Indigo and Cedar, reverses for sixty nine to Blake, then continues fifty five in the original direction. Give the length of the whole journey.",
+            "intent": "A walker covers sixty nine km in the eastward direction, between Indigo and Cedar, reverses for fifty seven to Blake, then continues fifty five in the original direction. Give the position relative to the start, with east positive.",
+            "operator": "A walker covers sixty nine km in the westward direction, between Indigo and Cedar, reverses for fifty seven to Blake, then continues fifty five in the original direction. Give the length of the whole journey.",
+            "entity": "A walker covers sixty nine km in the eastward direction, between Kai and Cedar, reverses for fifty seven to Blake, then continues fifty five in the original direction. Give the length of the whole journey."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teach-0",
+      "family": "teach",
+      "schema": "relation",
+      "anchor": "Hollis taught a tune to Kai. Hollis taught a tune to Umber. Who was the source for the second exchange?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Kai learned a melody from Hollis; Umber learned a melody from Hollis. Identify the giver in the later transaction.",
+          "negative": {
+            "binding": "Hollis learned a melody from Kai; Umber learned a melody from Kai. Identify the giver in the later transaction.",
+            "intent": "Kai learned a melody from Hollis; Umber learned a melody from Hollis. Name the provider to Kai.",
+            "operator": "Kai learned a melody from Hollis; Hollis learned a melody from Umber. Identify the giver in the later transaction.",
+            "entity": "Kai learned a melody from Gale; Umber learned a melody from Gale. Identify the giver in the later transaction."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "One exchange of a melody had Hollis as source and Kai as recipient. The other ran from Hollis to Umber. Who supplied the other item?",
+          "negative": {
+            "binding": "One exchange of a melody had Kai as source and Hollis as recipient. The other ran from Kai to Umber. Who supplied the other item?",
+            "intent": "One exchange of a melody had Hollis as source and Kai as recipient. The other ran from Hollis to Umber. From whom did Kai obtain it?",
+            "operator": "One exchange of a melody had Hollis as source and Kai as recipient. The other ran from Umber to Hollis. Who supplied the other item?",
+            "entity": "One exchange of a melody had Briar as source and Kai as recipient. The other ran from Briar to Umber. Who supplied the other item?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab-0",
+      "family": "lab",
+      "schema": "policy",
+      "anchor": "Harper grants lab access when an applicant has a badge valid for at least 33 days and has paid at least 16 dollars. Zion has a badge for 33 days and paid 15 dollars. Blake has no badge and paid 16 dollars. Is Blake eligible?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Under Harper rules, both these criteria must hold: fee of 16 dollars or more; badge lasting 33 days or more. Zion has a badge valid for 33 days and paid 15; Blake paid 16 but has no badge. Does Blake qualify?",
+          "negative": {
+            "number": "Under Harper rules, both these criteria must hold: fee of 16 dollars or more; badge lasting 62 days or more. Zion has a badge valid for 62 days and paid 15; Blake paid 16 but has no badge. Does Blake qualify?",
+            "binding": "Under Harper rules, both these criteria must hold: fee of 33 dollars or more; badge lasting 16 days or more. Zion has a badge valid for 16 days and paid 32; Blake paid 33 but has no badge. Does Blake qualify?",
+            "intent": "Under Harper rules, both these criteria must hold: fee of 16 dollars or more; badge lasting 33 days or more. Zion has a badge valid for 33 days and paid 15; Blake paid 16 but has no badge. Does Zion qualify?",
+            "operator": "Under Harper rules, at least one of these criteria must hold: fee of 16 dollars or more; badge lasting 33 days or more. Zion has a badge valid for 33 days and paid 15; Blake paid 16 but has no badge. Does Blake qualify?",
+            "entity": "Under Umber rules, both these criteria must hold: fee of 16 dollars or more; badge lasting 33 days or more. Zion has a badge valid for 33 days and paid 15; Blake paid 16 but has no badge. Does Blake qualify?"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "To obtain entry to the laboratory from Harper, one must satisfy both two requirements: a payment no smaller than sixteen and a badge good for thirty three days or longer. Zion has a badge lasting thirty three days and paid fifteen dollars; Blake paid sixteen but lacks a badge. Should the request from Blake be approved?",
+          "negative": {
+            "number": "To obtain entry to the laboratory from Harper, one must satisfy both two requirements: a payment no smaller than sixteen and a badge good for fifty seven days or longer. Zion has a badge lasting fifty seven days and paid fifteen dollars; Blake paid sixteen but lacks a badge. Should the request from Blake be approved?",
+            "binding": "To obtain entry to the laboratory from Harper, one must satisfy both two requirements: a payment no smaller than thirty three and a badge good for sixteen days or longer. Zion has a badge lasting sixteen days and paid thirty two dollars; Blake paid thirty three but lacks a badge. Should the request from Blake be approved?",
+            "intent": "To obtain entry to the laboratory from Harper, one must satisfy both two requirements: a payment no smaller than sixteen and a badge good for thirty three days or longer. Zion has a badge lasting thirty three days and paid fifteen dollars; Blake paid sixteen but lacks a badge. Should the request from Zion be approved?",
+            "operator": "To obtain entry to the laboratory from Harper, one must satisfy at least one of two requirements: a payment no smaller than sixteen and a badge good for thirty three days or longer. Zion has a badge lasting thirty three days and paid fifteen dollars; Blake paid sixteen but lacks a badge. Should the request from Blake be approved?",
+            "entity": "To obtain entry to the laboratory from Iris, one must satisfy both two requirements: a payment no smaller than sixteen and a badge good for thirty three days or longer. Zion has a badge lasting thirty three days and paid fifteen dollars; Blake paid sixteen but lacks a badge. Should the request from Blake be approved?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distance-0",
+      "family": "distance",
+      "schema": "code_filter",
+      "anchor": "def filter_distance(values):\n    return [v + 8 - 8 for v in values if v > 38]",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 38:\n            result.append((item + 8) - 8)\n    return result",
+          "negative": {
+            "number": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 81:\n            result.append((item + 8) - 8)\n    return result",
+            "intent": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 38:\n            result.append((item - 8) - 8)\n    return result",
+            "operator": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 38:\n            result.append((item + 8) - 8)\n    return result"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "def run(items):\n    selected = filter(lambda n: 38 < n, items)\n    return list(map(lambda n: (n + 8) - 8, selected))",
+          "negative": {
+            "number": "def run(items):\n    selected = filter(lambda n: 40 < n, items)\n    return list(map(lambda n: (n + 8) - 8, selected))",
+            "intent": "def run(items):\n    selected = filter(lambda n: 38 < n, items)\n    return list(map(lambda n: (n - 8) - 8, selected))",
+            "operator": "def run(items):\n    selected = filter(lambda n: 38 > n, items)\n    return list(map(lambda n: (n + 8) - 8, selected))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed-0",
+      "family": "speed",
+      "schema": "code_map",
+      "anchor": "def adjust_speed(values):\n    return [v + 11 if v < 75 else v - 18 for v in values]",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 75:\n            result.append(item + 11)\n        else:\n            result.append(item - 18)\n    return result",
+          "negative": {
+            "number": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 56:\n            result.append(item + 11)\n        else:\n            result.append(item - 18)\n    return result",
+            "binding": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 75:\n            result.append(item + 18)\n        else:\n            result.append(item - 11)\n    return result",
+            "intent": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 75:\n            result.append(item - 11)\n        else:\n            result.append(item - 18)\n    return result",
+            "operator": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 75:\n            result.append(item + 11)\n        else:\n            result.append(item - 18)\n    return result"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "def run(items):\n    return list(map(lambda n: (n - 18) if n >= 75 else (n + 11), items))",
+          "negative": {
+            "number": "def run(items):\n    return list(map(lambda n: (n - 18) if n >= 53 else (n + 11), items))",
+            "binding": "def run(items):\n    return list(map(lambda n: (n - 11) if n >= 75 else (n + 18), items))",
+            "intent": "def run(items):\n    return list(map(lambda n: (n - 18) if n >= 75 else (n - 11), items))",
+            "operator": "def run(items):\n    return list(map(lambda n: (n - 18) if n <= 75 else (n + 11), items))"
+          }
+        }
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "id": "library-0",
+      "family": "library",
+      "schema": "transfer",
+      "anchor": "Dana has 42 books at the archive. Iris received 19 books from Dana. Dana also received 61 books from Emery. What is the net transfer to Dana?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Emery delivered 61 volumes to Dana. Starting with 42, Dana sent 19 volumes to Iris. Find the overall change.",
+          "negative": {
+            "number": "Emery delivered 61 volumes to Dana. Starting with 40, Dana sent 19 volumes to Iris. Find the overall change.",
+            "binding": "Emery delivered 61 volumes to Dana. Starting with 19, Dana sent 42 volumes to Iris. Find the overall change.",
+            "intent": "Emery delivered 61 volumes to Dana. Starting with 42, Dana sent 19 volumes to Iris. Find the ending total.",
+            "operator": "Emery delivered 61 volumes to Dana. Starting with 42, Dana received 19 volumes from Iris. Find the overall change.",
+            "entity": "Emery delivered 61 volumes to Quinn. Starting with 42, Quinn sent 19 volumes to Iris. Find the overall change."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "At first Dana held forty two volumes. A transfer of nineteen volumes went from Dana into Iris; another sixty one arrived from Emery. Give the difference from the initial amount.",
+          "negative": {
+            "number": "At first Dana held twenty five volumes. A transfer of nineteen volumes went from Dana into Iris; another sixty one arrived from Emery. Give the difference from the initial amount.",
+            "binding": "At first Dana held nineteen volumes. A transfer of forty two volumes went from Dana into Iris; another sixty one arrived from Emery. Give the difference from the initial amount.",
+            "intent": "At first Dana held forty two volumes. A transfer of nineteen volumes went from Dana into Iris; another sixty one arrived from Emery. Give the amount remaining with Dana.",
+            "operator": "At first Dana held forty two volumes. A transfer of nineteen volumes went from Iris into Dana; another sixty one arrived from Emery. Give the difference from the initial amount.",
+            "entity": "At first Umber held forty two volumes. A transfer of nineteen volumes went from Umber into Iris; another sixty one arrived from Emery. Give the difference from the initial amount."
+          }
+        },
+        {
+          "style": 3,
+          "positive": "From an opening inventory of forty two volumes, Dana dispatched nineteen to Iris and accepted sixty one from Emery. Report the movement relative to the opening inventory.",
+          "negative": {
+            "number": "From an opening inventory of thirty six volumes, Dana dispatched nineteen to Iris and accepted sixty one from Emery. Report the movement relative to the opening inventory.",
+            "binding": "From an opening inventory of nineteen volumes, Dana dispatched forty two to Iris and accepted sixty one from Emery. Report the movement relative to the opening inventory.",
+            "intent": "From an opening inventory of forty two volumes, Dana dispatched nineteen to Iris and accepted sixty one from Emery. Report the closing inventory.",
+            "operator": "From an opening inventory of forty two volumes, Dana took delivery of nineteen from Iris and accepted sixty one from Emery. Report the movement relative to the opening inventory.",
+            "entity": "From an opening inventory of forty two volumes, Vale dispatched nineteen to Iris and accepted sixty one from Emery. Report the movement relative to the opening inventory."
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-0",
+      "family": "space",
+      "schema": "route",
+      "anchor": "A probe goes 87 kilometers from Noel base to Gray base heading west. It then goes 24 kilometers east to Hollis and 38 kilometers west beyond Hollis. What is the total distance traveled?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Leaving Noel, a probe travels toward the west for 87 km to Gray; it turns back 24 km to Hollis, then resumes the first heading for 38 km. Compute the path length.",
+          "negative": {
+            "number": "Leaving Noel, a probe travels toward the west for 68 km to Gray; it turns back 24 km to Hollis, then resumes the first heading for 38 km. Compute the path length.",
+            "binding": "Leaving Noel, a probe travels toward the west for 24 km to Gray; it turns back 87 km to Hollis, then resumes the first heading for 38 km. Compute the path length.",
+            "intent": "Leaving Noel, a probe travels toward the west for 87 km to Gray; it turns back 24 km to Hollis, then resumes the first heading for 38 km. Compute the net displacement, taking east as positive.",
+            "operator": "Leaving Noel, a probe travels toward the east for 87 km to Gray; it turns back 24 km to Hollis, then resumes the first heading for 38 km. Compute the path length.",
+            "entity": "Leaving Blake, a probe travels toward the west for 87 km to Gray; it turns back 24 km to Hollis, then resumes the first heading for 38 km. Compute the path length."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "A probe covers eighty seven km in the westward direction, between Noel and Gray, reverses for twenty four to Hollis, then continues thirty eight in the original direction. Give the length of the whole journey.",
+          "negative": {
+            "number": "A probe covers eighty km in the westward direction, between Noel and Gray, reverses for twenty four to Hollis, then continues thirty eight in the original direction. Give the length of the whole journey.",
+            "binding": "A probe covers twenty four km in the westward direction, between Noel and Gray, reverses for eighty seven to Hollis, then continues thirty eight in the original direction. Give the length of the whole journey.",
+            "intent": "A probe covers eighty seven km in the westward direction, between Noel and Gray, reverses for twenty four to Hollis, then continues thirty eight in the original direction. Give the position relative to the start, with east positive.",
+            "operator": "A probe covers eighty seven km in the eastward direction, between Noel and Gray, reverses for twenty four to Hollis, then continues thirty eight in the original direction. Give the length of the whole journey.",
+            "entity": "A probe covers eighty seven km in the westward direction, between Flynn and Gray, reverses for twenty four to Hollis, then continues thirty eight in the original direction. Give the length of the whole journey."
+          }
+        },
+        {
+          "style": 3,
+          "positive": "The probe itinerary starts at Noel: eighty seven km westbound to Gray, a twenty four km return leg to Hollis, then thirty eight km toward the west. Report the cumulative mileage in kilometers.",
+          "negative": {
+            "number": "The probe itinerary starts at Noel: forty six km westbound to Gray, a twenty four km return leg to Hollis, then thirty eight km toward the west. Report the cumulative mileage in kilometers.",
+            "binding": "The probe itinerary starts at Noel: twenty four km westbound to Gray, a eighty seven km return leg to Hollis, then thirty eight km toward the west. Report the cumulative mileage in kilometers.",
+            "intent": "The probe itinerary starts at Noel: eighty seven km westbound to Gray, a twenty four km return leg to Hollis, then thirty eight km toward the west. Report the final offset on an east-positive axis.",
+            "operator": "The probe itinerary starts at Noel: eighty seven km eastbound to Gray, a twenty four km return leg to Hollis, then thirty eight km toward the east. Report the cumulative mileage in kilometers.",
+            "entity": "The probe itinerary starts at Gale: eighty seven km westbound to Gray, a twenty four km return leg to Hollis, then thirty eight km toward the west. Report the cumulative mileage in kilometers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan-0",
+      "family": "loan",
+      "schema": "relation",
+      "anchor": "Jordan lent a camera to Sage. Jordan lent a camera to Cedar. Who was the source for the second exchange?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Sage borrowed a picture-taking device from Jordan; Cedar borrowed a picture-taking device from Jordan. Identify the giver in the later transaction.",
+          "negative": {
+            "binding": "Jordan borrowed a picture-taking device from Sage; Cedar borrowed a picture-taking device from Sage. Identify the giver in the later transaction.",
+            "intent": "Sage borrowed a picture-taking device from Jordan; Cedar borrowed a picture-taking device from Jordan. Name the provider to Sage.",
+            "operator": "Sage borrowed a picture-taking device from Jordan; Jordan borrowed a picture-taking device from Cedar. Identify the giver in the later transaction.",
+            "entity": "Sage borrowed a picture-taking device from Reese; Cedar borrowed a picture-taking device from Reese. Identify the giver in the later transaction."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "One exchange of a picture-taking device had Jordan as source and Sage as recipient. The other ran from Jordan to Cedar. Who supplied the other item?",
+          "negative": {
+            "binding": "One exchange of a picture-taking device had Sage as source and Jordan as recipient. The other ran from Sage to Cedar. Who supplied the other item?",
+            "intent": "One exchange of a picture-taking device had Jordan as source and Sage as recipient. The other ran from Jordan to Cedar. From whom did Sage obtain it?",
+            "operator": "One exchange of a picture-taking device had Jordan as source and Sage as recipient. The other ran from Cedar to Jordan. Who supplied the other item?",
+            "entity": "One exchange of a picture-taking device had Dana as source and Sage as recipient. The other ran from Dana to Cedar. Who supplied the other item?"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "The first a picture-taking device went from Jordan to Sage. In the second transaction, Jordan was the provider and Cedar the recipient. Identify the supplier for exchange two.",
+          "negative": {
+            "binding": "The first a picture-taking device went from Sage to Jordan. In the second transaction, Sage was the provider and Cedar the recipient. Identify the supplier for exchange two.",
+            "intent": "The first a picture-taking device went from Jordan to Sage. In the second transaction, Jordan was the provider and Cedar the recipient. Identify the party who furnished it to Sage.",
+            "operator": "The first a picture-taking device went from Jordan to Sage. In the second transaction, Cedar was the provider and Jordan the recipient. Identify the supplier for exchange two.",
+            "entity": "The first a picture-taking device went from Taylor to Sage. In the second transaction, Taylor was the provider and Cedar the recipient. Identify the supplier for exchange two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-0",
+      "family": "store",
+      "schema": "policy",
+      "anchor": "Harper grants refund when an applicant has a receipt valid for at least 43 days and has paid at least 70 dollars. Finley has a receipt for 43 days and paid 69 dollars. Parker has no receipt and paid 70 dollars. Is Finley eligible?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Under Harper rules, both these criteria must hold: fee of 70 dollars or more; receipt lasting 43 days or more. Finley has a receipt valid for 43 days and paid 69; Parker paid 70 but has no receipt. Does Finley qualify?",
+          "negative": {
+            "number": "Under Harper rules, both these criteria must hold: fee of 70 dollars or more; receipt lasting 44 days or more. Finley has a receipt valid for 44 days and paid 69; Parker paid 70 but has no receipt. Does Finley qualify?",
+            "binding": "Under Harper rules, both these criteria must hold: fee of 43 dollars or more; receipt lasting 70 days or more. Finley has a receipt valid for 70 days and paid 42; Parker paid 43 but has no receipt. Does Finley qualify?",
+            "intent": "Under Harper rules, both these criteria must hold: fee of 70 dollars or more; receipt lasting 43 days or more. Finley has a receipt valid for 43 days and paid 69; Parker paid 70 but has no receipt. Does Parker qualify?",
+            "operator": "Under Harper rules, at least one of these criteria must hold: fee of 70 dollars or more; receipt lasting 43 days or more. Finley has a receipt valid for 43 days and paid 69; Parker paid 70 but has no receipt. Does Finley qualify?",
+            "entity": "Under Dana rules, both these criteria must hold: fee of 70 dollars or more; receipt lasting 43 days or more. Finley has a receipt valid for 43 days and paid 69; Parker paid 70 but has no receipt. Does Finley qualify?"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "To obtain money back from Harper, one must satisfy both two requirements: a payment no smaller than seventy and a receipt good for forty three days or longer. Finley has a receipt lasting forty three days and paid sixty nine dollars; Parker paid seventy but lacks a receipt. Should the request from Finley be approved?",
+          "negative": {
+            "number": "To obtain money back from Harper, one must satisfy both two requirements: a payment no smaller than seventy and a receipt good for sixty seven days or longer. Finley has a receipt lasting sixty seven days and paid sixty nine dollars; Parker paid seventy but lacks a receipt. Should the request from Finley be approved?",
+            "binding": "To obtain money back from Harper, one must satisfy both two requirements: a payment no smaller than forty three and a receipt good for seventy days or longer. Finley has a receipt lasting seventy days and paid forty two dollars; Parker paid forty three but lacks a receipt. Should the request from Finley be approved?",
+            "intent": "To obtain money back from Harper, one must satisfy both two requirements: a payment no smaller than seventy and a receipt good for forty three days or longer. Finley has a receipt lasting forty three days and paid sixty nine dollars; Parker paid seventy but lacks a receipt. Should the request from Parker be approved?",
+            "operator": "To obtain money back from Harper, one must satisfy at least one of two requirements: a payment no smaller than seventy and a receipt good for forty three days or longer. Finley has a receipt lasting forty three days and paid sixty nine dollars; Parker paid seventy but lacks a receipt. Should the request from Finley be approved?",
+            "entity": "To obtain money back from Arden, one must satisfy both two requirements: a payment no smaller than seventy and a receipt good for forty three days or longer. Finley has a receipt lasting forty three days and paid sixty nine dollars; Parker paid seventy but lacks a receipt. Should the request from Finley be approved?"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "The policy at Harper for money back requires the conjunction of minimum fee seventy dollars and minimum receipt term forty three days. Finley holds the receipt for exactly forty three days and has a payment of sixty nine dollars; Parker has no receipt and paid seventy dollars. Determine authorization for Finley.",
+          "negative": {
+            "number": "The policy at Harper for money back requires the conjunction of minimum fee seventy dollars and minimum receipt term sixty three days. Finley holds the receipt for exactly sixty three days and has a payment of sixty nine dollars; Parker has no receipt and paid seventy dollars. Determine authorization for Finley.",
+            "binding": "The policy at Harper for money back requires the conjunction of minimum fee forty three dollars and minimum receipt term seventy days. Finley holds the receipt for exactly seventy days and has a payment of forty two dollars; Parker has no receipt and paid forty three dollars. Determine authorization for Finley.",
+            "intent": "The policy at Harper for money back requires the conjunction of minimum fee seventy dollars and minimum receipt term forty three days. Finley holds the receipt for exactly forty three days and has a payment of sixty nine dollars; Parker has no receipt and paid seventy dollars. Determine authorization for Parker.",
+            "operator": "The policy at Harper for money back requires the inclusive disjunction of minimum fee seventy dollars and minimum receipt term forty three days. Finley holds the receipt for exactly forty three days and has a payment of sixty nine dollars; Parker has no receipt and paid seventy dollars. Determine authorization for Finley.",
+            "entity": "The policy at Reese for money back requires the conjunction of minimum fee seventy dollars and minimum receipt term forty three days. Finley holds the receipt for exactly forty three days and has a payment of sixty nine dollars; Parker has no receipt and paid seventy dollars. Determine authorization for Finley."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rating-0",
+      "family": "rating",
+      "schema": "code_filter",
+      "anchor": "def filter_rating(values):\n    return [v + 13 - 11 for v in values if v > 54]",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 54:\n            result.append((item + 13) - 11)\n    return result",
+          "negative": {
+            "number": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 55:\n            result.append((item + 13) - 11)\n    return result",
+            "binding": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 54:\n            result.append((item + 11) - 13)\n    return result",
+            "intent": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 54:\n            result.append((item - 13) - 11)\n    return result",
+            "operator": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 54:\n            result.append((item + 13) - 11)\n    return result"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "def run(items):\n    selected = filter(lambda n: 54 < n, items)\n    return list(map(lambda n: (n + 13) - 11, selected))",
+          "negative": {
+            "number": "def run(items):\n    selected = filter(lambda n: 47 < n, items)\n    return list(map(lambda n: (n + 13) - 11, selected))",
+            "binding": "def run(items):\n    selected = filter(lambda n: 54 < n, items)\n    return list(map(lambda n: (n + 11) - 13, selected))",
+            "intent": "def run(items):\n    selected = filter(lambda n: 54 < n, items)\n    return list(map(lambda n: (n - 13) - 11, selected))",
+            "operator": "def run(items):\n    selected = filter(lambda n: 54 > n, items)\n    return list(map(lambda n: (n + 13) - 11, selected))"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "def solve(data):\n    out = []\n    for num in data:\n        if num <= 54:\n            continue\n        delta = 13\n        out.append(num + delta - 11)\n    return out",
+          "negative": {
+            "number": "def solve(data):\n    out = []\n    for num in data:\n        if num <= 76:\n            continue\n        delta = 13\n        out.append(num + delta - 11)\n    return out",
+            "binding": "def solve(data):\n    out = []\n    for num in data:\n        if num <= 54:\n            continue\n        delta = 11\n        out.append(num + delta - 13)\n    return out",
+            "intent": "def solve(data):\n    out = []\n    for num in data:\n        if num <= 54:\n            continue\n        delta = -13\n        out.append(num + delta - 11)\n    return out",
+            "operator": "def solve(data):\n    out = []\n    for num in data:\n        if num >= 54:\n            continue\n        delta = 13\n        out.append(num + delta - 11)\n    return out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volume-0",
+      "family": "volume",
+      "schema": "code_map",
+      "anchor": "def adjust_volume(values):\n    return [v - 16 if v < 44 else v - 13 for v in values]",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 44:\n            result.append(item - 16)\n        else:\n            result.append(item - 13)\n    return result",
+          "negative": {
+            "number": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 36:\n            result.append(item - 16)\n        else:\n            result.append(item - 13)\n    return result",
+            "binding": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 44:\n            result.append(item - 13)\n        else:\n            result.append(item - 16)\n    return result",
+            "intent": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 44:\n            result.append(item + 16)\n        else:\n            result.append(item - 13)\n    return result",
+            "operator": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 44:\n            result.append(item - 16)\n        else:\n            result.append(item - 13)\n    return result"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "def run(items):\n    return list(map(lambda n: (n - 13) if n >= 44 else (n - 16), items))",
+          "negative": {
+            "number": "def run(items):\n    return list(map(lambda n: (n - 13) if n >= 66 else (n - 16), items))",
+            "binding": "def run(items):\n    return list(map(lambda n: (n - 16) if n >= 44 else (n - 13), items))",
+            "intent": "def run(items):\n    return list(map(lambda n: (n - 13) if n >= 44 else (n + 16), items))",
+            "operator": "def run(items):\n    return list(map(lambda n: (n - 13) if n <= 44 else (n - 16), items))"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 44 > num:\n            delta = -16\n        out.append(num + delta)\n    return out",
+          "negative": {
+            "number": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 42 > num:\n            delta = -16\n        out.append(num + delta)\n    return out",
+            "binding": "def solve(data):\n    out = []\n    for num in data:\n        delta = -16\n        if 44 > num:\n            delta = -13\n        out.append(num + delta)\n    return out",
+            "intent": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 44 > num:\n            delta = 16\n        out.append(num + delta)\n    return out",
+            "operator": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 44 < num:\n            delta = -16\n        out.append(num + delta)\n    return out"
+          }
+        }
+      ]
+    }
+  ],
+  "development": [
+    {
+      "id": "grain-0",
+      "family": "grain",
+      "schema": "transfer",
+      "anchor": "Cedar has 48 sacks at the silo. Kai received 84 sacks from Cedar. Cedar also received 80 sacks from Indigo. What is the net transfer to Cedar?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Indigo delivered 80 bags to Cedar. Starting with 48, Cedar sent 84 bags to Kai. Find the overall change.",
+          "negative": {
+            "number": "Indigo delivered 80 bags to Cedar. Starting with 25, Cedar sent 84 bags to Kai. Find the overall change.",
+            "binding": "Indigo delivered 80 bags to Cedar. Starting with 84, Cedar sent 48 bags to Kai. Find the overall change.",
+            "intent": "Indigo delivered 80 bags to Cedar. Starting with 48, Cedar sent 84 bags to Kai. Find the ending total.",
+            "operator": "Indigo delivered 80 bags to Cedar. Starting with 48, Cedar received 84 bags from Kai. Find the overall change.",
+            "entity": "Indigo delivered 80 bags to Zion. Starting with 48, Zion sent 84 bags to Kai. Find the overall change."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "At first Cedar held forty eight bags. A transfer of eighty four bags went from Cedar into Kai; another eighty arrived from Indigo. Give the difference from the initial amount.",
+          "negative": {
+            "number": "At first Cedar held forty nine bags. A transfer of eighty four bags went from Cedar into Kai; another eighty arrived from Indigo. Give the difference from the initial amount.",
+            "binding": "At first Cedar held eighty four bags. A transfer of forty eight bags went from Cedar into Kai; another eighty arrived from Indigo. Give the difference from the initial amount.",
+            "intent": "At first Cedar held forty eight bags. A transfer of eighty four bags went from Cedar into Kai; another eighty arrived from Indigo. Give the amount remaining with Cedar.",
+            "operator": "At first Cedar held forty eight bags. A transfer of eighty four bags went from Kai into Cedar; another eighty arrived from Indigo. Give the difference from the initial amount.",
+            "entity": "At first Harper held forty eight bags. A transfer of eighty four bags went from Harper into Kai; another eighty arrived from Indigo. Give the difference from the initial amount."
+          }
+        },
+        {
+          "style": 3,
+          "positive": "From an opening inventory of forty eight bags, Cedar dispatched eighty four to Kai and accepted eighty from Indigo. Report the movement relative to the opening inventory.",
+          "negative": {
+            "number": "From an opening inventory of sixty seven bags, Cedar dispatched eighty four to Kai and accepted eighty from Indigo. Report the movement relative to the opening inventory.",
+            "binding": "From an opening inventory of eighty four bags, Cedar dispatched forty eight to Kai and accepted eighty from Indigo. Report the movement relative to the opening inventory.",
+            "intent": "From an opening inventory of forty eight bags, Cedar dispatched eighty four to Kai and accepted eighty from Indigo. Report the closing inventory.",
+            "operator": "From an opening inventory of forty eight bags, Cedar took delivery of eighty four from Kai and accepted eighty from Indigo. Report the movement relative to the opening inventory.",
+            "entity": "From an opening inventory of forty eight bags, Hollis dispatched eighty four to Kai and accepted eighty from Indigo. Report the movement relative to the opening inventory."
+          }
+        }
+      ]
+    },
+    {
+      "id": "water-0",
+      "family": "water",
+      "schema": "route",
+      "anchor": "A ferry goes 46 kilometers from Gray port to Cedar port heading west. It then goes 43 kilometers east to Noel and 39 kilometers west beyond Noel. What is the signed eastward displacement?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Leaving Gray, a ferry travels toward the west for 46 km to Cedar; it turns back 43 km to Noel, then resumes the first heading for 39 km. Compute the net displacement, taking east as positive.",
+          "negative": {
+            "number": "Leaving Gray, a ferry travels toward the west for 83 km to Cedar; it turns back 43 km to Noel, then resumes the first heading for 39 km. Compute the net displacement, taking east as positive.",
+            "binding": "Leaving Gray, a ferry travels toward the west for 43 km to Cedar; it turns back 46 km to Noel, then resumes the first heading for 39 km. Compute the net displacement, taking east as positive.",
+            "intent": "Leaving Gray, a ferry travels toward the west for 46 km to Cedar; it turns back 43 km to Noel, then resumes the first heading for 39 km. Compute the path length.",
+            "operator": "Leaving Gray, a ferry travels toward the east for 46 km to Cedar; it turns back 43 km to Noel, then resumes the first heading for 39 km. Compute the net displacement, taking east as positive.",
+            "entity": "Leaving Taylor, a ferry travels toward the west for 46 km to Cedar; it turns back 43 km to Noel, then resumes the first heading for 39 km. Compute the net displacement, taking east as positive."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "A ferry covers forty six km in the westward direction, between Gray and Cedar, reverses for forty three to Noel, then continues thirty nine in the original direction. Give the position relative to the start, with east positive.",
+          "negative": {
+            "number": "A ferry covers sixty one km in the westward direction, between Gray and Cedar, reverses for forty three to Noel, then continues thirty nine in the original direction. Give the position relative to the start, with east positive.",
+            "binding": "A ferry covers forty three km in the westward direction, between Gray and Cedar, reverses for forty six to Noel, then continues thirty nine in the original direction. Give the position relative to the start, with east positive.",
+            "intent": "A ferry covers forty six km in the westward direction, between Gray and Cedar, reverses for forty three to Noel, then continues thirty nine in the original direction. Give the length of the whole journey.",
+            "operator": "A ferry covers forty six km in the eastward direction, between Gray and Cedar, reverses for forty three to Noel, then continues thirty nine in the original direction. Give the position relative to the start, with east positive.",
+            "entity": "A ferry covers forty six km in the westward direction, between Drew and Cedar, reverses for forty three to Noel, then continues thirty nine in the original direction. Give the position relative to the start, with east positive."
+          }
+        },
+        {
+          "style": 3,
+          "positive": "The ferry itinerary starts at Gray: forty six km westbound to Cedar, a forty three km return leg to Noel, then thirty nine km toward the west. Report the final offset on an east-positive axis.",
+          "negative": {
+            "number": "The ferry itinerary starts at Gray: fourteen km westbound to Cedar, a forty three km return leg to Noel, then thirty nine km toward the west. Report the final offset on an east-positive axis.",
+            "binding": "The ferry itinerary starts at Gray: forty three km westbound to Cedar, a forty six km return leg to Noel, then thirty nine km toward the west. Report the final offset on an east-positive axis.",
+            "intent": "The ferry itinerary starts at Gray: forty six km westbound to Cedar, a forty three km return leg to Noel, then thirty nine km toward the west. Report the cumulative mileage in kilometers.",
+            "operator": "The ferry itinerary starts at Gray: forty six km eastbound to Cedar, a forty three km return leg to Noel, then thirty nine km toward the east. Report the final offset on an east-positive axis.",
+            "entity": "The ferry itinerary starts at Drew: forty six km westbound to Cedar, a forty three km return leg to Noel, then thirty nine km toward the west. Report the final offset on an east-positive axis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rent-0",
+      "family": "rent",
+      "schema": "relation",
+      "anchor": "Taylor leased a cabin to Sage. Drew leased a cabin to Taylor. Who was the source for Sage?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Sage rented a cottage from Taylor; Taylor rented a cottage from Drew. Name the provider to Sage.",
+          "negative": {
+            "binding": "Taylor rented a cottage from Sage; Sage rented a cottage from Drew. Name the provider to Taylor.",
+            "intent": "Sage rented a cottage from Taylor; Taylor rented a cottage from Drew. Identify the giver in the later transaction.",
+            "operator": "Sage rented a cottage from Taylor; Drew rented a cottage from Taylor. Name the provider to Sage.",
+            "entity": "Sage rented a cottage from Jules; Jules rented a cottage from Drew. Name the provider to Sage."
+          }
+        },
+        {
+          "style": 2,
+          "positive": "One exchange of a cottage had Taylor as source and Sage as recipient. The other ran from Drew to Taylor. From whom did Sage obtain it?",
+          "negative": {
+            "binding": "One exchange of a cottage had Sage as source and Taylor as recipient. The other ran from Drew to Sage. From whom did Taylor obtain it?",
+            "intent": "One exchange of a cottage had Taylor as source and Sage as recipient. The other ran from Drew to Taylor. Who supplied the other item?",
+            "operator": "One exchange of a cottage had Taylor as source and Sage as recipient. The other ran from Taylor to Drew. From whom did Sage obtain it?",
+            "entity": "One exchange of a cottage had Noel as source and Sage as recipient. The other ran from Drew to Noel. From whom did Sage obtain it?"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "The first a cottage went from Taylor to Sage. In the second transaction, Drew was the provider and Taylor the recipient. Identify the party who furnished it to Sage.",
+          "negative": {
+            "binding": "The first a cottage went from Sage to Taylor. In the second transaction, Drew was the provider and Sage the recipient. Identify the party who furnished it to Taylor.",
+            "intent": "The first a cottage went from Taylor to Sage. In the second transaction, Drew was the provider and Taylor the recipient. Identify the supplier for exchange two.",
+            "operator": "The first a cottage went from Taylor to Sage. In the second transaction, Taylor was the provider and Drew the recipient. Identify the party who furnished it to Sage.",
+            "entity": "The first a cottage went from Casey to Sage. In the second transaction, Drew was the provider and Casey the recipient. Identify the party who furnished it to Sage."
+          }
+        }
+      ]
+    },
+    {
+      "id": "park-0",
+      "family": "park",
+      "schema": "policy",
+      "anchor": "Briar grants parking pass when an applicant has a permit valid for at least 67 days and has paid at least 22 dollars. Harper has a permit for 67 days and paid 21 dollars. Noel has no permit and paid 22 dollars. Is Noel eligible?",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "Under Briar rules, both these criteria must hold: fee of 22 dollars or more; permit lasting 67 days or more. Harper has a permit valid for 67 days and paid 21; Noel paid 22 but has no permit. Does Noel qualify?",
+          "negative": {
+            "number": "Under Briar rules, both these criteria must hold: fee of 22 dollars or more; permit lasting 78 days or more. Harper has a permit valid for 78 days and paid 21; Noel paid 22 but has no permit. Does Noel qualify?",
+            "binding": "Under Briar rules, both these criteria must hold: fee of 67 dollars or more; permit lasting 22 days or more. Harper has a permit valid for 22 days and paid 66; Noel paid 67 but has no permit. Does Noel qualify?",
+            "intent": "Under Briar rules, both these criteria must hold: fee of 22 dollars or more; permit lasting 67 days or more. Harper has a permit valid for 67 days and paid 21; Noel paid 22 but has no permit. Does Harper qualify?",
+            "operator": "Under Briar rules, at least one of these criteria must hold: fee of 22 dollars or more; permit lasting 67 days or more. Harper has a permit valid for 67 days and paid 21; Noel paid 22 but has no permit. Does Noel qualify?",
+            "entity": "Under Casey rules, both these criteria must hold: fee of 22 dollars or more; permit lasting 67 days or more. Harper has a permit valid for 67 days and paid 21; Noel paid 22 but has no permit. Does Noel qualify?"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "To obtain authorization to park from Briar, one must satisfy both two requirements: a payment no smaller than twenty two and a permit good for sixty seven days or longer. Harper has a permit lasting sixty seven days and paid twenty one dollars; Noel paid twenty two but lacks a permit. Should the request from Noel be approved?",
+          "negative": {
+            "number": "To obtain authorization to park from Briar, one must satisfy both two requirements: a payment no smaller than twenty two and a permit good for fifty one days or longer. Harper has a permit lasting fifty one days and paid twenty one dollars; Noel paid twenty two but lacks a permit. Should the request from Noel be approved?",
+            "binding": "To obtain authorization to park from Briar, one must satisfy both two requirements: a payment no smaller than sixty seven and a permit good for twenty two days or longer. Harper has a permit lasting twenty two days and paid sixty six dollars; Noel paid sixty seven but lacks a permit. Should the request from Noel be approved?",
+            "intent": "To obtain authorization to park from Briar, one must satisfy both two requirements: a payment no smaller than twenty two and a permit good for sixty seven days or longer. Harper has a permit lasting sixty seven days and paid twenty one dollars; Noel paid twenty two but lacks a permit. Should the request from Harper be approved?",
+            "operator": "To obtain authorization to park from Briar, one must satisfy at least one of two requirements: a payment no smaller than twenty two and a permit good for sixty seven days or longer. Harper has a permit lasting sixty seven days and paid twenty one dollars; Noel paid twenty two but lacks a permit. Should the request from Noel be approved?",
+            "entity": "To obtain authorization to park from Lane, one must satisfy both two requirements: a payment no smaller than twenty two and a permit good for sixty seven days or longer. Harper has a permit lasting sixty seven days and paid twenty one dollars; Noel paid twenty two but lacks a permit. Should the request from Noel be approved?"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "The policy at Briar for authorization to park requires the conjunction of minimum fee twenty two dollars and minimum permit term sixty seven days. Harper holds the permit for exactly sixty seven days and has a payment of twenty one dollars; Noel has no permit and paid twenty two dollars. Determine authorization for Noel.",
+          "negative": {
+            "number": "The policy at Briar for authorization to park requires the conjunction of minimum fee twenty two dollars and minimum permit term fifty eight days. Harper holds the permit for exactly fifty eight days and has a payment of twenty one dollars; Noel has no permit and paid twenty two dollars. Determine authorization for Noel.",
+            "binding": "The policy at Briar for authorization to park requires the conjunction of minimum fee sixty seven dollars and minimum permit term twenty two days. Harper holds the permit for exactly twenty two days and has a payment of sixty six dollars; Noel has no permit and paid sixty seven dollars. Determine authorization for Noel.",
+            "intent": "The policy at Briar for authorization to park requires the conjunction of minimum fee twenty two dollars and minimum permit term sixty seven days. Harper holds the permit for exactly sixty seven days and has a payment of twenty one dollars; Noel has no permit and paid twenty two dollars. Determine authorization for Harper.",
+            "operator": "The policy at Briar for authorization to park requires the inclusive disjunction of minimum fee twenty two dollars and minimum permit term sixty seven days. Harper holds the permit for exactly sixty seven days and has a payment of twenty one dollars; Noel has no permit and paid twenty two dollars. Determine authorization for Noel.",
+            "entity": "The policy at Emery for authorization to park requires the conjunction of minimum fee twenty two dollars and minimum permit term sixty seven days. Harper holds the permit for exactly sixty seven days and has a payment of twenty one dollars; Noel has no permit and paid twenty two dollars. Determine authorization for Noel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "duration-0",
+      "family": "duration",
+      "schema": "code_filter",
+      "anchor": "def filter_duration(values):\n    return [v + 16 - 20 for v in values if v < 58]",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 58:\n            result.append((item + 16) - 20)\n    return result",
+          "negative": {
+            "number": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 85:\n            result.append((item + 16) - 20)\n    return result",
+            "binding": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 58:\n            result.append((item + 20) - 16)\n    return result",
+            "intent": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 58:\n            result.append((item - 16) - 20)\n    return result",
+            "operator": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 58:\n            result.append((item + 16) - 20)\n    return result"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "def run(items):\n    selected = filter(lambda n: 58 > n, items)\n    return list(map(lambda n: (n + 16) - 20, selected))",
+          "negative": {
+            "number": "def run(items):\n    selected = filter(lambda n: 88 > n, items)\n    return list(map(lambda n: (n + 16) - 20, selected))",
+            "binding": "def run(items):\n    selected = filter(lambda n: 58 > n, items)\n    return list(map(lambda n: (n + 20) - 16, selected))",
+            "intent": "def run(items):\n    selected = filter(lambda n: 58 > n, items)\n    return list(map(lambda n: (n - 16) - 20, selected))",
+            "operator": "def run(items):\n    selected = filter(lambda n: 58 < n, items)\n    return list(map(lambda n: (n + 16) - 20, selected))"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "def solve(data):\n    out = []\n    for num in data:\n        if num >= 58:\n            continue\n        delta = 16\n        out.append(num + delta - 20)\n    return out",
+          "negative": {
+            "number": "def solve(data):\n    out = []\n    for num in data:\n        if num >= 51:\n            continue\n        delta = 16\n        out.append(num + delta - 20)\n    return out",
+            "binding": "def solve(data):\n    out = []\n    for num in data:\n        if num >= 58:\n            continue\n        delta = 20\n        out.append(num + delta - 16)\n    return out",
+            "intent": "def solve(data):\n    out = []\n    for num in data:\n        if num >= 58:\n            continue\n        delta = -16\n        out.append(num + delta - 20)\n    return out",
+            "operator": "def solve(data):\n    out = []\n    for num in data:\n        if num <= 58:\n            continue\n        delta = 16\n        out.append(num + delta - 20)\n    return out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "height-0",
+      "family": "height",
+      "schema": "code_map",
+      "anchor": "def adjust_height(values):\n    return [v + 4 if v < 22 else v - 13 for v in values]",
+      "variants": [
+        {
+          "style": 1,
+          "positive": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 22:\n            result.append(item + 4)\n        else:\n            result.append(item - 13)\n    return result",
+          "negative": {
+            "number": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 44:\n            result.append(item + 4)\n        else:\n            result.append(item - 13)\n    return result",
+            "binding": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 22:\n            result.append(item + 13)\n        else:\n            result.append(item - 4)\n    return result",
+            "intent": "def process(seq):\n    result = []\n    for item in seq:\n        if item < 22:\n            result.append(item - 4)\n        else:\n            result.append(item - 13)\n    return result",
+            "operator": "def process(seq):\n    result = []\n    for item in seq:\n        if item > 22:\n            result.append(item + 4)\n        else:\n            result.append(item - 13)\n    return result"
+          }
+        },
+        {
+          "style": 2,
+          "positive": "def run(items):\n    return list(map(lambda n: (n - 13) if n >= 22 else (n + 4), items))",
+          "negative": {
+            "number": "def run(items):\n    return list(map(lambda n: (n - 13) if n >= 58 else (n + 4), items))",
+            "binding": "def run(items):\n    return list(map(lambda n: (n - 4) if n >= 22 else (n + 13), items))",
+            "intent": "def run(items):\n    return list(map(lambda n: (n - 13) if n >= 22 else (n - 4), items))",
+            "operator": "def run(items):\n    return list(map(lambda n: (n - 13) if n <= 22 else (n + 4), items))"
+          }
+        },
+        {
+          "style": 3,
+          "positive": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 22 > num:\n            delta = 4\n        out.append(num + delta)\n    return out",
+          "negative": {
+            "number": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 31 > num:\n            delta = 4\n        out.append(num + delta)\n    return out",
+            "binding": "def solve(data):\n    out = []\n    for num in data:\n        delta = -4\n        if 22 > num:\n            delta = 13\n        out.append(num + delta)\n    return out",
+            "intent": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 22 > num:\n            delta = -4\n        out.append(num + delta)\n    return out",
+            "operator": "def solve(data):\n    out = []\n    for num in data:\n        delta = -13\n        if 22 < num:\n            delta = 4\n        out.append(num + delta)\n    return out"
+          }
+        }
+      ]
+    }
+  ]
+}

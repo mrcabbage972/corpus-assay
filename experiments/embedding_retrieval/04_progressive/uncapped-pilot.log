@@ -1,0 +1,20 @@
+DATA {'train': {'items': 1800, 'positive': 3600, 'negative': 15808, 'max_tokens': 68}, 'calibration': {'items': 300, 'positive': 900, 'negative': 3927, 'max_tokens': 66}, 'development': {'items': 600, 'positive': 1800, 'negative': 7878, 'max_tokens': 68}} f128ca657d0660c78fb9a0f7b938d3b2629ac72c3f6dac4e358e1ec641747a2f
+LEXICAL tfidf 0.5683911596287834 0.8761111111111111
+LEXICAL numeric_tfidf 0.5580596809680968 0.9066666666666666
+word 17 {'epoch': 1, 'loss': 2.5465900897979736, 'hard_margin': 0.013170031904193916, 'elapsed_s': 0.8237309450000794}
+word 17 {'epoch': 2, 'loss': 2.1336858649002877, 'hard_margin': 0.01562963683452261, 'elapsed_s': 1.6108114660000865}
+word 17 {'epoch': 3, 'loss': 1.931865422349227, 'hard_margin': 0.017255640711243216, 'elapsed_s': 2.420422537000377}
+word 17 {'epoch': 4, 'loss': 1.8278041293746548, 'hard_margin': 0.018632459650306327, 'elapsed_s': 3.2009630510001443}
+word 17 {'epoch': 5, 'loss': 1.7522543260925694, 'hard_margin': 0.019712862093001604, 'elapsed_s': 3.9882934700003716}
+word 17 {'epoch': 6, 'loss': 1.7228862862837941, 'hard_margin': 0.02032816380654511, 'elapsed_s': 4.77125065600012}
+METRICS word 17 base AUC 0.5517934966573581 fpr0.5 0.021666666666666667 0.009774054328509774
+METRICS word 17 fine AUC 0.598203682547742 fpr0.5 0.0 0.0
+DONE word 17 0.08166666666666667 0.9283333333333333 {'candidates': 3389018, 'scoring_seconds': 23.51284521100024, 'mean_candidates': 350.17751601570575, 'positive_origin_recall': 0.0, 'positive_any_flag': 0.0, 'negative_any_flag': 0.0, 'negative_origin_fpr': 0.0, 'negative_wrong_item_only': 0.0} {'base_pool_us': 3.063314452989019, 'full_encode_us': 4.1016098633051, 'pair_us': 17.007924444543377, 'batch': 128, 'threads': 1}
+word 29 {'epoch': 1, 'loss': 2.551582047813817, 'hard_margin': 0.014210326070162026, 'elapsed_s': 0.7962585069999477}
+word 29 {'epoch': 2, 'loss': 2.1175859131311117, 'hard_margin': 0.016818087793102388, 'elapsed_s': 1.628132634999929}
+word 29 {'epoch': 3, 'loss': 1.942749980248903, 'hard_margin': 0.018268358501556673, 'elapsed_s': 2.3771731920001002}
+word 29 {'epoch': 4, 'loss': 1.8181910985394527, 'hard_margin': 0.019870162990532424, 'elapsed_s': 3.1097282199998517}
+word 29 {'epoch': 5, 'loss': 1.7493289458124262, 'hard_margin': 0.02157103662428103, 'elapsed_s': 3.8614876490000825}
+word 29 {'epoch': 6, 'loss': 1.7173813299128884, 'hard_margin': 0.02184794720654425, 'elapsed_s': 4.589327348000097}
+METRICS word 29 base AUC 0.5573396025499986 fpr0.5 0.016666666666666666 0.010027925869510028
+METRICS word 29 fine AUC 0.5882949000028208 fpr0.5 0.0 0.0

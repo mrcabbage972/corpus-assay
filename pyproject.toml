@@ -100,6 +100,8 @@ show_missing = true
 [tool.ruff]
 target-version = "py312"
 src = ["python", "tests"]
+# Archived research code under experiments/ is kept byte-for-byte as run.
+extend-exclude = ["experiments"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]

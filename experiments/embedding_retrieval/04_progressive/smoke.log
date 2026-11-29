@@ -1,0 +1,12 @@
+DATA {'train': {'items': 72, 'positive': 144, 'negative': 634, 'max_tokens': 68}, 'calibration': {'items': 24, 'positive': 72, 'negative': 312, 'max_tokens': 68}, 'development': {'items': 48, 'positive': 144, 'negative': 627, 'max_tokens': 67}} c3ff3f613b42c3b0144f1a1b99f3bc16992c203b58bc70118f238995b5d53491
+LEXICAL tfidf 0.5623892433102959 0.9791666666666666
+LEXICAL numeric_tfidf 0.5461578504341663 0.9930555555555556
+joint 17 {'epoch': 1, 'loss': 4.042485237121582, 'hard_margin': 0.010358385276049376, 'elapsed_s': 0.18885646599983374}
+METRICS joint 17 base AUC 0.5260333599149388 fpr0.5 0.013888888888888888 0.01594896331738437
+METRICS joint 17 fine AUC 0.5405480241006557 fpr0.5 0.013888888888888888 0.003189792663476874
+DONE joint 17 0.4722222222222222 1.0 {'candidates': 14725, 'scoring_seconds': 0.21339949100001832, 'mean_candidates': 19.09857328145266, 'positive_origin_recall': 0.013888888888888888, 'positive_any_flag': 0.013888888888888888, 'negative_any_flag': 0.003189792663476874, 'negative_origin_fpr': 0.003189792663476874, 'negative_wrong_item_only': 0.0} {'base_pool_us': 2.762678876788458, 'full_encode_us': 34.112620269119944, 'pair_us': 26.26860416891456, 'batch': 128, 'threads': 1}
+cross 17 {'epoch': 1, 'loss': 3.3239139318466187, 'hard_margin': -1.454257289879024e-05, 'elapsed_s': 0.23103015200013033}
+METRICS cross 17 base AUC 0.5302698032961191 fpr0.5 0.013888888888888888 0.01594896331738437
+METRICS cross 17 fine AUC 0.5484449760765551 fpr0.5 0.0 0.0
+DONE cross 17 0.4861111111111111 1.0 {'candidates': 14853, 'scoring_seconds': 0.7993155689996456, 'mean_candidates': 19.264591439688715, 'positive_origin_recall': 0.0, 'positive_any_flag': 0.0, 'negative_any_flag': 0.0, 'negative_origin_fpr': 0.0, 'negative_wrong_item_only': 0.0} {'base_pool_us': 2.8771623935567794, 'full_encode_us': 35.108785103589945, 'pair_us': 102.8830694451699, 'batch': 128, 'threads': 1}
+COMPLETE

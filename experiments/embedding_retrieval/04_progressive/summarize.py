@@ -1,0 +1,9 @@
+import json, numpy as np
+from pathlib import Path
+r=json.load(open('results.json'))['results'];r.update(json.load(open('multi_results.json'))['results']);r['features']=json.load(open('feature_results.json'))
+def extract(x):
+ d=x['methods']['fine']['development'];t=d['thresholds']['fpr_0.5pct'];t5=d['thresholds']['fpr_5pct'];c=x.get('cascade',{}).get('development',{}).get('doc_calibrated',{});u=x.get('retrieval',{});tm=x.get('timing',{});return dict(auc=d['auc'],pair_recall=t['recall'],pair_fpr=t['fpr'],pair_recall5=t5['recall'],pair_fpr5=t5['fpr'],candidate16=c.get('positive_candidate_recall'),coarse_top1=u.get('top1'),coarse_top10=u.get('top10'),uncapped_candidates=u.get('mean_candidates_positive'),threshold_candidate_recall=u.get('threshold_recall'),reranked_top1=c.get('reranked_top1'),doc_recall=c.get('positive_origin_recall'),doc_fpr=c.get('negative_any_flag'),code_recall=d['subsets']['code']['thresholds']['fpr_0.5pct']['recall'],prose_recall=d['subsets']['prose']['thresholds']['fpr_0.5pct']['recall'],new_style_recall=d['subsets']['style_3']['thresholds']['fpr_0.5pct']['recall'],new_style_auc=d['subsets']['style_3']['auc'],binding_win=d['matched']['binding']['win']+.5*d['matched']['binding']['tie'],intent_win=d['matched']['intent']['win']+.5*d['matched']['intent']['tie'],base_us=tm.get('base_pool_us'),full_us=tm.get('full_encode_us'),pair_us=tm.get('pair_us'))
+groups={}
+for k,x in r.items():groups.setdefault(k.rsplit('_',1)[0] if k.rsplit('_',1)[-1] in ('17','29') else k,[]).append(extract(x))
+summary={k:{key:float(np.mean([v[key] for v in vals if v[key] is not None])) if any(v[key] is not None for v in vals) else None for key in vals[0]} for k,vals in groups.items()};Path('summary.json').write_text(json.dumps(summary,indent=2))
+for k,v in summary.items():print(k,len(groups[k]),' '.join(f'{x}={v[x]:.4f}' for x in v if v[x] is not None))

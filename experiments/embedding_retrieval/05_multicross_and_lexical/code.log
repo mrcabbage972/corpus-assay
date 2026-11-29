@@ -1,0 +1,57 @@
+{
+  "alpha_rename": {
+    "n": 200,
+    "raw13_origin": 0,
+    "raw13_any": 0,
+    "supported": 200,
+    "alpha13_origin": 200,
+    "alpha13_any": 200,
+    "ast_origin": 200,
+    "ast_any": 200
+  },
+  "changed_number": {
+    "n": 200,
+    "raw13_origin": 0,
+    "raw13_any": 0,
+    "supported": 200,
+    "alpha13_origin": 70,
+    "alpha13_any": 78,
+    "ast_origin": 0,
+    "ast_any": 0
+  },
+  "changed_operator": {
+    "n": 200,
+    "raw13_origin": 0,
+    "raw13_any": 0,
+    "supported": 200,
+    "alpha13_origin": 0,
+    "alpha13_any": 0,
+    "ast_origin": 0,
+    "ast_any": 0
+  },
+  "rewrite_1": {
+    "n": 200,
+    "raw13_origin": 0,
+    "raw13_any": 0,
+    "supported": 200,
+    "alpha13_origin": 0,
+    "alpha13_any": 0,
+    "ast_origin": 0,
+    "ast_any": 0
+  },
+  "rewrite_2": {
+    "n": 200,
+    "raw13_origin": 0,
+    "raw13_any": 0
+  },
+  "rewrite_3": {
+    "n": 200,
+    "raw13_origin": 0,
+    "raw13_any": 0,
+    "supported": 200,
+    "alpha13_origin": 0,
+    "alpha13_any": 0,
+    "ast_origin": 0,
+    "ast_any": 0
+  }
+}

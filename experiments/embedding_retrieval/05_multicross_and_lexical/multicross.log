@@ -1,0 +1,20 @@
+DATA {'train': {'items': 1800, 'positive': 3600, 'negative': 15808, 'max_tokens': 68}, 'calibration': {'items': 300, 'positive': 900, 'negative': 3927, 'max_tokens': 66}, 'development': {'items': 600, 'positive': 1800, 'negative': 7878, 'max_tokens': 68}} f128ca657d0660c78fb9a0f7b938d3b2629ac72c3f6dac4e358e1ec641747a2f
+multicross_4 17 {'epoch': 1, 'loss': 1.7225649199987714, 'hard_margin': 0.04037776361273197, 'elapsed_s': 4.56710681200002}
+multicross_4 17 {'epoch': 2, 'loss': 0.5287330668223532, 'hard_margin': 0.7222986652662879, 'elapsed_s': 9.046343484999852}
+multicross_4 17 {'epoch': 3, 'loss': 0.2639533987170772, 'hard_margin': 1.14855179818053, 'elapsed_s': 13.343390390999957}
+multicross_4 17 {'epoch': 4, 'loss': 0.12382135579460546, 'hard_margin': 1.5650967767364101, 'elapsed_s': 17.582642145000136}
+multicross_4 17 {'epoch': 5, 'loss': 0.06491421952255462, 'hard_margin': 2.0270332160748934, 'elapsed_s': 21.540585765000287}
+multicross_4 17 {'epoch': 6, 'loss': 0.0489606970529023, 'hard_margin': 2.2314659168845727, 'elapsed_s': 25.58926492699993}
+METRICS multicross_4 17 base AUC 0.6435656257933486 fpr0.5 0.011111111111111112 0.006854531607006854
+METRICS multicross_4 17 fine AUC 0.8315071859750078 fpr0.5 0.5305555555555556 0.0178979436405179
+DONE multicross_4 17 0.9716666666666667 0.9922222222222222 {'candidates': 45655, 'scoring_seconds': 2.7825737299999673, 'mean_candidates': 4.717400289315974, 'cap': 16, 'positive_candidate_recall': 0.9922222222222222, 'reranked_top1': 0.9366666666666666, 'reranked_top10': 0.9922222222222222, 'threshold': 0.636645495891571, 'positive_origin_recall': 0.47, 'positive_any_flag': 0.47, 'negative_any_flag': 0.012947448591012947, 'negative_origin_fpr': 0.011043412033511044, 'negative_wrong_item_only': 0.001904036557501904} {'base_pool_us': 7.754181152286321, 'full_encode_us': 41.360788574085205, 'pair_us': 103.72217222235729, 'batch': 128, 'threads': 1}
+multicross_4 29 {'epoch': 1, 'loss': 1.6990514915240438, 'hard_margin': 0.0462562478224802, 'elapsed_s': 5.890950277999764}
+multicross_4 29 {'epoch': 2, 'loss': 0.5909050193272138, 'hard_margin': 0.5837593231546251, 'elapsed_s': 12.119708062999962}
+multicross_4 29 {'epoch': 3, 'loss': 0.3259958103299141, 'hard_margin': 0.9585654970846678, 'elapsed_s': 18.39894765400004}
+multicross_4 29 {'epoch': 4, 'loss': 0.19301837663117208, 'hard_margin': 1.2004668304794712, 'elapsed_s': 24.002263403000143}
+multicross_4 29 {'epoch': 5, 'loss': 0.07935932641358752, 'hard_margin': 1.5740059802406712, 'elapsed_s': 30.035780268000053}
+multicross_4 29 {'epoch': 6, 'loss': 0.04470529887629183, 'hard_margin': 1.9673118999129848, 'elapsed_s': 36.310615561000304}
+METRICS multicross_4 29 base AUC 0.6502183295252602 fpr0.5 0.0038888888888888888 0.0007616146230007616
+METRICS multicross_4 29 fine AUC 0.8292076387125891 fpr0.5 0.6255555555555555 0.011931962427011932
+DONE multicross_4 29 0.9627777777777777 0.9744444444444444 {'candidates': 29040, 'scoring_seconds': 2.3321649600002274, 'mean_candidates': 3.000619962802232, 'cap': 16, 'positive_candidate_recall': 0.9744444444444444, 'reranked_top1': 0.9394444444444444, 'reranked_top10': 0.9744444444444444, 'threshold': 0.5155705213546753, 'positive_origin_recall': 0.5872222222222222, 'positive_any_flag': 0.5872222222222222, 'negative_any_flag': 0.012058898197512059, 'negative_origin_fpr': 0.007108403148007108, 'negative_wrong_item_only': 0.0049504950495049506} {'base_pool_us': 7.704785644602197, 'full_encode_us': 40.223552734364176, 'pair_us': 107.39913277777507, 'batch': 128, 'threads': 1}
+COMPLETE

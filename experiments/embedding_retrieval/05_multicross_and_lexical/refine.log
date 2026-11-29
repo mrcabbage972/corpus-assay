@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/data/corpus-assay-lexical-dev/refine.py", line 64, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/corpus-assay-lexical-dev/refine.py", line 33, in main
+    d=ds[k];ix=lx.Index(d['anchors'],kind);m[k]={}
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/corpus-assay-lexical-dev/lexical.py", line 43, in __init__
+    self.weights[i]=factor*(1+math.log((self.n+1)/(df[f]+1)))
+    ~~~~~~~~~~~~^^^
+IndexError: index 815 is out of bounds for axis 0 with size 815
+anchors_local {'short': {'recall': 0.9139, 'recall_cap16': 0.9139, 'top1': 0.9972, 'mean_positive': 0.94, 'mean_hard_negative': 0.6903, 'background_any': 0.0, 'background_mean': 0.0}, 'wrapped': {'recall': 0.9139, 'recall_cap16': 0.9139, 'top1': 0.9644, 'mean_positive': 1.0456, 'mean_hard_negative': 0.806, 'background_any': 0.0, 'background_mean': 0.0}}
+NATIVE FIXTURES 600 3000
+local_tfidf {'short': {'recall': 0.9778, 'recall_cap16': 0.9778, 'top1': 0.9372, 'mean_positive': 12.4544, 'mean_hard_negative': 13.3275, 'background_any': 0.6535, 'background_mean': 2.807}, 'wrapped': {'recall': 0.9378, 'recall_cap16': 0.9378, 'top1': 0.85, 'mean_positive': 11.2078, 'mean_hard_negative': 11.9665, 'background_any': 0.6535, 'background_mean': 2.807}}

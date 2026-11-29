@@ -1,0 +1,20 @@
+DATA {'train': {'items': 1800, 'positive': 3600, 'negative': 15808, 'max_tokens': 68}, 'calibration': {'items': 300, 'positive': 900, 'negative': 3927, 'max_tokens': 66}, 'development': {'items': 600, 'positive': 1800, 'negative': 7878, 'max_tokens': 68}} f128ca657d0660c78fb9a0f7b938d3b2629ac72c3f6dac4e358e1ec641747a2f
+multi 17 {'epoch': 1, 'loss': 2.330830919115167, 'hard_margin': 0.01917594215391498, 'elapsed_s': 98.43025863699995}
+multi 17 {'epoch': 2, 'loss': 1.6981461832397862, 'hard_margin': 0.04375092616598857, 'elapsed_s': 100.53631150799993}
+multi 17 {'epoch': 3, 'loss': 1.5466022491455078, 'hard_margin': 0.06164212799385974, 'elapsed_s': 102.91126317399994}
+multi 17 {'epoch': 4, 'loss': 1.4684668936227496, 'hard_margin': 0.07366610985053212, 'elapsed_s': 105.47153020199994}
+multi 17 {'epoch': 5, 'loss': 1.404196952518664, 'hard_margin': 0.08291892726954661, 'elapsed_s': 107.81465149499991}
+multi 17 {'epoch': 6, 'loss': 1.367966115474701, 'hard_margin': 0.09020632093674258, 'elapsed_s': 110.19493637999994}
+METRICS multi 17 base AUC 0.6469008279033032 fpr0.5 0.014444444444444444 0.004315816197004316
+METRICS multi 17 fine AUC 0.7227142041127189 fpr0.5 0.19777777777777777 0.004442751967504443
+DONE multi 17 0.9794444444444445 0.9872222222222222 {'candidates': 33662, 'scoring_seconds': 0.5479990349999753, 'mean_candidates': 3.4781979747881793, 'cap': 16, 'positive_candidate_recall': 0.9872222222222222, 'reranked_top1': 0.9383333333333334, 'reranked_top10': 0.9872222222222222, 'threshold': 0.6500316262245178, 'positive_origin_recall': 0.18333333333333332, 'positive_any_flag': 0.18333333333333332, 'negative_any_flag': 0.003808073115003808, 'negative_origin_fpr': 0.003554201574003554, 'negative_wrong_item_only': 0.0002538715410002539} {'base_pool_us': 7.961199218753379, 'full_encode_us': 39.56892089851394, 'pair_us': 22.974486111151137, 'batch': 128, 'threads': 1}
+multi 29 {'epoch': 1, 'loss': 2.4127346653687325, 'hard_margin': 0.018205345461243076, 'elapsed_s': 2.0141113879999466}
+multi 29 {'epoch': 2, 'loss': 1.7214090855498063, 'hard_margin': 0.04287898834598692, 'elapsed_s': 4.056126296000002}
+multi 29 {'epoch': 3, 'loss': 1.5551779521139044, 'hard_margin': 0.061172893761019954, 'elapsed_s': 6.626263388000098}
+multi 29 {'epoch': 4, 'loss': 1.4648136496543884, 'hard_margin': 0.07342066772674259, 'elapsed_s': 8.760581765000097}
+multi 29 {'epoch': 5, 'loss': 1.4034367987984104, 'hard_margin': 0.08387683077078116, 'elapsed_s': 10.685982826999862}
+multi 29 {'epoch': 6, 'loss': 1.3634446200571562, 'hard_margin': 0.09146652586366001, 'elapsed_s': 12.58543702499992}
+METRICS multi 29 base AUC 0.667286924205241 fpr0.5 0.0033333333333333335 0.0008885503935008886
+METRICS multi 29 fine AUC 0.7320043158161971 fpr0.5 0.15888888888888889 0.0027925869510027927
+DONE multi 29 0.9755555555555555 0.9772222222222222 {'candidates': 22842, 'scoring_seconds': 0.2656659280000895, 'mean_candidates': 2.3601983880967143, 'cap': 16, 'positive_candidate_recall': 0.9772222222222222, 'reranked_top1': 0.9538888888888889, 'reranked_top10': 0.9772222222222222, 'threshold': 0.6529660224914551, 'positive_origin_recall': 0.15777777777777777, 'positive_any_flag': 0.15777777777777777, 'negative_any_flag': 0.0027925869510027927, 'negative_origin_fpr': 0.0027925869510027927, 'negative_wrong_item_only': 0.0} {'base_pool_us': 7.65402734370646, 'full_encode_us': 40.70091503916018, 'pair_us': 24.04939333321939, 'batch': 128, 'threads': 1}
+COMPLETE

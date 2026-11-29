@@ -1,0 +1,505 @@
+{
+  "dataset_sha256": "f128ca657d0660c78fb9a0f7b938d3b2629ac72c3f6dac4e358e1ec641747a2f",
+  "methods": {
+    "anchors_local": {
+      "calibration": {
+        "short": {
+          "threshold": 0.5632814168930054,
+          "top1": 0.9977777777777778,
+          "top16": 1.0,
+          "recall": 0.9811111111111112,
+          "recall_cap16": 0.9811111111111112,
+          "mean_positive": 1.0044444444444445,
+          "mean_hard_negative": 0.7425515660809778,
+          "background_any": 0.0,
+          "background_mean": 0.0,
+          "hard_negative_any": 0.7254901960784313,
+          "by_schema": {
+            "code_filter": {
+              "recall": 1.0,
+              "mean_candidates": 1.0,
+              "top1": 1.0
+            },
+            "relation": {
+              "recall": 0.8866666666666667,
+              "mean_candidates": 0.8866666666666667,
+              "top1": 1.0
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 1.04,
+              "top1": 1.0
+            },
+            "code_map": {
+              "recall": 1.0,
+              "mean_candidates": 1.06,
+              "top1": 1.0
+            },
+            "route": {
+              "recall": 1.0,
+              "mean_candidates": 1.04,
+              "top1": 0.9866666666666667
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 1.0,
+              "top1": 1.0
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 0.9433333333333334,
+              "mean_candidates": 0.9666666666666667,
+              "top1": 1.0
+            },
+            "2": {
+              "recall": 1.0,
+              "mean_candidates": 1.0233333333333334,
+              "top1": 0.9966666666666667
+            },
+            "3": {
+              "recall": 1.0,
+              "mean_candidates": 1.0233333333333334,
+              "top1": 0.9966666666666667
+            }
+          }
+        },
+        "wrapped": {
+          "threshold": 0.5632814168930054,
+          "top1": 0.98,
+          "top16": 1.0,
+          "recall": 0.9811111111111112,
+          "recall_cap16": 0.9811111111111112,
+          "mean_positive": 1.0877777777777777,
+          "mean_hard_negative": 0.8278584160937102,
+          "background_any": 0.0,
+          "background_mean": 0.0,
+          "hard_negative_any": 0.7542653425006366,
+          "by_schema": {
+            "code_filter": {
+              "recall": 1.0,
+              "mean_candidates": 1.0666666666666667,
+              "top1": 0.98
+            },
+            "relation": {
+              "recall": 0.8866666666666667,
+              "mean_candidates": 0.9333333333333333,
+              "top1": 0.98
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 1.1466666666666667,
+              "top1": 0.9866666666666667
+            },
+            "code_map": {
+              "recall": 1.0,
+              "mean_candidates": 1.1666666666666667,
+              "top1": 0.9733333333333334
+            },
+            "route": {
+              "recall": 1.0,
+              "mean_candidates": 1.12,
+              "top1": 0.98
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 1.0933333333333333,
+              "top1": 0.98
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 0.9433333333333334,
+              "mean_candidates": 1.0533333333333332,
+              "top1": 0.9866666666666667
+            },
+            "2": {
+              "recall": 1.0,
+              "mean_candidates": 1.1133333333333333,
+              "top1": 0.9766666666666667
+            },
+            "3": {
+              "recall": 1.0,
+              "mean_candidates": 1.0966666666666667,
+              "top1": 0.9766666666666667
+            }
+          }
+        }
+      },
+      "development": {
+        "short": {
+          "threshold": 0.5632814168930054,
+          "top1": 0.9972222222222222,
+          "top16": 1.0,
+          "recall": 0.9138888888888889,
+          "recall_cap16": 0.9138888888888889,
+          "mean_positive": 0.94,
+          "mean_hard_negative": 0.6902767199796903,
+          "background_any": 0.0,
+          "background_mean": 0.0,
+          "hard_negative_any": 0.6747905559786748,
+          "by_schema": {
+            "code_filter": {
+              "recall": 1.0,
+              "mean_candidates": 1.07,
+              "top1": 1.0
+            },
+            "relation": {
+              "recall": 0.48333333333333334,
+              "mean_candidates": 0.48333333333333334,
+              "top1": 1.0
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 1.0566666666666666,
+              "top1": 0.9966666666666667
+            },
+            "code_map": {
+              "recall": 1.0,
+              "mean_candidates": 1.02,
+              "top1": 0.9966666666666667
+            },
+            "route": {
+              "recall": 1.0,
+              "mean_candidates": 1.0,
+              "top1": 1.0
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 1.01,
+              "top1": 0.99
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 0.8333333333333334,
+              "mean_candidates": 0.8583333333333333,
+              "top1": 0.9983333333333333
+            },
+            "2": {
+              "recall": 1.0,
+              "mean_candidates": 1.03,
+              "top1": 0.9966666666666667
+            },
+            "3": {
+              "recall": 0.9083333333333333,
+              "mean_candidates": 0.9316666666666666,
+              "top1": 0.9966666666666667
+            }
+          }
+        },
+        "wrapped": {
+          "threshold": 0.5632814168930054,
+          "top1": 0.9644444444444444,
+          "top16": 1.0,
+          "recall": 0.9138888888888889,
+          "recall_cap16": 0.9138888888888889,
+          "mean_positive": 1.0455555555555556,
+          "mean_hard_negative": 0.8060421426758061,
+          "background_any": 0.0,
+          "background_mean": 0.0,
+          "hard_negative_any": 0.7127443513582128,
+          "by_schema": {
+            "code_filter": {
+              "recall": 1.0,
+              "mean_candidates": 1.1833333333333333,
+              "top1": 0.9766666666666667
+            },
+            "relation": {
+              "recall": 0.48333333333333334,
+              "mean_candidates": 0.56,
+              "top1": 0.9166666666666666
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 1.2266666666666666,
+              "top1": 0.9833333333333333
+            },
+            "code_map": {
+              "recall": 1.0,
+              "mean_candidates": 1.1633333333333333,
+              "top1": 0.96
+            },
+            "route": {
+              "recall": 1.0,
+              "mean_candidates": 1.0433333333333332,
+              "top1": 0.98
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 1.0966666666666667,
+              "top1": 0.97
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 0.8333333333333334,
+              "mean_candidates": 0.965,
+              "top1": 0.965
+            },
+            "2": {
+              "recall": 1.0,
+              "mean_candidates": 1.1583333333333334,
+              "top1": 0.9666666666666667
+            },
+            "3": {
+              "recall": 0.9083333333333333,
+              "mean_candidates": 1.0133333333333334,
+              "top1": 0.9616666666666667
+            }
+          }
+        }
+      }
+    },
+    "local_tfidf": {
+      "calibration": {
+        "short": {
+          "threshold": 0.14257247745990753,
+          "top1": 0.9622222222222222,
+          "top16": 1.0,
+          "recall": 0.98,
+          "recall_cap16": 0.98,
+          "mean_positive": 6.112222222222222,
+          "mean_hard_negative": 6.3363891010949835,
+          "background_any": 0.592,
+          "background_mean": 1.714,
+          "hard_negative_any": 0.9421950598421187,
+          "by_schema": {
+            "code_filter": {
+              "recall": 1.0,
+              "mean_candidates": 2.9266666666666667,
+              "top1": 1.0
+            },
+            "relation": {
+              "recall": 1.0,
+              "mean_candidates": 4.846666666666667,
+              "top1": 0.9
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 14.593333333333334,
+              "top1": 1.0
+            },
+            "code_map": {
+              "recall": 1.0,
+              "mean_candidates": 4.046666666666667,
+              "top1": 0.88
+            },
+            "route": {
+              "recall": 0.88,
+              "mean_candidates": 8.633333333333333,
+              "top1": 0.9933333333333333
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 1.6266666666666667,
+              "top1": 1.0
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 1.0,
+              "mean_candidates": 5.1033333333333335,
+              "top1": 0.98
+            },
+            "2": {
+              "recall": 0.94,
+              "mean_candidates": 3.9,
+              "top1": 0.9833333333333333
+            },
+            "3": {
+              "recall": 1.0,
+              "mean_candidates": 9.333333333333334,
+              "top1": 0.9233333333333333
+            }
+          }
+        },
+        "wrapped": {
+          "threshold": 0.14257247745990753,
+          "top1": 0.8944444444444445,
+          "top16": 1.0,
+          "recall": 0.9288888888888889,
+          "recall_cap16": 0.9288888888888889,
+          "mean_positive": 4.398888888888889,
+          "mean_hard_negative": 4.615227909345556,
+          "background_any": 0.592,
+          "background_mean": 1.714,
+          "hard_negative_any": 0.8892284186401833,
+          "by_schema": {
+            "code_filter": {
+              "recall": 0.9933333333333333,
+              "mean_candidates": 2.0933333333333333,
+              "top1": 0.9466666666666667
+            },
+            "relation": {
+              "recall": 1.0,
+              "mean_candidates": 3.94,
+              "top1": 0.8733333333333333
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 10.7,
+              "top1": 1.0
+            },
+            "code_map": {
+              "recall": 0.94,
+              "mean_candidates": 2.6466666666666665,
+              "top1": 0.8
+            },
+            "route": {
+              "recall": 0.64,
+              "mean_candidates": 5.273333333333333,
+              "top1": 0.7733333333333333
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 1.74,
+              "top1": 0.9733333333333334
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 0.9566666666666667,
+              "mean_candidates": 3.6,
+              "top1": 0.9166666666666666
+            },
+            "2": {
+              "recall": 0.8633333333333333,
+              "mean_candidates": 3.06,
+              "top1": 0.91
+            },
+            "3": {
+              "recall": 0.9666666666666667,
+              "mean_candidates": 6.536666666666667,
+              "top1": 0.8566666666666667
+            }
+          }
+        }
+      },
+      "development": {
+        "short": {
+          "threshold": 0.14257247745990753,
+          "top1": 0.9372222222222222,
+          "top16": 1.0,
+          "recall": 0.9777777777777777,
+          "recall_cap16": 0.9777777777777777,
+          "mean_positive": 12.454444444444444,
+          "mean_hard_negative": 13.327494287890328,
+          "background_any": 0.6535,
+          "background_mean": 2.807,
+          "hard_negative_any": 0.9529068291444529,
+          "by_schema": {
+            "code_filter": {
+              "recall": 1.0,
+              "mean_candidates": 4.326666666666667,
+              "top1": 0.9966666666666667
+            },
+            "relation": {
+              "recall": 1.0,
+              "mean_candidates": 9.326666666666666,
+              "top1": 0.85
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 36.483333333333334,
+              "top1": 1.0
+            },
+            "code_map": {
+              "recall": 1.0,
+              "mean_candidates": 6.25,
+              "top1": 0.8133333333333334
+            },
+            "route": {
+              "recall": 0.8666666666666667,
+              "mean_candidates": 16.296666666666667,
+              "top1": 0.97
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 2.0433333333333334,
+              "top1": 0.9933333333333333
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 1.0,
+              "mean_candidates": 9.188333333333333,
+              "top1": 0.9666666666666667
+            },
+            "2": {
+              "recall": 0.9333333333333333,
+              "mean_candidates": 9.01,
+              "top1": 0.9733333333333334
+            },
+            "3": {
+              "recall": 1.0,
+              "mean_candidates": 19.165,
+              "top1": 0.8716666666666667
+            }
+          }
+        },
+        "wrapped": {
+          "threshold": 0.14257247745990753,
+          "top1": 0.85,
+          "top16": 1.0,
+          "recall": 0.9377777777777778,
+          "recall_cap16": 0.9377777777777778,
+          "mean_positive": 11.207777777777778,
+          "mean_hard_negative": 11.966488956587966,
+          "background_any": 0.6535,
+          "background_mean": 2.807,
+          "hard_negative_any": 0.9342472708809343,
+          "by_schema": {
+            "code_filter": {
+              "recall": 0.9866666666666667,
+              "mean_candidates": 4.073333333333333,
+              "top1": 0.9066666666666666
+            },
+            "relation": {
+              "recall": 0.98,
+              "mean_candidates": 7.193333333333333,
+              "top1": 0.78
+            },
+            "policy": {
+              "recall": 1.0,
+              "mean_candidates": 35.596666666666664,
+              "top1": 1.0
+            },
+            "code_map": {
+              "recall": 0.9366666666666666,
+              "mean_candidates": 4.203333333333333,
+              "top1": 0.7566666666666667
+            },
+            "route": {
+              "recall": 0.7233333333333334,
+              "mean_candidates": 13.86,
+              "top1": 0.7066666666666667
+            },
+            "transfer": {
+              "recall": 1.0,
+              "mean_candidates": 2.32,
+              "top1": 0.95
+            }
+          },
+          "by_style": {
+            "1": {
+              "recall": 0.9733333333333334,
+              "mean_candidates": 8.511666666666667,
+              "top1": 0.905
+            },
+            "2": {
+              "recall": 0.8783333333333333,
+              "mean_candidates": 8.451666666666666,
+              "top1": 0.8483333333333334
+            },
+            "3": {
+              "recall": 0.9616666666666667,
+              "mean_candidates": 16.66,
+              "top1": 0.7966666666666666
+            }
+          }
+        }
+      }
+    }
+  }
+}

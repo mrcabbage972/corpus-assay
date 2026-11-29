@@ -1,0 +1,14 @@
+{
+  "native_python_candidate_parity": true,
+  "native_dense_sparse_parity": true,
+  "parity_docs": 3072,
+  "documents": 3072,
+  "benchmark_items": 512,
+  "benchmark_spans": 1024,
+  "postings": 13519,
+  "index_build_seconds": 0.00225662,
+  "input_bytes": 910730,
+  "threads": 1,
+  "dense": {"seconds": 1.19904, "docs_per_second": 2562.05, "MB_per_second": 0.75955, "candidate_pairs": 28886},
+  "sparse": {"seconds": 0.047664, "docs_per_second": 64451.2, "MB_per_second": 19.1073, "candidate_pairs": 28886}
+}

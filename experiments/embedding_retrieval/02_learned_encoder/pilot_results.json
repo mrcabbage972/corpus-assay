@@ -1,0 +1,2632 @@
+{
+  "config": {
+    "out": "results.json",
+    "seed": 2711,
+    "train_per_family": 250,
+    "dev_per_family": 120,
+    "hashdim": 16384,
+    "dim": 128,
+    "sparse_k": 16,
+    "epochs": 8,
+    "batch": 192,
+    "models": [
+      "dense_random",
+      "dense_hard",
+      "sparse_hard"
+    ],
+    "model_seeds": [
+      17,
+      29
+    ],
+    "save_data": false
+  },
+  "family_split": {
+    "shipping": "train",
+    "gardening": "train",
+    "orchard": "train",
+    "repair": "train",
+    "tickets": "train",
+    "rain": "train",
+    "library": "calibration",
+    "energy": "calibration",
+    "voting": "development",
+    "swimming": "development",
+    "warehouse": "train",
+    "wallet": "train",
+    "game": "train",
+    "elevation": "train",
+    "clinic": "train",
+    "battery": "train",
+    "subscribers": "calibration",
+    "reservoir": "calibration",
+    "farm": "development",
+    "club": "development",
+    "packing": "train",
+    "power": "train",
+    "bus": "train",
+    "bakery": "train",
+    "download": "train",
+    "factory": "train",
+    "pump": "calibration",
+    "irrigation": "calibration",
+    "transcription": "development",
+    "printer": "development"
+  },
+  "dataset_sha256": "d306f38fc255388d4c9073160c94b853b09d536c2f25c9db352f3cf0405c8787",
+  "counts": {
+    "train": {
+      "items": 4500,
+      "positive_pairs": 4500,
+      "negative_pairs": 18774,
+      "texts": 27774
+    },
+    "calibration": {
+      "items": 720,
+      "positive_pairs": 2160,
+      "negative_pairs": 9003,
+      "texts": 11883
+    },
+    "development": {
+      "items": 720,
+      "positive_pairs": 2160,
+      "negative_pairs": 9003,
+      "texts": 11883
+    }
+  },
+  "results": {
+    "tfidf": {
+      "calibration": {
+        "pair_auc": 0.5653328263006981,
+        "positive_mean": 0.5045651197433472,
+        "negative_mean": 0.4872450828552246,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.7257888913154602,
+            "recall": 0.025925925925925925,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.016666666666666666,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.004991680532445923
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.07777777777777778,
+              "3": 0.0
+            },
+            "family": {
+              "energy": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "irrigation": {
+                "recall": 0.15555555555555556,
+                "hard_fpr": 0.03125
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "reservoir": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "subscribers": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.025925925925925925,
+            "mean_candidates_positive": 0.025925925925925925,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.005109407975119404,
+            "negative_any_candidate": 0.005109407975119404
+          },
+          "fpr_5pct": {
+            "threshold": 0.6942880749702454,
+            "recall": 0.0824074074074074,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.01898148148148148,
+              "intent": 0.06342592592592593,
+              "number": 0.038425925925925926,
+              "polarity": 0.08333333333333333,
+              "role_swap": 0.07154742096505824
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.24722222222222223,
+              "3": 0.0
+            },
+            "family": {
+              "energy": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "irrigation": {
+                "recall": 0.33055555555555555,
+                "hard_fpr": 0.23958333333333334
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "reservoir": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "subscribers": {
+                "recall": 0.1638888888888889,
+                "hard_fpr": 0.06493506493506493
+              }
+            },
+            "retrieval_recall": 0.0824074074074074,
+            "mean_candidates_positive": 0.09166666666666666,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.060202154837276464,
+            "negative_any_candidate": 0.0515383760968566
+          },
+          "recall_98pct": {
+            "threshold": 0.267162561416626,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.9619015883594357,
+            "negative_fpr_by_kind": {
+              "entity": 0.9273148148148148,
+              "intent": 0.9745370370370371,
+              "number": 0.9578703703703704,
+              "polarity": 1.0,
+              "role_swap": 0.9778147531891292
+            },
+            "recall_by_style": {
+              "1": 0.9402777777777778,
+              "2": 1.0,
+              "3": 1.0
+            },
+            "family": {
+              "energy": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "irrigation": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "library": {
+                "recall": 0.8805555555555555,
+                "hard_fpr": 0.7895833333333333
+              },
+              "pump": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "reservoir": {
+                "recall": 1.0,
+                "hard_fpr": 0.97539975399754
+              },
+              "subscribers": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              }
+            },
+            "retrieval_recall": 0.9796296296296296,
+            "mean_candidates_positive": 133.5087962962963,
+            "p95_candidates_positive": 240.0,
+            "mean_candidates_negative": 133.78995890258804,
+            "negative_any_candidate": 0.963678773742086
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.9814814814814815,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9888778659611994
+        }
+      },
+      "development": {
+        "pair_auc": 0.5457016899716556,
+        "positive_mean": 0.5026205778121948,
+        "negative_mean": 0.48848533630371094,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.7257888913154602,
+            "recall": 0.0,
+            "hard_fpr": 0.0,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.0
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            },
+            "family": {
+              "club": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "printer": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "swimming": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "transcription": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.0,
+            "mean_candidates_positive": 0.0,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.0,
+            "negative_any_candidate": 0.0
+          },
+          "fpr_5pct": {
+            "threshold": 0.6942880749702454,
+            "recall": 0.02361111111111111,
+            "hard_fpr": 0.0016661112962345886,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.006944444444444444,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.0
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.07083333333333333
+            },
+            "family": {
+              "club": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "printer": {
+                "recall": 0.05555555555555555,
+                "hard_fpr": 0.0
+              },
+              "swimming": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "transcription": {
+                "recall": 0.08611111111111111,
+                "hard_fpr": 0.010416666666666666
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.02361111111111111,
+            "mean_candidates_positive": 0.02361111111111111,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.0016661112962345886,
+            "negative_any_candidate": 0.0016661112962345886
+          },
+          "recall_98pct": {
+            "threshold": 0.267162561416626,
+            "recall": 0.8717592592592592,
+            "hard_fpr": 0.8690436521159614,
+            "negative_fpr_by_kind": {
+              "entity": 0.8361111111111111,
+              "intent": 0.8763888888888889,
+              "number": 0.8555555555555555,
+              "polarity": 1.0,
+              "role_swap": 0.8635607321131448
+            },
+            "recall_by_style": {
+              "1": 0.8333333333333334,
+              "2": 0.9486111111111111,
+              "3": 0.8333333333333334
+            },
+            "family": {
+              "club": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "farm": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "printer": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "swimming": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "transcription": {
+                "recall": 1.0,
+                "hard_fpr": 1.0
+              },
+              "voting": {
+                "recall": 0.23055555555555557,
+                "hard_fpr": 0.18125
+              }
+            },
+            "retrieval_recall": 0.8717592592592592,
+            "mean_candidates_positive": 136.42777777777778,
+            "p95_candidates_positive": 240.0,
+            "mean_candidates_negative": 135.79728979229145,
+            "negative_any_candidate": 0.8712651338442742
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.9925925925925926,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9960648148148148
+        }
+      }
+    },
+    "dense_random_17": {
+      "calibration": {
+        "pair_auc": 0.8699585477680278,
+        "positive_mean": 0.8633429408073425,
+        "negative_mean": 0.7065802216529846,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.9412495493888855,
+            "recall": 0.030555555555555555,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.024958402662229616
+            },
+            "recall_by_style": {
+              "1": 0.002777777777777778,
+              "2": 0.08888888888888889,
+              "3": 0.0
+            },
+            "family": {
+              "energy": {
+                "recall": 0.011111111111111112,
+                "hard_fpr": 0.005555555555555556
+              },
+              "irrigation": {
+                "recall": 0.14444444444444443,
+                "hard_fpr": 0.021527777777777778
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "reservoir": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "subscribers": {
+                "recall": 0.027777777777777776,
+                "hard_fpr": 0.0037105751391465678
+              }
+            },
+            "retrieval_recall": 0.030555555555555555,
+            "mean_candidates_positive": 0.030555555555555555,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.004998333888703766,
+            "negative_any_candidate": 0.004998333888703766
+          },
+          "fpr_5pct": {
+            "threshold": 0.8970523476600647,
+            "recall": 0.2675925925925926,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0023148148148148147,
+              "polarity": 0.0,
+              "role_swap": 0.24681087077093733
+            },
+            "recall_by_style": {
+              "1": 0.10416666666666667,
+              "2": 0.5138888888888888,
+              "3": 0.18472222222222223
+            },
+            "family": {
+              "energy": {
+                "recall": 0.5555555555555556,
+                "hard_fpr": 0.14097222222222222
+              },
+              "irrigation": {
+                "recall": 0.3527777777777778,
+                "hard_fpr": 0.08888888888888889
+              },
+              "library": {
+                "recall": 0.025,
+                "hard_fpr": 0.006944444444444444
+              },
+              "pump": {
+                "recall": 0.05555555555555555,
+                "hard_fpr": 0.005555555555555556
+              },
+              "reservoir": {
+                "recall": 0.28888888888888886,
+                "hard_fpr": 0.025830258302583026
+              },
+              "subscribers": {
+                "recall": 0.3277777777777778,
+                "hard_fpr": 0.036487322201607914
+              }
+            },
+            "retrieval_recall": 0.2675925925925926,
+            "mean_candidates_positive": 0.2675925925925926,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.050094412973453295,
+            "negative_any_candidate": 0.050094412973453295
+          },
+          "recall_98pct": {
+            "threshold": 0.7570250034332275,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.39886704431856046,
+            "negative_fpr_by_kind": {
+              "entity": 0.014814814814814815,
+              "intent": 0.19953703703703704,
+              "number": 0.5166666666666667,
+              "polarity": 0.32222222222222224,
+              "role_swap": 0.9872434830837493
+            },
+            "recall_by_style": {
+              "1": 0.9805555555555555,
+              "2": 0.9944444444444445,
+              "3": 0.9652777777777778
+            },
+            "family": {
+              "energy": {
+                "recall": 1.0,
+                "hard_fpr": 0.48680555555555555
+              },
+              "irrigation": {
+                "recall": 1.0,
+                "hard_fpr": 0.5145833333333333
+              },
+              "library": {
+                "recall": 0.975,
+                "hard_fpr": 0.3423611111111111
+              },
+              "pump": {
+                "recall": 0.9972222222222222,
+                "hard_fpr": 0.37569444444444444
+              },
+              "reservoir": {
+                "recall": 0.9861111111111112,
+                "hard_fpr": 0.3677736777367774
+              },
+              "subscribers": {
+                "recall": 0.9222222222222223,
+                "hard_fpr": 0.3197278911564626
+              }
+            },
+            "retrieval_recall": 0.9800925925925926,
+            "mean_candidates_positive": 1.0731481481481482,
+            "p95_candidates_positive": 2.0,
+            "mean_candidates_negative": 0.47473064534044207,
+            "negative_any_candidate": 0.4189714539597912
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "development": {
+        "pair_auc": 0.8369504918113715,
+        "positive_mean": 0.8427560329437256,
+        "negative_mean": 0.6930035948753357,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.9412495493888855,
+            "recall": 0.001851851851851852,
+            "hard_fpr": 0.00022214817283127845,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.0011092623405435386
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.004166666666666667,
+              "3": 0.001388888888888889
+            },
+            "family": {
+              "club": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.0012121212121212121
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "printer": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.0
+              },
+              "swimming": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "transcription": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.001851851851851852,
+            "mean_candidates_positive": 0.001851851851851852,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.00022214817283127845,
+            "negative_any_candidate": 0.00022214817283127845
+          },
+          "fpr_5pct": {
+            "threshold": 0.8970523476600647,
+            "recall": 0.25555555555555554,
+            "hard_fpr": 0.042652449183605466,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.2129783693843594
+            },
+            "recall_by_style": {
+              "1": 0.02638888888888889,
+              "2": 0.29583333333333334,
+              "3": 0.4444444444444444
+            },
+            "family": {
+              "club": {
+                "recall": 0.4722222222222222,
+                "hard_fpr": 0.05696969696969697
+              },
+              "farm": {
+                "recall": 0.15833333333333333,
+                "hard_fpr": 0.01694915254237288
+              },
+              "printer": {
+                "recall": 0.55,
+                "hard_fpr": 0.11944444444444445
+              },
+              "swimming": {
+                "recall": 0.03611111111111111,
+                "hard_fpr": 0.008333333333333333
+              },
+              "transcription": {
+                "recall": 0.31666666666666665,
+                "hard_fpr": 0.05486111111111111
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.25555555555555554,
+            "mean_candidates_positive": 0.25555555555555554,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.042652449183605466,
+            "negative_any_candidate": 0.042652449183605466
+          },
+          "recall_98pct": {
+            "threshold": 0.7570250034332275,
+            "recall": 0.85,
+            "hard_fpr": 0.3668777074308564,
+            "negative_fpr_by_kind": {
+              "entity": 0.007407407407407408,
+              "intent": 0.20046296296296295,
+              "number": 0.49953703703703706,
+              "polarity": 0.3763888888888889,
+              "role_swap": 0.834165280088741
+            },
+            "recall_by_style": {
+              "1": 0.8694444444444445,
+              "2": 0.8388888888888889,
+              "3": 0.8416666666666667
+            },
+            "family": {
+              "club": {
+                "recall": 0.9944444444444445,
+                "hard_fpr": 0.45636363636363636
+              },
+              "farm": {
+                "recall": 0.8916666666666667,
+                "hard_fpr": 0.2950408035153798
+              },
+              "printer": {
+                "recall": 1.0,
+                "hard_fpr": 0.47430555555555554
+              },
+              "swimming": {
+                "recall": 0.9694444444444444,
+                "hard_fpr": 0.38333333333333336
+              },
+              "transcription": {
+                "recall": 1.0,
+                "hard_fpr": 0.5145833333333333
+              },
+              "voting": {
+                "recall": 0.24444444444444444,
+                "hard_fpr": 0.07222222222222222
+              }
+            },
+            "retrieval_recall": 0.85,
+            "mean_candidates_positive": 0.9069444444444444,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.42197045429301344,
+            "negative_any_candidate": 0.3849827835166056
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.9981481481481481,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9990740740740741
+        }
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "loss": 0.6483641248196363,
+          "hard_margin": null
+        },
+        {
+          "epoch": 2,
+          "loss": 0.03978683861593405,
+          "hard_margin": null
+        },
+        {
+          "epoch": 3,
+          "loss": 0.020599665973956387,
+          "hard_margin": null
+        },
+        {
+          "epoch": 4,
+          "loss": 0.01378300665722539,
+          "hard_margin": null
+        },
+        {
+          "epoch": 5,
+          "loss": 0.01094047048051531,
+          "hard_margin": null
+        },
+        {
+          "epoch": 6,
+          "loss": 0.008965013180083284,
+          "hard_margin": null
+        },
+        {
+          "epoch": 7,
+          "loss": 0.0074028687085956335,
+          "hard_margin": null
+        },
+        {
+          "epoch": 8,
+          "loss": 0.006729953320852171,
+          "hard_margin": null
+        }
+      ],
+      "training_seconds": 1.9488723010003923,
+      "encoding_timing": {
+        "docs": 2048,
+        "batch": 256,
+        "threads": 1,
+        "median_total_us_doc": 67.95324414077264,
+        "median_embedding_and_pack_us_doc": 1.9293574216039389
+      }
+    },
+    "dense_random_29": {
+      "calibration": {
+        "pair_auc": 0.8592685668563155,
+        "positive_mean": 0.8474105000495911,
+        "negative_mean": 0.6890906095504761,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.9329924583435059,
+            "recall": 0.024537037037037038,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.024958402662229616
+            },
+            "recall_by_style": {
+              "1": 0.001388888888888889,
+              "2": 0.07222222222222222,
+              "3": 0.0
+            },
+            "family": {
+              "energy": {
+                "recall": 0.013888888888888888,
+                "hard_fpr": 0.002777777777777778
+              },
+              "irrigation": {
+                "recall": 0.12777777777777777,
+                "hard_fpr": 0.027777777777777776
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "reservoir": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "subscribers": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.0006184291898577613
+              }
+            },
+            "retrieval_recall": 0.024537037037037038,
+            "mean_candidates_positive": 0.024537037037037038,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.005109407975119404,
+            "negative_any_candidate": 0.005109407975119404
+          },
+          "fpr_5pct": {
+            "threshold": 0.8936047554016113,
+            "recall": 0.25555555555555554,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.000462962962962963,
+              "intent": 0.0,
+              "number": 0.0023148148148148147,
+              "polarity": 0.0,
+              "role_swap": 0.24625623960066556
+            },
+            "recall_by_style": {
+              "1": 0.16666666666666666,
+              "2": 0.4638888888888889,
+              "3": 0.1361111111111111
+            },
+            "family": {
+              "energy": {
+                "recall": 0.5916666666666667,
+                "hard_fpr": 0.15069444444444444
+              },
+              "irrigation": {
+                "recall": 0.4888888888888889,
+                "hard_fpr": 0.11319444444444444
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.1,
+                "hard_fpr": 0.011111111111111112
+              },
+              "reservoir": {
+                "recall": 0.06944444444444445,
+                "hard_fpr": 0.0024600246002460025
+              },
+              "subscribers": {
+                "recall": 0.2833333333333333,
+                "hard_fpr": 0.030921459492888066
+              }
+            },
+            "retrieval_recall": 0.25555555555555554,
+            "mean_candidates_positive": 0.25555555555555554,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.050094412973453295,
+            "negative_any_candidate": 0.050094412973453295
+          },
+          "recall_98pct": {
+            "threshold": 0.7121466398239136,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.4686215705875819,
+            "negative_fpr_by_kind": {
+              "entity": 0.04583333333333333,
+              "intent": 0.2972222222222222,
+              "number": 0.6430555555555556,
+              "polarity": 0.4222222222222222,
+              "role_swap": 0.9900166389351082
+            },
+            "recall_by_style": {
+              "1": 0.9763888888888889,
+              "2": 1.0,
+              "3": 0.9638888888888889
+            },
+            "family": {
+              "energy": {
+                "recall": 1.0,
+                "hard_fpr": 0.5909722222222222
+              },
+              "irrigation": {
+                "recall": 1.0,
+                "hard_fpr": 0.6798611111111111
+              },
+              "library": {
+                "recall": 0.975,
+                "hard_fpr": 0.34375
+              },
+              "pump": {
+                "recall": 0.9972222222222222,
+                "hard_fpr": 0.41388888888888886
+              },
+              "reservoir": {
+                "recall": 0.9777777777777777,
+                "hard_fpr": 0.3880688806888069
+              },
+              "subscribers": {
+                "recall": 0.9305555555555556,
+                "hard_fpr": 0.41249226963512675
+              }
+            },
+            "retrieval_recall": 0.9800925925925926,
+            "mean_candidates_positive": 1.1546296296296297,
+            "p95_candidates_positive": 2.0,
+            "mean_candidates_negative": 0.6124625124958347,
+            "negative_any_candidate": 0.4997223147839609
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.9990740740740741,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.999537037037037
+        }
+      },
+      "development": {
+        "pair_auc": 0.856864867060774,
+        "positive_mean": 0.8375183343887329,
+        "negative_mean": 0.6886747479438782,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.9329924583435059,
+            "recall": 0.008796296296296297,
+            "hard_fpr": 0.0008885926913251138,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.004437049362174155
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.02638888888888889
+            },
+            "family": {
+              "club": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "printer": {
+                "recall": 0.05277777777777778,
+                "hard_fpr": 0.005555555555555556
+              },
+              "swimming": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "transcription": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.008796296296296297,
+            "mean_candidates_positive": 0.008796296296296297,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.0008885926913251138,
+            "negative_any_candidate": 0.0008885926913251138
+          },
+          "fpr_5pct": {
+            "threshold": 0.8936047554016113,
+            "recall": 0.16342592592592592,
+            "hard_fpr": 0.031211818282794623,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.15585135884636717
+            },
+            "recall_by_style": {
+              "1": 0.06388888888888888,
+              "2": 0.20833333333333334,
+              "3": 0.21805555555555556
+            },
+            "family": {
+              "club": {
+                "recall": 0.05555555555555555,
+                "hard_fpr": 0.0036363636363636364
+              },
+              "farm": {
+                "recall": 0.025,
+                "hard_fpr": 0.0018832391713747645
+              },
+              "printer": {
+                "recall": 0.5805555555555556,
+                "hard_fpr": 0.13194444444444445
+              },
+              "swimming": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "transcription": {
+                "recall": 0.3194444444444444,
+                "hard_fpr": 0.05694444444444444
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.16342592592592592,
+            "mean_candidates_positive": 0.16342592592592592,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.031211818282794623,
+            "negative_any_candidate": 0.031211818282794623
+          },
+          "recall_98pct": {
+            "threshold": 0.7121466398239136,
+            "recall": 0.9601851851851851,
+            "hard_fpr": 0.47050983005664776,
+            "negative_fpr_by_kind": {
+              "entity": 0.021296296296296296,
+              "intent": 0.2851851851851852,
+              "number": 0.6675925925925926,
+              "polarity": 0.5111111111111111,
+              "role_swap": 0.978369384359401
+            },
+            "recall_by_style": {
+              "1": 0.9944444444444445,
+              "2": 0.9111111111111111,
+              "3": 0.975
+            },
+            "family": {
+              "club": {
+                "recall": 1.0,
+                "hard_fpr": 0.49454545454545457
+              },
+              "farm": {
+                "recall": 0.8611111111111112,
+                "hard_fpr": 0.3339610797237916
+              },
+              "printer": {
+                "recall": 1.0,
+                "hard_fpr": 0.59375
+              },
+              "swimming": {
+                "recall": 0.9972222222222222,
+                "hard_fpr": 0.46875
+              },
+              "transcription": {
+                "recall": 1.0,
+                "hard_fpr": 0.6159722222222223
+              },
+              "voting": {
+                "recall": 0.9027777777777778,
+                "hard_fpr": 0.32708333333333334
+              }
+            },
+            "retrieval_recall": 0.9601851851851851,
+            "mean_candidates_positive": 1.110648148148148,
+            "p95_candidates_positive": 2.0,
+            "mean_candidates_negative": 0.6133511051871599,
+            "negative_any_candidate": 0.5088303898700434
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.999537037037037,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9997685185185186
+        }
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "loss": 0.6556108584627509,
+          "hard_margin": null
+        },
+        {
+          "epoch": 2,
+          "loss": 0.0441212886168311,
+          "hard_margin": null
+        },
+        {
+          "epoch": 3,
+          "loss": 0.02079832957436641,
+          "hard_margin": null
+        },
+        {
+          "epoch": 4,
+          "loss": 0.01376830351849397,
+          "hard_margin": null
+        },
+        {
+          "epoch": 5,
+          "loss": 0.011431661570289483,
+          "hard_margin": null
+        },
+        {
+          "epoch": 6,
+          "loss": 0.00923930595551307,
+          "hard_margin": null
+        },
+        {
+          "epoch": 7,
+          "loss": 0.007443866362640013,
+          "hard_margin": null
+        },
+        {
+          "epoch": 8,
+          "loss": 0.006373403283456962,
+          "hard_margin": null
+        }
+      ],
+      "training_seconds": 1.9800678589999734,
+      "encoding_timing": {
+        "docs": 2048,
+        "batch": 256,
+        "threads": 1,
+        "median_total_us_doc": 70.69694628913936,
+        "median_embedding_and_pack_us_doc": 2.706477051361844
+      }
+    },
+    "dense_hard_17": {
+      "calibration": {
+        "pair_auc": 0.8090509182124477,
+        "positive_mean": 0.7510537505149841,
+        "negative_mean": 0.6132974624633789,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8914255499839783,
+            "recall": 0.04537037037037037,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.024958402662229616
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.1361111111111111,
+              "3": 0.0
+            },
+            "family": {
+              "energy": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "irrigation": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "reservoir": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "subscribers": {
+                "recall": 0.2722222222222222,
+                "hard_fpr": 0.027829313543599257
+              }
+            },
+            "retrieval_recall": 0.04537037037037037,
+            "mean_candidates_positive": 0.04537037037037037,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.004998333888703766,
+            "negative_any_candidate": 0.004998333888703766
+          },
+          "fpr_5pct": {
+            "threshold": 0.8117110133171082,
+            "recall": 0.2523148148148148,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.005555555555555556,
+              "intent": 0.000925925925925926,
+              "number": 0.03425925925925926,
+              "polarity": 0.0,
+              "role_swap": 0.20077648363838047
+            },
+            "recall_by_style": {
+              "1": 0.1388888888888889,
+              "2": 0.5319444444444444,
+              "3": 0.08611111111111111
+            },
+            "family": {
+              "energy": {
+                "recall": 0.22777777777777777,
+                "hard_fpr": 0.06458333333333334
+              },
+              "irrigation": {
+                "recall": 0.5194444444444445,
+                "hard_fpr": 0.10138888888888889
+              },
+              "library": {
+                "recall": 0.04722222222222222,
+                "hard_fpr": 0.013194444444444444
+              },
+              "pump": {
+                "recall": 0.07222222222222222,
+                "hard_fpr": 0.003472222222222222
+              },
+              "reservoir": {
+                "recall": 0.3111111111111111,
+                "hard_fpr": 0.03075030750307503
+              },
+              "subscribers": {
+                "recall": 0.33611111111111114,
+                "hard_fpr": 0.0847247990105133
+              }
+            },
+            "retrieval_recall": 0.2523148148148148,
+            "mean_candidates_positive": 0.25324074074074077,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.05087193157836277,
+            "negative_any_candidate": 0.05042763523270021
+          },
+          "recall_98pct": {
+            "threshold": 0.5723476409912109,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.6446739975563701,
+            "negative_fpr_by_kind": {
+              "entity": 0.5712962962962963,
+              "intent": 0.41805555555555557,
+              "number": 0.7402777777777778,
+              "polarity": 0.4638888888888889,
+              "role_swap": 0.961730449251248
+            },
+            "recall_by_style": {
+              "1": 0.9625,
+              "2": 0.9972222222222222,
+              "3": 0.9805555555555555
+            },
+            "family": {
+              "energy": {
+                "recall": 0.9944444444444445,
+                "hard_fpr": 0.7020833333333333
+              },
+              "irrigation": {
+                "recall": 1.0,
+                "hard_fpr": 0.9138888888888889
+              },
+              "library": {
+                "recall": 0.9138888888888889,
+                "hard_fpr": 0.4395833333333333
+              },
+              "pump": {
+                "recall": 0.975,
+                "hard_fpr": 0.45625
+              },
+              "reservoir": {
+                "recall": 1.0,
+                "hard_fpr": 0.6408364083640836
+              },
+              "subscribers": {
+                "recall": 0.9972222222222222,
+                "hard_fpr": 0.7081014223871367
+              }
+            },
+            "retrieval_recall": 0.9800925925925926,
+            "mean_candidates_positive": 3.6555555555555554,
+            "p95_candidates_positive": 19.0,
+            "mean_candidates_negative": 3.4625124958347215,
+            "negative_any_candidate": 0.7067644118627124
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.999537037037037,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9997685185185186
+        }
+      },
+      "development": {
+        "pair_auc": 0.781977406708052,
+        "positive_mean": 0.7477839589118958,
+        "negative_mean": 0.624116837978363,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8914255499839783,
+            "recall": 0.004166666666666667,
+            "hard_fpr": 0.00011107408641563923,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.0005546311702717693
+            },
+            "recall_by_style": {
+              "1": 0.002777777777777778,
+              "2": 0.004166666666666667,
+              "3": 0.005555555555555556
+            },
+            "family": {
+              "club": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.0006060606060606061
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "printer": {
+                "recall": 0.019444444444444445,
+                "hard_fpr": 0.0
+              },
+              "swimming": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "transcription": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.004166666666666667,
+            "mean_candidates_positive": 0.004166666666666667,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.00011107408641563923,
+            "negative_any_candidate": 0.00011107408641563923
+          },
+          "fpr_5pct": {
+            "threshold": 0.8117110133171082,
+            "recall": 0.3625,
+            "hard_fpr": 0.06309008108408308,
+            "negative_fpr_by_kind": {
+              "entity": 0.001851851851851852,
+              "intent": 0.0,
+              "number": 0.008796296296296297,
+              "polarity": 0.0,
+              "role_swap": 0.30227398779811426
+            },
+            "recall_by_style": {
+              "1": 0.18472222222222223,
+              "2": 0.4736111111111111,
+              "3": 0.42916666666666664
+            },
+            "family": {
+              "club": {
+                "recall": 0.5638888888888889,
+                "hard_fpr": 0.07939393939393939
+              },
+              "farm": {
+                "recall": 0.23333333333333334,
+                "hard_fpr": 0.018832391713747645
+              },
+              "printer": {
+                "recall": 0.8083333333333333,
+                "hard_fpr": 0.17569444444444443
+              },
+              "swimming": {
+                "recall": 0.25833333333333336,
+                "hard_fpr": 0.06527777777777778
+              },
+              "transcription": {
+                "recall": 0.3111111111111111,
+                "hard_fpr": 0.041666666666666664
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.3625,
+            "mean_candidates_positive": 0.36342592592592593,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.06309008108408308,
+            "negative_any_candidate": 0.06309008108408308
+          },
+          "recall_98pct": {
+            "threshold": 0.5723476409912109,
+            "recall": 0.9203703703703704,
+            "hard_fpr": 0.6932133733200044,
+            "negative_fpr_by_kind": {
+              "entity": 0.6800925925925926,
+              "intent": 0.45,
+              "number": 0.7981481481481482,
+              "polarity": 0.6305555555555555,
+              "role_swap": 0.8996117581808097
+            },
+            "recall_by_style": {
+              "1": 0.8666666666666667,
+              "2": 0.9916666666666667,
+              "3": 0.9027777777777778
+            },
+            "family": {
+              "club": {
+                "recall": 1.0,
+                "hard_fpr": 0.8363636363636363
+              },
+              "farm": {
+                "recall": 0.9944444444444445,
+                "hard_fpr": 0.7237915881983679
+              },
+              "printer": {
+                "recall": 1.0,
+                "hard_fpr": 0.8958333333333334
+              },
+              "swimming": {
+                "recall": 0.8861111111111111,
+                "hard_fpr": 0.5645833333333333
+              },
+              "transcription": {
+                "recall": 1.0,
+                "hard_fpr": 0.8166666666666667
+              },
+              "voting": {
+                "recall": 0.6416666666666667,
+                "hard_fpr": 0.29791666666666666
+              }
+            },
+            "retrieval_recall": 0.9203703703703704,
+            "mean_candidates_positive": 3.4703703703703703,
+            "p95_candidates_positive": 14.0,
+            "mean_candidates_negative": 3.3208930356547817,
+            "negative_any_candidate": 0.7531933799844496
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.9879629629629629,
+          "recall_at_10": 0.9981481481481481,
+          "recall_at_50": 0.999537037037037,
+          "mrr": 0.9910848433285836
+        }
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "loss": 1.7545200511813164,
+          "hard_margin": 0.12281053893578549
+        },
+        {
+          "epoch": 2,
+          "loss": 0.7985301688313484,
+          "hard_margin": 0.20892117731273174
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6147620404760042,
+          "hard_margin": 0.22693848299483457
+        },
+        {
+          "epoch": 4,
+          "loss": 0.4984300608436267,
+          "hard_margin": 0.2358316294848919
+        },
+        {
+          "epoch": 5,
+          "loss": 0.43256668746471405,
+          "hard_margin": 0.2439914084970951
+        },
+        {
+          "epoch": 6,
+          "loss": 0.38058405617872876,
+          "hard_margin": 0.25254835064212483
+        },
+        {
+          "epoch": 7,
+          "loss": 0.33737706020474434,
+          "hard_margin": 0.26458380247155827
+        },
+        {
+          "epoch": 8,
+          "loss": 0.2998570315539837,
+          "hard_margin": 0.2752133657534917
+        }
+      ],
+      "training_seconds": 2.3941557990001456,
+      "encoding_timing": {
+        "docs": 2048,
+        "batch": 256,
+        "threads": 1,
+        "median_total_us_doc": 68.46441357422073,
+        "median_embedding_and_pack_us_doc": 2.22688427720108
+      }
+    },
+    "dense_hard_29": {
+      "calibration": {
+        "pair_auc": 0.8231024843570661,
+        "positive_mean": 0.7376376390457153,
+        "negative_mean": 0.595026969909668,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8648919463157654,
+            "recall": 0.049074074074074076,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.000462962962962963,
+              "polarity": 0.0,
+              "role_swap": 0.024403771491957847
+            },
+            "recall_by_style": {
+              "1": 0.0,
+              "2": 0.14722222222222223,
+              "3": 0.0
+            },
+            "family": {
+              "energy": {
+                "recall": 0.013888888888888888,
+                "hard_fpr": 0.006944444444444444
+              },
+              "irrigation": {
+                "recall": 0.008333333333333333,
+                "hard_fpr": 0.0006944444444444445
+              },
+              "library": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "reservoir": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "subscribers": {
+                "recall": 0.2722222222222222,
+                "hard_fpr": 0.021026592455163882
+              }
+            },
+            "retrieval_recall": 0.049074074074074076,
+            "mean_candidates_positive": 0.049074074074074076,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.005109407975119404,
+            "negative_any_candidate": 0.005109407975119404
+          },
+          "fpr_5pct": {
+            "threshold": 0.7949983477592468,
+            "recall": 0.2439814814814815,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.0032407407407407406,
+              "intent": 0.008333333333333333,
+              "number": 0.024537037037037038,
+              "polarity": 0.002777777777777778,
+              "role_swap": 0.20521353300055464
+            },
+            "recall_by_style": {
+              "1": 0.04027777777777778,
+              "2": 0.5402777777777777,
+              "3": 0.15138888888888888
+            },
+            "family": {
+              "energy": {
+                "recall": 0.36666666666666664,
+                "hard_fpr": 0.10902777777777778
+              },
+              "irrigation": {
+                "recall": 0.4583333333333333,
+                "hard_fpr": 0.08125
+              },
+              "library": {
+                "recall": 0.002777777777777778,
+                "hard_fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.05277777777777778,
+                "hard_fpr": 0.001388888888888889
+              },
+              "reservoir": {
+                "recall": 0.18611111111111112,
+                "hard_fpr": 0.02152521525215252
+              },
+              "subscribers": {
+                "recall": 0.3972222222222222,
+                "hard_fpr": 0.08596165739022882
+              }
+            },
+            "retrieval_recall": 0.2439814814814815,
+            "mean_candidates_positive": 0.2439814814814815,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.05020548705986893,
+            "negative_any_candidate": 0.05020548705986893
+          },
+          "recall_98pct": {
+            "threshold": 0.5325767993927002,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.6862157058758191,
+            "negative_fpr_by_kind": {
+              "entity": 0.6800925925925926,
+              "intent": 0.3592592592592593,
+              "number": 0.8490740740740741,
+              "polarity": 0.48194444444444445,
+              "role_swap": 0.9717138103161398
+            },
+            "recall_by_style": {
+              "1": 0.9472222222222222,
+              "2": 0.9930555555555556,
+              "3": 1.0
+            },
+            "family": {
+              "energy": {
+                "recall": 1.0,
+                "hard_fpr": 0.7826388888888889
+              },
+              "irrigation": {
+                "recall": 1.0,
+                "hard_fpr": 0.9333333333333333
+              },
+              "library": {
+                "recall": 0.8805555555555555,
+                "hard_fpr": 0.5
+              },
+              "pump": {
+                "recall": 1.0,
+                "hard_fpr": 0.5451388888888888
+              },
+              "reservoir": {
+                "recall": 1.0,
+                "hard_fpr": 0.6076260762607626
+              },
+              "subscribers": {
+                "recall": 1.0,
+                "hard_fpr": 0.7507730364873222
+              }
+            },
+            "retrieval_recall": 0.9796296296296296,
+            "mean_candidates_positive": 4.446296296296296,
+            "p95_candidates_positive": 23.0,
+            "mean_candidates_negative": 4.17371987115406,
+            "negative_any_candidate": 0.7589692324780629
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.9986111111111111,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9993055555555556
+        }
+      },
+      "development": {
+        "pair_auc": 0.7937591533274916,
+        "positive_mean": 0.7587062120437622,
+        "negative_mean": 0.6308122873306274,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8648919463157654,
+            "recall": 0.0787037037037037,
+            "hard_fpr": 0.007664111962679107,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.03826955074875208
+            },
+            "recall_by_style": {
+              "1": 0.025,
+              "2": 0.13472222222222222,
+              "3": 0.0763888888888889
+            },
+            "family": {
+              "club": {
+                "recall": 0.09166666666666666,
+                "hard_fpr": 0.00909090909090909
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              },
+              "printer": {
+                "recall": 0.18611111111111112,
+                "hard_fpr": 0.017361111111111112
+              },
+              "swimming": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.001388888888888889
+              },
+              "transcription": {
+                "recall": 0.18888888888888888,
+                "hard_fpr": 0.01875
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.0787037037037037,
+            "mean_candidates_positive": 0.0787037037037037,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.007664111962679107,
+            "negative_any_candidate": 0.007664111962679107
+          },
+          "fpr_5pct": {
+            "threshold": 0.7949983477592468,
+            "recall": 0.4777777777777778,
+            "hard_fpr": 0.09496834388537154,
+            "negative_fpr_by_kind": {
+              "entity": 0.004166666666666667,
+              "intent": 0.000462962962962963,
+              "number": 0.025925925925925925,
+              "polarity": 0.0,
+              "role_swap": 0.43760399334442596
+            },
+            "recall_by_style": {
+              "1": 0.2972222222222222,
+              "2": 0.5680555555555555,
+              "3": 0.5680555555555555
+            },
+            "family": {
+              "club": {
+                "recall": 0.6416666666666667,
+                "hard_fpr": 0.08606060606060606
+              },
+              "farm": {
+                "recall": 0.18333333333333332,
+                "hard_fpr": 0.015693659761456372
+              },
+              "printer": {
+                "recall": 0.9472222222222222,
+                "hard_fpr": 0.20347222222222222
+              },
+              "swimming": {
+                "recall": 0.21388888888888888,
+                "hard_fpr": 0.06319444444444444
+              },
+              "transcription": {
+                "recall": 0.8805555555555555,
+                "hard_fpr": 0.21041666666666667
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0006944444444444445
+              }
+            },
+            "retrieval_recall": 0.4777777777777778,
+            "mean_candidates_positive": 0.4791666666666667,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.09685660335443741,
+            "negative_any_candidate": 0.09607908474952793
+          },
+          "recall_98pct": {
+            "threshold": 0.5325767993927002,
+            "recall": 0.9703703703703703,
+            "hard_fpr": 0.7940686437854049,
+            "negative_fpr_by_kind": {
+              "entity": 0.788425925925926,
+              "intent": 0.587037037037037,
+              "number": 0.8819444444444444,
+              "polarity": 0.7416666666666667,
+              "role_swap": 0.9645036051026068
+            },
+            "recall_by_style": {
+              "1": 0.925,
+              "2": 1.0,
+              "3": 0.9861111111111112
+            },
+            "family": {
+              "club": {
+                "recall": 1.0,
+                "hard_fpr": 0.9290909090909091
+              },
+              "farm": {
+                "recall": 0.9972222222222222,
+                "hard_fpr": 0.7137476459510358
+              },
+              "printer": {
+                "recall": 1.0,
+                "hard_fpr": 0.9486111111111111
+              },
+              "swimming": {
+                "recall": 0.9805555555555555,
+                "hard_fpr": 0.6986111111111111
+              },
+              "transcription": {
+                "recall": 1.0,
+                "hard_fpr": 0.9923611111111111
+              },
+              "voting": {
+                "recall": 0.8444444444444444,
+                "hard_fpr": 0.4708333333333333
+              }
+            },
+            "retrieval_recall": 0.9703703703703703,
+            "mean_candidates_positive": 5.788425925925926,
+            "p95_candidates_positive": 21.0,
+            "mean_candidates_negative": 5.673775408197268,
+            "negative_any_candidate": 0.8417194268577141
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.999537037037037,
+          "recall_at_10": 1.0,
+          "recall_at_50": 1.0,
+          "mrr": 0.9997685185185186
+        }
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "loss": 1.8002004772424698,
+          "hard_margin": 0.11939136916771531
+        },
+        {
+          "epoch": 2,
+          "loss": 0.8065543820460638,
+          "hard_margin": 0.20379652455449104
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6349070792396864,
+          "hard_margin": 0.22180821374058723
+        },
+        {
+          "epoch": 4,
+          "loss": 0.5042180294791857,
+          "hard_margin": 0.23252056104441485
+        },
+        {
+          "epoch": 5,
+          "loss": 0.4380766103665034,
+          "hard_margin": 0.24283739365637302
+        },
+        {
+          "epoch": 6,
+          "loss": 0.3873440735042095,
+          "hard_margin": 0.25155065891643363
+        },
+        {
+          "epoch": 7,
+          "loss": 0.32820675025383633,
+          "hard_margin": 0.26615938420097035
+        },
+        {
+          "epoch": 8,
+          "loss": 0.2867833686371644,
+          "hard_margin": 0.2801886474092801
+        }
+      ],
+      "training_seconds": 2.603732936999677,
+      "encoding_timing": {
+        "docs": 2048,
+        "batch": 256,
+        "threads": 1,
+        "median_total_us_doc": 68.17165576178397,
+        "median_embedding_and_pack_us_doc": 1.953261230092096
+      }
+    },
+    "sparse_hard_17": {
+      "calibration": {
+        "pair_auc": 0.788671883034873,
+        "positive_mean": 0.646224856376648,
+        "negative_mean": 0.4747956097126007,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8356502056121826,
+            "recall": 0.02638888888888889,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0023148148148148147,
+              "polarity": 0.0,
+              "role_swap": 0.022185246810870772
+            },
+            "recall_by_style": {
+              "1": 0.022222222222222223,
+              "2": 0.025,
+              "3": 0.03194444444444444
+            },
+            "family": {
+              "energy": {
+                "recall": 0.058333333333333334,
+                "hard_fpr": 0.014583333333333334
+              },
+              "irrigation": {
+                "recall": 0.025,
+                "hard_fpr": 0.004166666666666667
+              },
+              "library": {
+                "recall": 0.011111111111111112,
+                "hard_fpr": 0.0020833333333333333
+              },
+              "pump": {
+                "recall": 0.011111111111111112,
+                "hard_fpr": 0.0020833333333333333
+              },
+              "reservoir": {
+                "recall": 0.030555555555555555,
+                "hard_fpr": 0.003075030750307503
+              },
+              "subscribers": {
+                "recall": 0.022222222222222223,
+                "hard_fpr": 0.004329004329004329
+              }
+            },
+            "retrieval_recall": 0.02638888888888889,
+            "mean_candidates_positive": 0.02638888888888889,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.005664778407197601,
+            "negative_any_candidate": 0.005664778407197601
+          },
+          "fpr_5pct": {
+            "threshold": 0.748518168926239,
+            "recall": 0.1912037037037037,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.001388888888888889,
+              "intent": 0.001388888888888889,
+              "number": 0.05740740740740741,
+              "polarity": 0.0,
+              "role_swap": 0.17748197448696618
+            },
+            "recall_by_style": {
+              "1": 0.17083333333333334,
+              "2": 0.2111111111111111,
+              "3": 0.19166666666666668
+            },
+            "family": {
+              "energy": {
+                "recall": 0.29444444444444445,
+                "hard_fpr": 0.09444444444444444
+              },
+              "irrigation": {
+                "recall": 0.2111111111111111,
+                "hard_fpr": 0.06319444444444444
+              },
+              "library": {
+                "recall": 0.08888888888888889,
+                "hard_fpr": 0.03125
+              },
+              "pump": {
+                "recall": 0.14166666666666666,
+                "hard_fpr": 0.034722222222222224
+              },
+              "reservoir": {
+                "recall": 0.23333333333333334,
+                "hard_fpr": 0.04305043050430504
+              },
+              "subscribers": {
+                "recall": 0.17777777777777778,
+                "hard_fpr": 0.035868893011750155
+              }
+            },
+            "retrieval_recall": 0.1912037037037037,
+            "mean_candidates_positive": 0.20416666666666666,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.06442297012107076,
+            "negative_any_candidate": 0.059646784405198265
+          },
+          "recall_98pct": {
+            "threshold": 0.39225488901138306,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.6706653337776297,
+            "negative_fpr_by_kind": {
+              "entity": 0.5365740740740741,
+              "intent": 0.3902777777777778,
+              "number": 0.9185185185185185,
+              "polarity": 0.40555555555555556,
+              "role_swap": 0.9761508596783139
+            },
+            "recall_by_style": {
+              "1": 0.9652777777777778,
+              "2": 0.9819444444444444,
+              "3": 0.9930555555555556
+            },
+            "family": {
+              "energy": {
+                "recall": 1.0,
+                "hard_fpr": 0.8083333333333333
+              },
+              "irrigation": {
+                "recall": 0.9916666666666667,
+                "hard_fpr": 0.7458333333333333
+              },
+              "library": {
+                "recall": 0.9611111111111111,
+                "hard_fpr": 0.6243055555555556
+              },
+              "pump": {
+                "recall": 0.9722222222222222,
+                "hard_fpr": 0.61875
+              },
+              "reservoir": {
+                "recall": 0.9722222222222222,
+                "hard_fpr": 0.6211562115621156
+              },
+              "subscribers": {
+                "recall": 0.9833333333333333,
+                "hard_fpr": 0.6184291898577613
+              }
+            },
+            "retrieval_recall": 0.9800925925925926,
+            "mean_candidates_positive": 12.710185185185185,
+            "p95_candidates_positive": 35.04999999999973,
+            "mean_candidates_negative": 12.750416527824058,
+            "negative_any_candidate": 0.9702321448406087
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.8708333333333333,
+          "recall_at_10": 0.9930555555555556,
+          "recall_at_50": 1.0,
+          "mrr": 0.9206686223332465
+        }
+      },
+      "development": {
+        "pair_auc": 0.7772723392613984,
+        "positive_mean": 0.6211820244789124,
+        "negative_mean": 0.46038559079170227,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8356502056121826,
+            "recall": 0.0125,
+            "hard_fpr": 0.002554703987559702,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.000462962962962963,
+              "polarity": 0.0,
+              "role_swap": 0.012201885745978924
+            },
+            "recall_by_style": {
+              "1": 0.0125,
+              "2": 0.006944444444444444,
+              "3": 0.018055555555555554
+            },
+            "family": {
+              "club": {
+                "recall": 0.022222222222222223,
+                "hard_fpr": 0.005454545454545455
+              },
+              "farm": {
+                "recall": 0.0,
+                "hard_fpr": 0.0006277463904582549
+              },
+              "printer": {
+                "recall": 0.03611111111111111,
+                "hard_fpr": 0.005555555555555556
+              },
+              "swimming": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.001388888888888889
+              },
+              "transcription": {
+                "recall": 0.011111111111111112,
+                "hard_fpr": 0.0020833333333333333
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.0125,
+            "mean_candidates_positive": 0.012962962962962963,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.0027768521603909807,
+            "negative_any_candidate": 0.0027768521603909807
+          },
+          "fpr_5pct": {
+            "threshold": 0.748518168926239,
+            "recall": 0.15462962962962962,
+            "hard_fpr": 0.03887593024547373,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.000925925925925926,
+              "number": 0.03796296296296296,
+              "polarity": 0.0,
+              "role_swap": 0.14753189129229063
+            },
+            "recall_by_style": {
+              "1": 0.1361111111111111,
+              "2": 0.12916666666666668,
+              "3": 0.1986111111111111
+            },
+            "family": {
+              "club": {
+                "recall": 0.275,
+                "hard_fpr": 0.059393939393939395
+              },
+              "farm": {
+                "recall": 0.09444444444444444,
+                "hard_fpr": 0.022598870056497175
+              },
+              "printer": {
+                "recall": 0.2861111111111111,
+                "hard_fpr": 0.075
+              },
+              "swimming": {
+                "recall": 0.09722222222222222,
+                "hard_fpr": 0.027083333333333334
+              },
+              "transcription": {
+                "recall": 0.1638888888888889,
+                "hard_fpr": 0.044444444444444446
+              },
+              "voting": {
+                "recall": 0.011111111111111112,
+                "hard_fpr": 0.003472222222222222
+              }
+            },
+            "retrieval_recall": 0.15462962962962962,
+            "mean_candidates_positive": 0.16435185185185186,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.046873264467399756,
+            "negative_any_candidate": 0.045207153171165165
+          },
+          "recall_98pct": {
+            "threshold": 0.39225488901138306,
+            "recall": 0.9546296296296296,
+            "hard_fpr": 0.6432300344329668,
+            "negative_fpr_by_kind": {
+              "entity": 0.5166666666666667,
+              "intent": 0.3425925925925926,
+              "number": 0.8856481481481482,
+              "polarity": 0.43333333333333335,
+              "role_swap": 0.9484193011647255
+            },
+            "recall_by_style": {
+              "1": 0.9444444444444444,
+              "2": 0.9555555555555556,
+              "3": 0.9638888888888889
+            },
+            "family": {
+              "club": {
+                "recall": 0.9972222222222222,
+                "hard_fpr": 0.6806060606060607
+              },
+              "farm": {
+                "recall": 0.95,
+                "hard_fpr": 0.6057752667922159
+              },
+              "printer": {
+                "recall": 1.0,
+                "hard_fpr": 0.7243055555555555
+              },
+              "swimming": {
+                "recall": 0.9694444444444444,
+                "hard_fpr": 0.66875
+              },
+              "transcription": {
+                "recall": 0.9944444444444445,
+                "hard_fpr": 0.6756944444444445
+              },
+              "voting": {
+                "recall": 0.8166666666666667,
+                "hard_fpr": 0.5027777777777778
+              }
+            },
+            "retrieval_recall": 0.9546296296296296,
+            "mean_candidates_positive": 12.41388888888889,
+            "p95_candidates_positive": 33.04999999999973,
+            "mean_candidates_negative": 12.48472731311785,
+            "negative_any_candidate": 0.955348217260913
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.850925925925926,
+          "recall_at_10": 0.9875,
+          "recall_at_50": 0.9986111111111111,
+          "mrr": 0.9075676721578877
+        }
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "loss": 3.5826812585194907,
+          "hard_margin": 0.03548193319390217
+        },
+        {
+          "epoch": 2,
+          "loss": 2.3355677078167596,
+          "hard_margin": 0.08514588745310903
+        },
+        {
+          "epoch": 3,
+          "loss": 1.510220875342687,
+          "hard_margin": 0.12915505220492682
+        },
+        {
+          "epoch": 4,
+          "loss": 1.1306632583340008,
+          "hard_margin": 0.15426022994021574
+        },
+        {
+          "epoch": 5,
+          "loss": 0.9770513574282328,
+          "hard_margin": 0.17129688585797945
+        },
+        {
+          "epoch": 6,
+          "loss": 0.8689080973466238,
+          "hard_margin": 0.18481991067528725
+        },
+        {
+          "epoch": 7,
+          "loss": 0.7852285554011663,
+          "hard_margin": 0.19836358415583769
+        },
+        {
+          "epoch": 8,
+          "loss": 0.7000041330854098,
+          "hard_margin": 0.21596554853022099
+        }
+      ],
+      "training_seconds": 2.527216949999911,
+      "encoding_timing": {
+        "docs": 2048,
+        "batch": 256,
+        "threads": 1,
+        "median_total_us_doc": 69.44478173820379,
+        "median_embedding_and_pack_us_doc": 3.903493164036931
+      }
+    },
+    "sparse_hard_29": {
+      "calibration": {
+        "pair_auc": 0.7929926649964415,
+        "positive_mean": 0.6548329591751099,
+        "negative_mean": 0.48656150698661804,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8390407562255859,
+            "recall": 0.02361111111111111,
+            "hard_fpr": 0.004998333888703766,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0023148148148148147,
+              "polarity": 0.0,
+              "role_swap": 0.022185246810870772
+            },
+            "recall_by_style": {
+              "1": 0.013888888888888888,
+              "2": 0.03888888888888889,
+              "3": 0.018055555555555554
+            },
+            "family": {
+              "energy": {
+                "recall": 0.03888888888888889,
+                "hard_fpr": 0.009722222222222222
+              },
+              "irrigation": {
+                "recall": 0.027777777777777776,
+                "hard_fpr": 0.008333333333333333
+              },
+              "library": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.001388888888888889
+              },
+              "pump": {
+                "recall": 0.022222222222222223,
+                "hard_fpr": 0.004861111111111111
+              },
+              "reservoir": {
+                "recall": 0.013888888888888888,
+                "hard_fpr": 0.0018450184501845018
+              },
+              "subscribers": {
+                "recall": 0.03333333333333333,
+                "hard_fpr": 0.004329004329004329
+              }
+            },
+            "retrieval_recall": 0.02361111111111111,
+            "mean_candidates_positive": 0.025,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.005331556147950683,
+            "negative_any_candidate": 0.005220482061535044
+          },
+          "fpr_5pct": {
+            "threshold": 0.7474817633628845,
+            "recall": 0.18935185185185185,
+            "hard_fpr": 0.049983338887037654,
+            "negative_fpr_by_kind": {
+              "entity": 0.000462962962962963,
+              "intent": 0.001388888888888889,
+              "number": 0.062037037037037036,
+              "polarity": 0.0,
+              "role_swap": 0.17304492512479203
+            },
+            "recall_by_style": {
+              "1": 0.12777777777777777,
+              "2": 0.24861111111111112,
+              "3": 0.19166666666666668
+            },
+            "family": {
+              "energy": {
+                "recall": 0.24444444444444444,
+                "hard_fpr": 0.08263888888888889
+              },
+              "irrigation": {
+                "recall": 0.21388888888888888,
+                "hard_fpr": 0.06666666666666667
+              },
+              "library": {
+                "recall": 0.09166666666666666,
+                "hard_fpr": 0.030555555555555555
+              },
+              "pump": {
+                "recall": 0.13055555555555556,
+                "hard_fpr": 0.035416666666666666
+              },
+              "reservoir": {
+                "recall": 0.19444444444444445,
+                "hard_fpr": 0.038130381303813035
+              },
+              "subscribers": {
+                "recall": 0.2611111111111111,
+                "hard_fpr": 0.04823747680890538
+              }
+            },
+            "retrieval_recall": 0.18935185185185185,
+            "mean_candidates_positive": 0.20185185185185187,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.06164611796067977,
+            "negative_any_candidate": 0.058647117627457515
+          },
+          "recall_98pct": {
+            "threshold": 0.4143871068954468,
+            "recall": 0.9800925925925926,
+            "hard_fpr": 0.6631122959013662,
+            "negative_fpr_by_kind": {
+              "entity": 0.5412037037037037,
+              "intent": 0.3486111111111111,
+              "number": 0.9236111111111112,
+              "polarity": 0.4041666666666667,
+              "role_swap": 0.9772601220188575
+            },
+            "recall_by_style": {
+              "1": 0.975,
+              "2": 0.9888888888888889,
+              "3": 0.9763888888888889
+            },
+            "family": {
+              "energy": {
+                "recall": 0.9944444444444445,
+                "hard_fpr": 0.7041666666666667
+              },
+              "irrigation": {
+                "recall": 0.9916666666666667,
+                "hard_fpr": 0.8
+              },
+              "library": {
+                "recall": 0.9638888888888889,
+                "hard_fpr": 0.6284722222222222
+              },
+              "pump": {
+                "recall": 0.9722222222222222,
+                "hard_fpr": 0.5993055555555555
+              },
+              "reservoir": {
+                "recall": 0.9861111111111112,
+                "hard_fpr": 0.5928659286592866
+              },
+              "subscribers": {
+                "recall": 0.9722222222222222,
+                "hard_fpr": 0.6629560915275201
+              }
+            },
+            "retrieval_recall": 0.9800925925925926,
+            "mean_candidates_positive": 12.55462962962963,
+            "p95_candidates_positive": 36.0,
+            "mean_candidates_negative": 12.171720537598578,
+            "negative_any_candidate": 0.9604576252360324
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.8777777777777778,
+          "recall_at_10": 0.9930555555555556,
+          "recall_at_50": 0.9986111111111111,
+          "mrr": 0.9235690193496419
+        }
+      },
+      "development": {
+        "pair_auc": 0.7848600106548846,
+        "positive_mean": 0.6291242837905884,
+        "negative_mean": 0.47218623757362366,
+        "n_positive": 2160,
+        "n_negative": 9003,
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.8390407562255859,
+            "recall": 0.021296296296296296,
+            "hard_fpr": 0.0036654448517160947,
+            "negative_fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0032407407407407406,
+              "polarity": 0.0,
+              "role_swap": 0.014420410427066
+            },
+            "recall_by_style": {
+              "1": 0.004166666666666667,
+              "2": 0.018055555555555554,
+              "3": 0.041666666666666664
+            },
+            "family": {
+              "club": {
+                "recall": 0.008333333333333333,
+                "hard_fpr": 0.0018181818181818182
+              },
+              "farm": {
+                "recall": 0.05277777777777778,
+                "hard_fpr": 0.004394224733207784
+              },
+              "printer": {
+                "recall": 0.030555555555555555,
+                "hard_fpr": 0.005555555555555556
+              },
+              "swimming": {
+                "recall": 0.030555555555555555,
+                "hard_fpr": 0.010416666666666666
+              },
+              "transcription": {
+                "recall": 0.005555555555555556,
+                "hard_fpr": 0.0
+              },
+              "voting": {
+                "recall": 0.0,
+                "hard_fpr": 0.0
+              }
+            },
+            "retrieval_recall": 0.021296296296296296,
+            "mean_candidates_positive": 0.021296296296296296,
+            "p95_candidates_positive": 0.0,
+            "mean_candidates_negative": 0.003998667110963012,
+            "negative_any_candidate": 0.003998667110963012
+          },
+          "fpr_5pct": {
+            "threshold": 0.7474817633628845,
+            "recall": 0.13703703703703704,
+            "hard_fpr": 0.03265578140619793,
+            "negative_fpr_by_kind": {
+              "entity": 0.001851851851851852,
+              "intent": 0.0,
+              "number": 0.04027777777777778,
+              "polarity": 0.0,
+              "role_swap": 0.11259012756516916
+            },
+            "recall_by_style": {
+              "1": 0.06527777777777778,
+              "2": 0.13055555555555556,
+              "3": 0.2152777777777778
+            },
+            "family": {
+              "club": {
+                "recall": 0.15,
+                "hard_fpr": 0.02484848484848485
+              },
+              "farm": {
+                "recall": 0.2361111111111111,
+                "hard_fpr": 0.03954802259887006
+              },
+              "printer": {
+                "recall": 0.18055555555555555,
+                "hard_fpr": 0.052083333333333336
+              },
+              "swimming": {
+                "recall": 0.18055555555555555,
+                "hard_fpr": 0.06041666666666667
+              },
+              "transcription": {
+                "recall": 0.058333333333333334,
+                "hard_fpr": 0.011805555555555555
+              },
+              "voting": {
+                "recall": 0.016666666666666666,
+                "hard_fpr": 0.007638888888888889
+              }
+            },
+            "retrieval_recall": 0.13703703703703704,
+            "mean_candidates_positive": 0.14629629629629629,
+            "p95_candidates_positive": 1.0,
+            "mean_candidates_negative": 0.043096745529268024,
+            "negative_any_candidate": 0.03976452293679884
+          },
+          "recall_98pct": {
+            "threshold": 0.4143871068954468,
+            "recall": 0.9643518518518519,
+            "hard_fpr": 0.6467844051982673,
+            "negative_fpr_by_kind": {
+              "entity": 0.4986111111111111,
+              "intent": 0.3314814814814815,
+              "number": 0.8893518518518518,
+              "polarity": 0.5180555555555556,
+              "role_swap": 0.9628397115917915
+            },
+            "recall_by_style": {
+              "1": 0.9472222222222222,
+              "2": 0.9777777777777777,
+              "3": 0.9680555555555556
+            },
+            "family": {
+              "club": {
+                "recall": 0.975,
+                "hard_fpr": 0.6503030303030303
+              },
+              "farm": {
+                "recall": 0.9888888888888889,
+                "hard_fpr": 0.6917765222849969
+              },
+              "printer": {
+                "recall": 0.9833333333333333,
+                "hard_fpr": 0.6770833333333334
+              },
+              "swimming": {
+                "recall": 0.9694444444444444,
+                "hard_fpr": 0.6916666666666667
+              },
+              "transcription": {
+                "recall": 0.9916666666666667,
+                "hard_fpr": 0.6423611111111112
+              },
+              "voting": {
+                "recall": 0.8777777777777778,
+                "hard_fpr": 0.5222222222222223
+              }
+            },
+            "retrieval_recall": 0.9643518518518519,
+            "mean_candidates_positive": 11.036111111111111,
+            "p95_candidates_positive": 30.0,
+            "mean_candidates_negative": 10.81994890592025,
+            "negative_any_candidate": 0.9543485504831722
+          }
+        },
+        "retrieval": {
+          "indexed_items": 720,
+          "recall_at_1": 0.8449074074074074,
+          "recall_at_10": 0.9893518518518518,
+          "recall_at_50": 0.999537037037037,
+          "mrr": 0.9037001048803471
+        }
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "loss": 3.578628271818161,
+          "hard_margin": 0.037507010623812675
+        },
+        {
+          "epoch": 2,
+          "loss": 2.4154063165187836,
+          "hard_margin": 0.08090270543470979
+        },
+        {
+          "epoch": 3,
+          "loss": 1.5771970202525456,
+          "hard_margin": 0.1177791381875674
+        },
+        {
+          "epoch": 4,
+          "loss": 1.1567270308732986,
+          "hard_margin": 0.14932787356277308
+        },
+        {
+          "epoch": 5,
+          "loss": 0.9938394501805305,
+          "hard_margin": 0.1684069105734428
+        },
+        {
+          "epoch": 6,
+          "loss": 0.8810527275005976,
+          "hard_margin": 0.1816573558996121
+        },
+        {
+          "epoch": 7,
+          "loss": 0.7788872172435125,
+          "hard_margin": 0.19625205484529337
+        },
+        {
+          "epoch": 8,
+          "loss": 0.7026012266675631,
+          "hard_margin": 0.21119333617389202
+        }
+      ],
+      "training_seconds": 2.7033114730002126,
+      "encoding_timing": {
+        "docs": 2048,
+        "batch": 256,
+        "threads": 1,
+        "median_total_us_doc": 69.75676513665263,
+        "median_embedding_and_pack_us_doc": 3.6365297855223133
+      }
+    }
+  }
+}

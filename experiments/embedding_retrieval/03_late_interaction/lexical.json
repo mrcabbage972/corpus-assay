@@ -1,0 +1,611 @@
+{
+  "dataset_sha256": "1af7b93b5f283f533234f190ead06b65ce712b5e456a2ebcccc8683d30e052bd",
+  "results": {
+    "uniform": {
+      "retrieval": {
+        "top1": 0.8828703703703704,
+        "top10": 0.9990740740740741,
+        "mrr": 0.9245225119530674
+      },
+      "calibration": {
+        "auc": 0.624078039776786,
+        "positive_mean": 0.6056247353553772,
+        "negative_mean": 0.5771207809448242,
+        "matched": {
+          "entity": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.051036641001701355
+          },
+          "intent": {
+            "win": 0.18425925925925926,
+            "tie": 0.7578703703703704,
+            "margin": 0.011509483680129051
+          },
+          "number": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.051036641001701355
+          },
+          "polarity": {
+            "win": 0.0,
+            "tie": 1.0,
+            "margin": 0.0
+          },
+          "role_swap": {
+            "win": 0.0,
+            "tie": 1.0,
+            "margin": 0.0
+          }
+        },
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.7222223281860352,
+            "recall": 0.0,
+            "fpr": 0.0,
+            "fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.0
+            },
+            "family": {
+              "battery": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "bus": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "club": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "orchard": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "packing": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "swimming": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "fpr_5pct": {
+            "threshold": 0.6875000596046448,
+            "recall": 0.08194444444444444,
+            "fpr": 0.03369639210347175,
+            "fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.05555555555555555,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.09949409780775717
+            },
+            "family": {
+              "battery": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "bus": {
+                "recall": 0.17222222222222222,
+                "fpr": 0.08611111111111111
+              },
+              "club": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "orchard": {
+                "recall": 0.15833333333333333,
+                "fpr": 0.03958333333333333
+              },
+              "packing": {
+                "recall": 0.16111111111111112,
+                "fpr": 0.08055555555555556
+              },
+              "swimming": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "recall_98pct": {
+            "threshold": 0.4545454680919647,
+            "recall": 1.0,
+            "fpr": 0.9723167687769457,
+            "fpr_by_kind": {
+              "entity": 0.9435185185185185,
+              "intent": 1.0,
+              "number": 0.9435185185185185,
+              "polarity": 1.0,
+              "role_swap": 1.0
+            },
+            "family": {
+              "battery": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "bus": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "club": {
+                "recall": 1.0,
+                "fpr": 0.921875
+              },
+              "orchard": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "packing": {
+                "recall": 1.0,
+                "fpr": 0.9138888888888889
+              },
+              "swimming": {
+                "recall": 1.0,
+                "fpr": 1.0
+              }
+            }
+          }
+        }
+      },
+      "development": {
+        "auc": 0.5793937202624243,
+        "positive_mean": 0.5620591640472412,
+        "negative_mean": 0.5350658893585205,
+        "matched": {
+          "entity": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.047929797321558
+          },
+          "intent": {
+            "win": 0.2912037037037037,
+            "tie": 0.600925925925926,
+            "margin": 0.016231615096330643
+          },
+          "number": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.047929797321558
+          },
+          "polarity": {
+            "win": 0.07156308851224105,
+            "tie": 0.832391713747646,
+            "margin": -0.0011005925480276346
+          },
+          "role_swap": {
+            "win": 0.0,
+            "tie": 1.0,
+            "margin": 0.0
+          }
+        },
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.7222223281860352,
+            "recall": 0.029166666666666667,
+            "fpr": 0.007130730050933786,
+            "fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.0,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.03453947368421053
+            },
+            "family": {
+              "library": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "power": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "tickets": {
+                "recall": 0.175,
+                "fpr": 0.04375
+              },
+              "wallet": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "warehouse": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "fpr_5pct": {
+            "threshold": 0.6875000596046448,
+            "recall": 0.17592592592592593,
+            "fpr": 0.07526881720430108,
+            "fpr_by_kind": {
+              "entity": 0.029166666666666667,
+              "intent": 0.05555555555555555,
+              "number": 0.029166666666666667,
+              "polarity": 0.1657250470809793,
+              "role_swap": 0.18146929824561403
+            },
+            "family": {
+              "library": {
+                "recall": 0.37222222222222223,
+                "fpr": 0.09305555555555556
+              },
+              "power": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "tickets": {
+                "recall": 0.35,
+                "fpr": 0.175
+              },
+              "wallet": {
+                "recall": 0.3333333333333333,
+                "fpr": 0.1791907514450867
+              },
+              "warehouse": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "recall_98pct": {
+            "threshold": 0.4545454680919647,
+            "recall": 0.9125,
+            "fpr": 0.8245614035087719,
+            "fpr_by_kind": {
+              "entity": 0.7287037037037037,
+              "intent": 0.9125,
+              "number": 0.7287037037037037,
+              "polarity": 1.0,
+              "role_swap": 0.8963815789473685
+            },
+            "family": {
+              "library": {
+                "recall": 0.8527777777777777,
+                "fpr": 0.7055555555555556
+              },
+              "power": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "pump": {
+                "recall": 0.6222222222222222,
+                "fpr": 0.55
+              },
+              "tickets": {
+                "recall": 1.0,
+                "fpr": 0.9208333333333333
+              },
+              "wallet": {
+                "recall": 1.0,
+                "fpr": 0.9203596660244059
+              },
+              "warehouse": {
+                "recall": 1.0,
+                "fpr": 0.841897233201581
+              }
+            }
+          }
+        }
+      }
+    },
+    "idf": {
+      "retrieval": {
+        "top1": 0.9800925925925926,
+        "top10": 1.0,
+        "mrr": 0.9878301366843034
+      },
+      "calibration": {
+        "auc": 0.6365855247123684,
+        "positive_mean": 0.5134284496307373,
+        "negative_mean": 0.48890337347984314,
+        "matched": {
+          "entity": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.04211112856864929
+          },
+          "intent": {
+            "win": 0.18425925925925926,
+            "tie": 0.7578703703703704,
+            "margin": 0.011397503316402435
+          },
+          "number": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.046839866787195206
+          },
+          "polarity": {
+            "win": 0.0,
+            "tie": 1.0,
+            "margin": 0.0
+          },
+          "role_swap": {
+            "win": 0.0,
+            "tie": 1.0,
+            "margin": 0.0
+          }
+        },
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.6488553881645203,
+            "recall": 0.010185185185185186,
+            "fpr": 0.004992058089403222,
+            "fpr_by_kind": {
+              "entity": 0.0,
+              "intent": 0.010185185185185186,
+              "number": 0.0,
+              "polarity": 0.0,
+              "role_swap": 0.012366498032602586
+            },
+            "family": {
+              "battery": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "bus": {
+                "recall": 0.06111111111111111,
+                "fpr": 0.030555555555555555
+              },
+              "club": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "orchard": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "packing": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "swimming": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "fpr_5pct": {
+            "threshold": 0.5788038372993469,
+            "recall": 0.08518518518518518,
+            "fpr": 0.049807125028363965,
+            "fpr_by_kind": {
+              "entity": 0.028703703703703703,
+              "intent": 0.060648148148148145,
+              "number": 0.028703703703703703,
+              "polarity": 0.0,
+              "role_swap": 0.10342889263631254
+            },
+            "family": {
+              "battery": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "bus": {
+                "recall": 0.20277777777777778,
+                "fpr": 0.1875
+              },
+              "club": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "orchard": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "packing": {
+                "recall": 0.16111111111111112,
+                "fpr": 0.08055555555555556
+              },
+              "swimming": {
+                "recall": 0.14722222222222223,
+                "fpr": 0.03680555555555556
+              }
+            }
+          },
+          "recall_98pct": {
+            "threshold": 0.37561458349227905,
+            "recall": 0.9800925925925926,
+            "fpr": 0.9678919900158838,
+            "fpr_by_kind": {
+              "entity": 0.9444444444444444,
+              "intent": 1.0,
+              "number": 0.9444444444444444,
+              "polarity": 1.0,
+              "role_swap": 0.9758291174817313
+            },
+            "family": {
+              "battery": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "bus": {
+                "recall": 1.0,
+                "fpr": 0.9194444444444444
+              },
+              "club": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "orchard": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "packing": {
+                "recall": 0.8805555555555555,
+                "fpr": 0.8840277777777777
+              },
+              "swimming": {
+                "recall": 1.0,
+                "fpr": 1.0
+              }
+            }
+          }
+        }
+      },
+      "development": {
+        "auc": 0.5764266962208389,
+        "positive_mean": 0.45372551679611206,
+        "negative_mean": 0.4304817318916321,
+        "matched": {
+          "entity": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.037664905190467834
+          },
+          "intent": {
+            "win": 0.2912037037037037,
+            "tie": 0.600925925925926,
+            "margin": 0.024366188794374466
+          },
+          "number": {
+            "win": 1.0,
+            "tie": 0.0,
+            "margin": 0.04187752678990364
+          },
+          "polarity": {
+            "win": 0.07156308851224105,
+            "tie": 0.832391713747646,
+            "margin": -0.0006414593663066626
+          },
+          "role_swap": {
+            "win": 0.0,
+            "tie": 1.0,
+            "margin": 0.0
+          }
+        },
+        "thresholds": {
+          "fpr_0.5pct": {
+            "threshold": 0.6488553881645203,
+            "recall": 0.0824074074074074,
+            "fpr": 0.08081494057724957,
+            "fpr_by_kind": {
+              "entity": 0.05555555555555555,
+              "intent": 0.1111111111111111,
+              "number": 0.05555555555555555,
+              "polarity": 0.2542372881355932,
+              "role_swap": 0.054276315789473686
+            },
+            "family": {
+              "library": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "power": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "tickets": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "wallet": {
+                "recall": 0.49444444444444446,
+                "fpr": 0.45857418111753373
+              },
+              "warehouse": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "fpr_5pct": {
+            "threshold": 0.5788038372993469,
+            "recall": 0.16435185185185186,
+            "fpr": 0.11612903225806452,
+            "fpr_by_kind": {
+              "entity": 0.0824074074074074,
+              "intent": 0.1111111111111111,
+              "number": 0.0824074074074074,
+              "polarity": 0.2900188323917137,
+              "role_swap": 0.1513157894736842
+            },
+            "family": {
+              "library": {
+                "recall": 0.37222222222222223,
+                "fpr": 0.09305555555555556
+              },
+              "power": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "pump": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "tickets": {
+                "recall": 0.0,
+                "fpr": 0.0
+              },
+              "wallet": {
+                "recall": 0.6138888888888889,
+                "fpr": 0.5728965960179833
+              },
+              "warehouse": {
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          },
+          "recall_98pct": {
+            "threshold": 0.37561458349227905,
+            "recall": 0.7523148148148148,
+            "fpr": 0.6031692133559706,
+            "fpr_by_kind": {
+              "entity": 0.4935185185185185,
+              "intent": 0.6375,
+              "number": 0.4935185185185185,
+              "polarity": 1.0,
+              "role_swap": 0.7066885964912281
+            },
+            "family": {
+              "library": {
+                "recall": 1.0,
+                "fpr": 0.6861111111111111
+              },
+              "power": {
+                "recall": 0.8305555555555556,
+                "fpr": 0.5791666666666667
+              },
+              "pump": {
+                "recall": 0.3333333333333333,
+                "fpr": 0.08333333333333333
+              },
+              "tickets": {
+                "recall": 0.35,
+                "fpr": 0.3458333333333333
+              },
+              "wallet": {
+                "recall": 1.0,
+                "fpr": 1.0
+              },
+              "warehouse": {
+                "recall": 1.0,
+                "fpr": 0.8774703557312253
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

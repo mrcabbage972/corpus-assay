@@ -1,0 +1,14 @@
+test_external_names_preserved (test_reference.Code.test_external_names_preserved) ... ok
+test_nested_scope (test_reference.Code.test_nested_scope) ... ok
+test_reject_dynamic (test_reference.Code.test_reject_dynamic) ... ok
+test_rename (test_reference.Code.test_rename) ... ok
+test_distinct_features (test_reference.Lexical.test_distinct_features) ... ok
+test_local_max_and_repeat (test_reference.Lexical.test_local_max_and_repeat) ... ok
+test_numbers (test_reference.Lexical.test_numbers) ... ok
+test_weighted_subset (test_reference.Lexical.test_weighted_subset) ... ok
+test_zero_features (test_reference.Lexical.test_zero_features) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

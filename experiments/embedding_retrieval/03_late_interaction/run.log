@@ -1,0 +1,114 @@
+dataset 1af7b93b5f283f533234f190ead06b65ce712b5e456a2ebcccc8683d30e052bd {'train': {'items': 4500, 'positive': 4500, 'negative': 18358}, 'calibration': {'items': 720, 'positive': 2160, 'negative': 8814}, 'development': {'items': 720, 'positive': 2160, 'negative': 8835}}
+word_pool 17 {'epoch': 1, 'loss': 1.538822266790602, 'hard_margin': 0.07683156177194582, 'elapsed_s': 0.1772550319997208}
+word_pool 17 {'epoch': 2, 'loss': 1.095992825097508, 'hard_margin': 0.17194453047381508, 'elapsed_s': 0.37051760499980446}
+word_pool 17 {'epoch': 3, 'loss': 0.9963901738325754, 'hard_margin': 0.1964686732325289, 'elapsed_s': 0.5439572739996947}
+word_pool 17 {'epoch': 4, 'loss': 0.9393949442439609, 'hard_margin': 0.20295613383253416, 'elapsed_s': 0.7132978139998158}
+word_pool 17 {'epoch': 5, 'loss': 0.9150493327114317, 'hard_margin': 0.2014622605509228, 'elapsed_s': 0.9042867250000199}
+word_pool 17 {'epoch': 6, 'loss': 0.8999928169780307, 'hard_margin': 0.20052557355827755, 'elapsed_s': 1.099947357000019}
+word_pool 17 {'epoch': 7, 'loss': 0.8760013480981191, 'hard_margin': 0.19790238762895265, 'elapsed_s': 1.3111974909998025}
+word_pool 17 {'epoch': 8, 'loss': 0.849328425195482, 'hard_margin': 0.20020072617464596, 'elapsed_s': 1.4913996179998321}
+METRICS word_pool 17 native auc 0.6337320002515248 thresholds [('fpr_0.5pct', 0.0, 0.0), ('fpr_5pct', 0.008333333333333333, 0.004301075268817204), ('recall_98pct', 0.9041666666666667, 0.7898132427843803)] matched [(np.str_('entity'), 0.9847222222222223, 0.0), (np.str_('intent'), 0.5671296296296297, 0.0), (np.str_('number'), 0.9430555555555555, 0.0), (np.str_('polarity'), 0.9717514124293786, 0.0), (np.str_('role_swap'), 0.0, 1.0)]
+saved word_pool 17 {'encode_us_per_doc': 1.721667968856977, 'score_us_per_pair': 0.3237783203768885, 'batch': 128, 'threads': 1}
+retrieval word_pool 17 {'top1': 0.6444444444444445, 'top10': 0.8648148148148148, 'mrr': 0.721418057952171, 'seconds': 0.00766773999976067, 'nitems': 720, 'queries': 2160}
+word_pool 29 {'epoch': 1, 'loss': 1.4776791466606989, 'hard_margin': 0.09113599013330208, 'elapsed_s': 0.20244797800023662}
+word_pool 29 {'epoch': 2, 'loss': 1.0629979570706685, 'hard_margin': 0.18118374877505833, 'elapsed_s': 0.4040944880002826}
+word_pool 29 {'epoch': 3, 'loss': 0.9819808900356293, 'hard_margin': 0.2008069973025057, 'elapsed_s': 0.5834157389999746}
+word_pool 29 {'epoch': 4, 'loss': 0.9471911374065611, 'hard_margin': 0.20144869345757696, 'elapsed_s': 0.7743281699999898}
+word_pool 29 {'epoch': 5, 'loss': 0.908547129895952, 'hard_margin': 0.20423657074570656, 'elapsed_s': 1.0566659780001828}
+word_pool 29 {'epoch': 6, 'loss': 0.8975763635502921, 'hard_margin': 0.2001183041267925, 'elapsed_s': 1.2218102020001425}
+word_pool 29 {'epoch': 7, 'loss': 0.8528569059239494, 'hard_margin': 0.20013746991753578, 'elapsed_s': 1.420432116000029}
+word_pool 29 {'epoch': 8, 'loss': 0.8446220689349704, 'hard_margin': 0.19788907054397795, 'elapsed_s': 1.6207978600000388}
+METRICS word_pool 29 native auc 0.6465486595820494 thresholds [('fpr_0.5pct', 0.0023148148148148147, 0.001697792869269949), ('fpr_5pct', 0.058333333333333334, 0.023089983022071308), ('recall_98pct', 0.9814814814814815, 0.9203169213355971)] matched [(np.str_('entity'), 0.9782407407407407, 0.0), (np.str_('intent'), 0.5782407407407407, 0.0), (np.str_('number'), 0.9527777777777777, 0.0), (np.str_('polarity'), 0.992467043314501, 0.0), (np.str_('role_swap'), 0.0, 1.0)]
+saved word_pool 29 {'encode_us_per_doc': 1.908731933619734, 'score_us_per_pair': 0.27751757825100754, 'batch': 128, 'threads': 1}
+retrieval word_pool 29 {'top1': 0.6314814814814815, 'top10': 0.9055555555555556, 'mrr': 0.7261276818744655, 'seconds': 0.0051496399996722175, 'nitems': 720, 'queries': 2160}
+word_maxsim 17 {'epoch': 1, 'loss': 2.345121920108795, 'hard_margin': 0.018984319668056235, 'elapsed_s': 0.40412481400016986}
+word_maxsim 17 {'epoch': 2, 'loss': 1.9641126890977223, 'hard_margin': 0.022661818760550685, 'elapsed_s': 0.7869890040001337}
+word_maxsim 17 {'epoch': 3, 'loss': 1.7909130917655096, 'hard_margin': 0.02716166241508391, 'elapsed_s': 1.1433710420001262}
+word_maxsim 17 {'epoch': 4, 'loss': 1.7043571670850117, 'hard_margin': 0.03046968336113625, 'elapsed_s': 1.6888641430000462}
+word_maxsim 17 {'epoch': 5, 'loss': 1.6479640404383342, 'hard_margin': 0.033810068749719195, 'elapsed_s': 2.171309695000218}
+word_maxsim 17 {'epoch': 6, 'loss': 1.6250108910931482, 'hard_margin': 0.03608230015056001, 'elapsed_s': 2.5724615740000445}
+word_maxsim 17 {'epoch': 7, 'loss': 1.5994911226961348, 'hard_margin': 0.037417355821364455, 'elapsed_s': 2.8811400149998008}
+word_maxsim 17 {'epoch': 8, 'loss': 1.5870344208346472, 'hard_margin': 0.03864533733576536, 'elapsed_s': 3.229989320000186}
+METRICS word_maxsim 17 native auc 0.6060782556750299 thresholds [('fpr_0.5pct', 0.037037037037037035, 0.01346915676287493), ('fpr_5pct', 0.09675925925925925, 0.029202037351443125), ('recall_98pct', 1.0, 0.9526881720430107)] matched [(np.str_('entity'), 1.0, 0.0), (np.str_('intent'), 0.40694444444444444, 0.24212962962962964), (np.str_('number'), 1.0, 0.0), (np.str_('polarity'), 0.7080979284369114, 0.04896421845574388), (np.str_('role_swap'), 0.0, 1.0)]
+saved word_maxsim 17 {'encode_us_per_doc': 2.190083984388025, 'score_us_per_pair': 5.652713378712093, 'batch': 128, 'threads': 1}
+retrieval word_maxsim 17 {'top1': 0.9851851851851852, 'top10': 1.0, 'mrr': 0.9923611111111111, 'seconds': 2.8282744420002928, 'nitems': 720, 'queries': 2160}
+word_maxsim 29 {'epoch': 1, 'loss': 2.3431938091913858, 'hard_margin': 0.020476384243617456, 'elapsed_s': 0.335845000000063}
+word_maxsim 29 {'epoch': 2, 'loss': 1.94310129682223, 'hard_margin': 0.027355417143553495, 'elapsed_s': 0.7294659429999228}
+word_maxsim 29 {'epoch': 3, 'loss': 1.7568131287892659, 'hard_margin': 0.03394101130672627, 'elapsed_s': 1.0733842079998794}
+word_maxsim 29 {'epoch': 4, 'loss': 1.670122014151679, 'hard_margin': 0.039338449844055705, 'elapsed_s': 1.481702124000094}
+word_maxsim 29 {'epoch': 5, 'loss': 1.6177906228436365, 'hard_margin': 0.04291926903857125, 'elapsed_s': 1.7971112770001128}
+word_maxsim 29 {'epoch': 6, 'loss': 1.5922796030839284, 'hard_margin': 0.044671343018611274, 'elapsed_s': 2.109396259999812}
+word_maxsim 29 {'epoch': 7, 'loss': 1.5738888283570607, 'hard_margin': 0.04511135599265496, 'elapsed_s': 2.4261262609998084}
+word_maxsim 29 {'epoch': 8, 'loss': 1.5589872764216528, 'hard_margin': 0.04611006575740046, 'elapsed_s': 2.7807781120000072}
+METRICS word_maxsim 29 native auc 0.5837011360539941 thresholds [('fpr_0.5pct', 0.07407407407407407, 0.02252405206564799), ('fpr_5pct', 0.23287037037037037, 0.12246745897000566), ('recall_98pct', 0.9185185185185185, 0.8270514997170345)] matched [(np.str_('entity'), 1.0, 0.0), (np.str_('intent'), 0.48194444444444445, 0.1597222222222222), (np.str_('number'), 1.0, 0.0), (np.str_('polarity'), 0.4858757062146893, 0.3352165725047081), (np.str_('role_swap'), 0.0, 1.0)]
+saved word_maxsim 29 {'encode_us_per_doc': 2.3311601562436834, 'score_us_per_pair': 5.787725097627927, 'batch': 128, 'threads': 1}
+retrieval word_maxsim 29 {'top1': 0.9328703703703703, 'top10': 0.9949074074074075, 'mrr': 0.9561772418001993, 'seconds': 3.1811135580001064, 'nitems': 720, 'queries': 2160}
+conv_pool 17 {'epoch': 1, 'loss': 1.6926251583629184, 'hard_margin': 0.07290938248236974, 'elapsed_s': 0.9067434859998684}
+conv_pool 17 {'epoch': 2, 'loss': 1.2405295471350353, 'hard_margin': 0.16699355178409153, 'elapsed_s': 1.6276708899999903}
+conv_pool 17 {'epoch': 3, 'loss': 1.089654975467258, 'hard_margin': 0.1984331603679392, 'elapsed_s': 2.3305023939997227}
+conv_pool 17 {'epoch': 4, 'loss': 1.0000294082694583, 'hard_margin': 0.21965844970610407, 'elapsed_s': 3.0681475159999536}
+conv_pool 17 {'epoch': 5, 'loss': 0.9487431446711222, 'hard_margin': 0.22383365573154557, 'elapsed_s': 3.7746137269996325}
+conv_pool 17 {'epoch': 6, 'loss': 0.8969832824336158, 'hard_margin': 0.22957585669226116, 'elapsed_s': 4.478560307999942}
+conv_pool 17 {'epoch': 7, 'loss': 0.8275273243586222, 'hard_margin': 0.23853056960635716, 'elapsed_s': 5.153060530999937}
+conv_pool 17 {'epoch': 8, 'loss': 0.7524904310703278, 'hard_margin': 0.25218042731285095, 'elapsed_s': 5.776910852999663}
+METRICS conv_pool 17 native auc 0.5955291454442558 thresholds [('fpr_0.5pct', 0.0, 0.00022637238256932655), ('fpr_5pct', 0.008796296296296297, 0.00622524052065648), ('recall_98pct', 0.9162037037037037, 0.835653650254669)] matched [(np.str_('entity'), 0.8708333333333333, 0.0), (np.str_('intent'), 0.5634259259259259, 0.0), (np.str_('number'), 0.812037037037037, 0.0), (np.str_('polarity'), 0.9623352165725048, 0.0), (np.str_('role_swap'), 0.6951754385964912, 0.0)]
+saved conv_pool 17 {'encode_us_per_doc': 17.47254589856695, 'score_us_per_pair': 0.45653125013700446, 'batch': 128, 'threads': 1}
+retrieval conv_pool 17 {'top1': 0.17314814814814813, 'top10': 0.4675925925925926, 'mrr': 0.26764053780298214, 'seconds': 0.002120088000083342, 'nitems': 720, 'queries': 2160}
+conv_pool 29 {'epoch': 1, 'loss': 1.6513693398899503, 'hard_margin': 0.08668802756195267, 'elapsed_s': 0.7291827670001112}
+conv_pool 29 {'epoch': 2, 'loss': 1.214039832353592, 'hard_margin': 0.17169544969995817, 'elapsed_s': 1.4787482429996999}
+conv_pool 29 {'epoch': 3, 'loss': 1.0750425921546087, 'hard_margin': 0.2024089197317759, 'elapsed_s': 2.2646088749997944}
+conv_pool 29 {'epoch': 4, 'loss': 1.008803077869945, 'hard_margin': 0.21393249597814348, 'elapsed_s': 2.95766783199997}
+conv_pool 29 {'epoch': 5, 'loss': 0.9417522152264913, 'hard_margin': 0.224816451056136, 'elapsed_s': 3.7050877460001175}
+conv_pool 29 {'epoch': 6, 'loss': 0.8763126598464118, 'hard_margin': 0.23159763465325037, 'elapsed_s': 4.361436500999844}
+conv_pool 29 {'epoch': 7, 'loss': 0.7772253751754761, 'hard_margin': 0.24551116219825214, 'elapsed_s': 5.015088896999714}
+conv_pool 29 {'epoch': 8, 'loss': 0.7090798086590238, 'hard_margin': 0.25683818840318257, 'elapsed_s': 5.615456294000069}
+METRICS conv_pool 29 native auc 0.6019634398121947 thresholds [('fpr_0.5pct', 0.01712962962962963, 0.010299943406904358), ('fpr_5pct', 0.13796296296296295, 0.07255234861346915), ('recall_98pct', 0.9365740740740741, 0.875947934352009)] matched [(np.str_('entity'), 0.8912037037037037, 0.0), (np.str_('intent'), 0.48842592592592593, 0.0), (np.str_('number'), 0.8527777777777777, 0.0), (np.str_('polarity'), 0.975517890772128, 0.0), (np.str_('role_swap'), 0.7439692982456141, 0.0)]
+saved conv_pool 29 {'encode_us_per_doc': 18.454041503801477, 'score_us_per_pair': 0.4511274414031874, 'batch': 128, 'threads': 1}
+retrieval conv_pool 29 {'top1': 0.21481481481481482, 'top10': 0.513425925925926, 'mrr': 0.3127104205708565, 'seconds': 0.0018280189997312846, 'nitems': 720, 'queries': 2160}
+conv_maxsim 17 {'epoch': 1, 'loss': 2.017844080924988, 'hard_margin': 0.02490086224861443, 'elapsed_s': 0.8453898739999204}
+conv_maxsim 17 {'epoch': 2, 'loss': 1.578060679965549, 'hard_margin': 0.06467721062815851, 'elapsed_s': 1.559835880999799}
+conv_maxsim 17 {'epoch': 3, 'loss': 1.3910621934466891, 'hard_margin': 0.0988948338975509, 'elapsed_s': 2.3550927609999235}
+conv_maxsim 17 {'epoch': 4, 'loss': 1.2820580899715424, 'hard_margin': 0.12290816050436762, 'elapsed_s': 3.5198927120000008}
+conv_maxsim 17 {'epoch': 5, 'loss': 1.2171638641092513, 'hard_margin': 0.13769683407412636, 'elapsed_s': 4.360407969999869}
+conv_maxsim 17 {'epoch': 6, 'loss': 1.176001442803277, 'hard_margin': 0.14776386858688462, 'elapsed_s': 5.261793502999808}
+conv_maxsim 17 {'epoch': 7, 'loss': 1.1385535067982144, 'hard_margin': 0.1542363344795174, 'elapsed_s': 5.976429726999868}
+conv_maxsim 17 {'epoch': 8, 'loss': 1.0997462073961894, 'hard_margin': 0.16287492257025507, 'elapsed_s': 6.811075895999693}
+METRICS conv_maxsim 17 native auc 0.6889429667358361 thresholds [('fpr_0.5pct', 0.0, 0.0), ('fpr_5pct', 0.016666666666666666, 0.0050933786078098476), ('recall_98pct', 0.9125, 0.7309564233163554)] matched [(np.str_('entity'), 0.9745370370370371, 0.0), (np.str_('intent'), 0.46064814814814814, 0.0), (np.str_('number'), 0.9597222222222223, 0.0), (np.str_('polarity'), 0.9077212806026366, 0.0), (np.str_('role_swap'), 0.8442982456140351, 0.0)]
+METRICS conv_maxsim 17 symmetric auc 0.693799414156658 thresholds [('fpr_0.5pct', 0.0, 0.0), ('fpr_5pct', 0.003703703703703704, 0.001697792869269949), ('recall_98pct', 0.899074074074074, 0.7185059422750425)] matched [(np.str_('entity'), 0.9685185185185186, 0.0), (np.str_('intent'), 0.46111111111111114, 0.0), (np.str_('number'), 0.9569444444444445, 0.0), (np.str_('polarity'), 0.9077212806026366, 0.0), (np.str_('role_swap'), 0.8596491228070176, 0.0)]
+METRICS conv_maxsim 17 assignment auc 0.6980123247186065 thresholds [('fpr_0.5pct', 0.0, 0.00022637238256932655), ('fpr_5pct', 0.018055555555555554, 0.00588568194680249), ('recall_98pct', 0.9027777777777778, 0.6704018109790606)] matched [(np.str_('entity'), 0.9708333333333333, 0.0), (np.str_('intent'), 0.4217592592592593, 0.0), (np.str_('number'), 0.9680555555555556, 0.0), (np.str_('polarity'), 0.911487758945386, 0.0), (np.str_('role_swap'), 0.8558114035087719, 0.0)]
+saved conv_maxsim 17 {'encode_us_per_doc': 19.716459960905652, 'score_us_per_pair': 6.403572265778479, 'batch': 128, 'threads': 1}
+retrieval conv_maxsim 17 {'top1': 0.8074074074074075, 'top10': 0.9296296296296296, 'mrr': 0.8542015642005568, 'seconds': 2.8159735929998533, 'nitems': 720, 'queries': 2160}
+conv_maxsim 29 {'epoch': 1, 'loss': 2.0106767184204526, 'hard_margin': 0.02729764728186031, 'elapsed_s': 0.7885466319999068}
+conv_maxsim 29 {'epoch': 2, 'loss': 1.5743626323011186, 'hard_margin': 0.06444510796831714, 'elapsed_s': 1.5593985149998844}
+conv_maxsim 29 {'epoch': 3, 'loss': 1.3853428496254816, 'hard_margin': 0.0998403529326121, 'elapsed_s': 2.3213509180000074}
+conv_maxsim 29 {'epoch': 4, 'loss': 1.2875541150569916, 'hard_margin': 0.12288124590284294, 'elapsed_s': 3.148634705999939}
+conv_maxsim 29 {'epoch': 5, 'loss': 1.210926115512848, 'hard_margin': 0.14120012894272804, 'elapsed_s': 4.02226175099986}
+conv_maxsim 29 {'epoch': 6, 'loss': 1.1710100107722812, 'hard_margin': 0.15154015231463644, 'elapsed_s': 4.761855266000111}
+conv_maxsim 29 {'epoch': 7, 'loss': 1.136631617943446, 'hard_margin': 0.1581546457277404, 'elapsed_s': 5.476208834999852}
+conv_maxsim 29 {'epoch': 8, 'loss': 1.0964096188545227, 'hard_margin': 0.16667815753155285, 'elapsed_s': 6.240269525000258}
+METRICS conv_maxsim 29 native auc 0.6822437590391751 thresholds [('fpr_0.5pct', 0.000462962962962963, 0.00011318619128466328), ('fpr_5pct', 0.03425925925925926, 0.008375778155065083), ('recall_98pct', 0.9236111111111112, 0.8165251839275608)] matched [(np.str_('entity'), 0.9592592592592593, 0.0), (np.str_('intent'), 0.6055555555555555, 0.0), (np.str_('number'), 0.961574074074074, 0.000462962962962963), (np.str_('polarity'), 0.9868173258003766, 0.0), (np.str_('role_swap'), 0.8788377192982456, 0.0)]
+METRICS conv_maxsim 29 symmetric auc 0.6848167012513363 thresholds [('fpr_0.5pct', 0.0, 0.0), ('fpr_5pct', 0.01712962962962963, 0.0009054895302773062), ('recall_98pct', 0.9481481481481482, 0.8582908885116016)] matched [(np.str_('entity'), 0.961574074074074, 0.0), (np.str_('intent'), 0.6513888888888889, 0.0), (np.str_('number'), 0.9671296296296297, 0.0), (np.str_('polarity'), 0.9849340866290018, 0.0), (np.str_('role_swap'), 0.8843201754385965, 0.0)]
+METRICS conv_maxsim 29 assignment auc 0.6746079618101407 thresholds [('fpr_0.5pct', 0.0, 0.0), ('fpr_5pct', 0.06851851851851852, 0.014940577249575551), ('recall_98pct', 0.9712962962962963, 0.9245048104131296)] matched [(np.str_('entity'), 0.9578703703703704, 0.0), (np.str_('intent'), 0.5842592592592593, 0.0), (np.str_('number'), 0.9606481481481481, 0.0), (np.str_('polarity'), 0.9868173258003766, 0.0), (np.str_('role_swap'), 0.8810307017543859, 0.0)]
+saved conv_maxsim 29 {'encode_us_per_doc': 18.301972168011105, 'score_us_per_pair': 5.7055786131243735, 'batch': 128, 'threads': 1}
+retrieval conv_maxsim 29 {'top1': 0.7791666666666667, 'top10': 0.912962962962963, 'mrr': 0.8272852684108902, 'seconds': 2.6879967049999323, 'nitems': 720, 'queries': 2160}
+cross 17 {'epoch': 1, 'loss': 1.0023601974050205, 'hard_margin': 0.5114780839034615, 'elapsed_s': 1.5736225109999395}
+cross 17 {'epoch': 2, 'loss': 0.06823652965896246, 'hard_margin': 1.988881786664327, 'elapsed_s': 3.5496831999998903}
+cross 17 {'epoch': 3, 'loss': 0.003346534871121144, 'hard_margin': 3.2462575104501514, 'elapsed_s': 5.404492235999896}
+cross 17 {'epoch': 4, 'loss': 0.0007415374954386303, 'hard_margin': 3.7700910568237305, 'elapsed_s': 6.932445562999874}
+cross 17 {'epoch': 5, 'loss': 0.0011971100152044932, 'hard_margin': 3.9603696862856546, 'elapsed_s': 8.570651973999702}
+cross 17 {'epoch': 6, 'loss': 0.00016730439640216192, 'hard_margin': 4.08258996407191, 'elapsed_s': 10.209182490999865}
+cross 17 {'epoch': 7, 'loss': 0.0003764649720020922, 'hard_margin': 4.202143311500549, 'elapsed_s': 11.926357753000048}
+cross 17 {'epoch': 8, 'loss': 6.243572064098164e-05, 'hard_margin': 4.466686619652642, 'elapsed_s': 13.865993493999667}
+METRICS cross 17 native auc 0.798952503720472 thresholds [('fpr_0.5pct', 0.000925925925925926, 0.00033955857385398983), ('fpr_5pct', 0.30092592592592593, 0.09100169779286928), ('recall_98pct', 1.0, 0.8293152235427278)] matched [(np.str_('entity'), 0.999537037037037, 0.0), (np.str_('intent'), 0.5791666666666667, 0.0), (np.str_('number'), 0.999537037037037, 0.0), (np.str_('polarity'), 0.8493408662900188, 0.0), (np.str_('role_swap'), 0.8125, 0.0)]
+saved cross 17 {'encode_us_per_doc': 18.39866845698701, 'score_us_per_pair': 45.86233447256838, 'batch': 128, 'threads': 1}
+cross 29 {'epoch': 1, 'loss': 1.220204145544105, 'hard_margin': 0.2388358235229033, 'elapsed_s': 1.6942578469997898}
+cross 29 {'epoch': 2, 'loss': 0.07139055262733665, 'hard_margin': 2.2398174471325345, 'elapsed_s': 3.287477075999959}
+cross 29 {'epoch': 3, 'loss': 0.008500036825555272, 'hard_margin': 3.1679447094599404, 'elapsed_s': 4.883735060000163}
+cross 29 {'epoch': 4, 'loss': 0.002067753028717966, 'hard_margin': 3.9228644967079163, 'elapsed_s': 6.607532225999876}
+cross 29 {'epoch': 5, 'loss': 0.00041237217030559096, 'hard_margin': 4.236916144688924, 'elapsed_s': 8.449288605999755}
+cross 29 {'epoch': 6, 'loss': 0.00021606010406887636, 'hard_margin': 4.457834919293721, 'elapsed_s': 10.49011807099987}
+cross 29 {'epoch': 7, 'loss': 4.299951084855517e-05, 'hard_margin': 4.60665410094791, 'elapsed_s': 12.115568466999775}
+cross 29 {'epoch': 8, 'loss': 6.71722132463199e-05, 'hard_margin': 4.667395896381802, 'elapsed_s': 13.70018059899985}
+METRICS cross 29 native auc 0.7769990987025508 thresholds [('fpr_0.5pct', 0.0, 0.0), ('fpr_5pct', 0.03935185185185185, 0.011658177702320317), ('recall_98pct', 0.8634259259259259, 0.3898132427843803)] matched [(np.str_('entity'), 0.9986111111111111, 0.0), (np.str_('intent'), 0.5671296296296297, 0.0), (np.str_('number'), 0.9986111111111111, 0.0), (np.str_('polarity'), 0.96045197740113, 0.0), (np.str_('role_swap'), 0.674890350877193, 0.0)]
+saved cross 29 {'encode_us_per_doc': 18.395386230496413, 'score_us_per_pair': 46.088877441397, 'batch': 128, 'threads': 1}
+done

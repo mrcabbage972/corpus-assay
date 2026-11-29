@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "digit_to_words": {
+      "n": 300,
+      "raw_whole_origin": 0,
+      "numeric_whole_origin": 300,
+      "raw_whole_any": 0,
+      "numeric_whole_any": 300,
+      "raw_13_origin": 0,
+      "numeric_13_origin": 300
+    },
+    "changed_number": {
+      "n": 300,
+      "raw_whole_origin": 0,
+      "numeric_whole_origin": 0,
+      "raw_whole_any": 0,
+      "numeric_whole_any": 0,
+      "raw_13_origin": 0,
+      "numeric_13_origin": 300
+    }
+  },
+  "note": "Toy digit-to-word rewriting only. Whole-item equality is a candidate evidence signal, not provenance. 13-gram control uses prototype tokenization, not corpus-assay normalization."
+}

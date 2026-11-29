@@ -1,0 +1,41 @@
+normalized_tfidf {'short': {'recall': 0.9772, 'recall_cap16': 0.9772, 'top1': 0.9067, 'mean_positive': 23.2889, 'mean_hard_negative': 25.0173, 'background_any': 0.575, 'background_mean': 9.2745}, 'wrapped': {'recall': 0.7822, 'recall_cap16': 0.7817, 'top1': 0.6606, 'mean_positive': 22.2022, 'mean_hard_negative': 23.7272, 'background_any': 0.575, 'background_mean': 9.2745}}
+Traceback (most recent call last):
+  File "/mnt/data/corpus-assay-lexical-dev/lexical.py", line 124, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/corpus-assay-lexical-dev/lexical.py", line 117, in main
+    d=ds[k];idx=Index(d['anchors'],kind);m[k]={};print('INDEX',kind,local,k,len(idx.vocab),idx.mat.nnz,flush=True)
+                ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/corpus-assay-lexical-dev/lexical.py", line 43, in __init__
+    self.weights[i]=factor*(1+math.log((self.n+1)/(df[f]+1)))
+    ~~~~~~~~~~~~^^^
+IndexError: index 171 is out of bounds for axis 0 with size 171
+INDEX unigram True calibration 171 3309
+SCORE unigram True calibration short 0.69
+SCORE unigram True calibration wrapped 3.01
+INDEX unigram True development 183 6789
+SCORE unigram True development short 1.08
+SCORE unigram True development wrapped 5.45
+unigram_local {'short': {'recall': 0.9722, 'recall_cap16': 0.9722, 'top1': 0.98, 'mean_positive': 1.6767, 'mean_hard_negative': 1.4981, 'background_any': 0.0, 'background_mean': 0.0}, 'wrapped': {'recall': 0.9722, 'recall_cap16': 0.9722, 'top1': 0.9372, 'mean_positive': 2.4756, 'mean_hard_negative': 2.2549, 'background_any': 0.0, 'background_mean': 0.0}}
+INDEX skip True calibration 4973 19152
+SCORE skip True calibration short 0.79
+SCORE skip True calibration wrapped 5.75
+INDEX skip True development 7471 39652
+SCORE skip True development short 1.43
+SCORE skip True development wrapped 11.85
+skip_local {'short': {'recall': 0.9733, 'recall_cap16': 0.9733, 'top1': 0.975, 'mean_positive': 1.7072, 'mean_hard_negative': 1.5708, 'background_any': 0.0, 'background_mean': 0.0}, 'wrapped': {'recall': 0.9733, 'recall_cap16': 0.9733, 'top1': 0.965, 'mean_positive': 2.0817, 'mean_hard_negative': 1.9378, 'background_any': 0.0, 'background_mean': 0.0}}
+INDEX hybrid True calibration 5617 19890
+SCORE hybrid True calibration short 0.85
+SCORE hybrid True calibration wrapped 6.28
+INDEX hybrid True development 8610 41134
+SCORE hybrid True development short 1.65
+SCORE hybrid True development wrapped 14.0
+hybrid_local {'short': {'recall': 0.975, 'recall_cap16': 0.975, 'top1': 0.9994, 'mean_positive': 1.0078, 'mean_hard_negative': 0.8101, 'background_any': 0.0, 'background_mean': 0.0}, 'wrapped': {'recall': 0.975, 'recall_cap16': 0.975, 'top1': 0.9856, 'mean_positive': 1.0878, 'mean_hard_negative': 0.894, 'background_any': 0.0, 'background_mean': 0.0}}
+INDEX hybrid False calibration 5617 19890
+SCORE hybrid False calibration short 0.93
+SCORE hybrid False calibration wrapped 4.26
+INDEX hybrid False development 8610 41134
+SCORE hybrid False development short 1.65
+SCORE hybrid False development wrapped 8.8
+hybrid_global {'short': {'recall': 0.975, 'recall_cap16': 0.975, 'top1': 0.9994, 'mean_positive': 1.0078, 'mean_hard_negative': 0.8101, 'background_any': 0.0, 'background_mean': 0.0}, 'wrapped': {'recall': 0.975, 'recall_cap16': 0.975, 'top1': 0.9683, 'mean_positive': 1.21, 'mean_hard_negative': 1.0138, 'background_any': 0.0, 'background_mean': 0.0}}
+DONE

@@ -1,0 +1,32 @@
+# Learned encoder synthetic development experiment
+
+**Synthetic development only; no production detector or held-out evaluation.** The two programs generate every example internally. They do not read corpus-assay benchmark registries, frozen data, derived representations, or external models. No repository files or exact/spaced behavior were changed. No external dataset or weights are required.
+
+## Reproduce
+
+Python 3.13.5, PyTorch 2.10.0 CPU, NumPy 2.3.5, scikit-learn 1.8.0, SciPy. Tested on AMD EPYC 9V74, 4 CPU threads for training and one for inference microbenchmark. From this directory:
+
+```
+python pilot.py --out pilot_reproduced.json --model-seeds 17 29
+python experiment.py --stress --seed 8131 --out stress_reproduced.json --model-seeds 17 29
+```
+
+Use `--save-data` to write the generated dataset alongside the JSON. Results include dataset SHA-256, family assignments, every calibration threshold, family/negative-type/style metrics, exhaustive retrieval metrics, per-seed training curves and timing. Models are regenerated rather than shipped as checkpoints. Minor floating-point and timing variation may occur. The included logs are captured runs.
+
+## Design
+
+30 hand-authored domain families in three broad schemas (paired quantities, stock changes, rates), split 18/6/6. Family templates do not overlap within a run; broad schemas and sampled numeric values/names are shared. Canonical text plus three rewrites with identical facts. Hard negatives change a number, entity, query intent, quantity-role assignment, or gain/loss polarity when valid. Negatives and positives use the same surface templates. Each training item has one randomly selected rewrite; calibration and dev items have all three. Counterfactuals are checked not to correspond to another indexed instance in their domain family. Train-only feature frequencies, hashed word/bigram and within-word character ngrams, 16,384 hash bins, IDF weighting. Compare TF-IDF cosine, 128d EmbeddingBag + in-batch contrastive loss, the same + an explicit hard-negative margin, and 128d hard-negative model with top-16 absolute coordinates. Eight epochs, seeds 17 and 29. No labels or semantic slots given to models beyond contrastive pair supervision. All scores are exhaustive cosine computations (no approximate search). Thresholds are selected on calibration only; a 98%-recall threshold and 0.5%/5%-pair-FPR thresholds are transferred to development. Rank ties are treated pessimistically. No random-background or production corpus experiment, no exact/spaced misses measured, no code evaluation, no claims about a frozen evaluation split.
+
+The pilot uses shared generic question stems across domain families. A generator weakness: initial quantities always exceed changes even for gain cases, so some role swaps have an artificial distribution cue. The stress experiment corrects that restriction for gains, omits invalid polarity flips and loss swaps, changes the data seed/family assignments and uses separately authored question stems for train/calibration/dev. Stress is an exploratory robustness check, not an isolated ablation (several aspects changed) or independent real-world evaluation. Families can occur in different partitions across separate runs; each model is trained only on its own run's training partition. No threshold adjusted to dev labels. Names and numbers remain literal and shared across partitions, which favors matching literal facts. Hand-authored variants do not demonstrate unrestricted natural paraphrase generalization. Some phrasings are awkward. Pairwise rates are correlated by source item and family; no independent-sample confidence claims.
+
+## Results (mean over initialization seeds for learned models)
+
+Pilot development: AUROC TF-IDF 0.546, dense contrastive 0.847, dense hard 0.788, sparse hard 0.781. Recall at calibration-selected 0.5% FPR: 0.0%, 0.5%, 4.1%, 1.7%. At 98%-calibration-recall threshold, dev recall/candidate count per positive document: 87.2%/136.4, 90.5%/1.0, 94.5%/4.6, 95.9%/11.7. Top-1 recall 99.3%, 99.9%, 99.4%, 84.8%.
+
+Stress development: AUROC 0.574, 0.746, 0.677, 0.657. Recall at calibration-selected 0.5% FPR: 0.0%, 0.35%, 0.25%, 1.20%. At 98%-calibration-recall threshold, dev recall/candidate count per positive document: 94.5%/105.3, 91.0%/1.0, 93.3%/10.3, 96.5%/36.5. Top-1 recall 86.8%, 100.0%, 97.3%, 69.5%; top-10 97.0%, 100.0%, 99.9%, 95.2%. Dense random-negative model ranks true paraphrase above matched counterfactual for entity/number nearly 100%, polarity 100%, but role swaps 59%, intent 52%. Matched ranking is not thresholded classification. Dense hard increases intent to 61.8%, role swap to 64.3%, but remains weak and hurts other metrics.
+
+Encoding timings are medians of three trials of 2048 in-memory short documents, batched at 256, one CPU thread. The Python tokenizer, char features and hashing dominate: roughly 68–84 microseconds per document, with embedding aggregation and tensor packing about 2–5 microseconds. These exclude retrieval, verifier, exact scanner, I/O, and native integration. No deployment throughput claim. Approximate 25 us/document added CPU budget for 80% existing exact throughput is not met by this implementation. A native implementation might help but needs measurement. Sparse model still computes the dense table accumulation and top-k; no posting-cost optimization was trained or tested.
+
+## Decision / next gate
+
+Candidate retrieval looks worth pursuing, not single-vector removal. Both experiments fail the 80% paraphrase recall at <=0.5% pair-FPR criterion and the 98% transferred candidate recall threshold. The stress run shows dense ranking improves vs lexical retrieval, but a threshold-free top-k alone always returns candidates even for unrelated documents. Test a separately trained verifier retaining bindings (number-to-role/entity associations, intent and polarity), compare to simple literal-invariant baselines and a lightweight pair model. Include unseen numeric values/names, multiple truly distinct problem schemas, independently generated naturalistic paraphrases and code families. Select thresholds on development calibration and measure pair FPR plus full-index document FPR and candidate burden on realistic clean background. Freeze the semantic detector independently and never use the existing frozen final examples, labels or derived data for training, calibration, mining or embedding. No automatic removal based on this prototype.
